@@ -1,152 +1,1101 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آلة حاسبة - رياضيات الصف التاسع</title>
-  <style>
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      max-width: 520px;
-      margin: auto;
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-    h1 {
-      font-size: 20px;
-      margin-top: 0;
-      text-align: center;
-      color: #38bdf8;
-    }
-    .box {
-      background: #0f172a;
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      margin: 8px 0 4px;
-      font-size: 14px;
-    }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 9px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #fff;
-      font-size: 15px;
-    }
-    button {
-      margin-top: 10px;
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .result {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #14532d;
-      color: #dcfce7;
-      font-size: 14px;
-      line-height: 1.7;
-      min-height: 22px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الصف التاسع الملكية</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{
+  background:radial-gradient(circle at 18% 12%, #2c1d5a 0%, #0b1021 48%, #04060c 100%);
+  color:#f8fafc;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  margin:0;
+  padding:12px;
+}
+
+#welcome{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 50% 25%, #232f5e 0%, #0a0f1d 65%, #04060c 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  text-align:center;
+  padding:24px;
+  opacity:1;
+  transition:opacity 0.95s ease, visibility 0.95s ease, transform 0.95s ease;
+}
+#welcome.hide{
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.04);
+  pointer-events:none;
+}
+.crown{
+  font-size:76px;
+  margin-bottom:12px;
+  filter:drop-shadow(0 0 26px rgba(245,208,97,0.6));
+}
+.w-title{
+  font-size:29px;
+  font-weight:800;
+  background:linear-gradient(135deg,#fffbeb 0%,#f5d061 45%,#c88a1e 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:12px;
+}
+.w-sub{
+  color:#cbd5e1;
+  font-size:15px;
+  max-width:360px;
+  line-height:1.8;
+  margin-bottom:28px;
+}
+.start-btn{
+  background:linear-gradient(135deg,#fde68a 0%,#eab308 55%,#b45309 100%);
+  color:#090d16;
+  font-weight:800;
+  font-size:17px;
+  padding:14px 48px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 12px 32px rgba(234,179,8,0.38);
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(234,179,8,0.52)}
+.start-btn:active{transform:scale(0.97)}
+  .calc{
+  background:linear-gradient(165deg, rgba(23,33,61,0.94), rgba(10,15,30,0.97));
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(245,208,97,0.36);
+  padding:16px;
+  border-radius:28px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.88), inset 0 1px 0 rgba(255,255,255,0.08);
+  width:100%;
+  max-width:450px;
+}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.brand{font-size:14px;font-weight:800;color:#f5d061}
+.h-btn{
+  background:rgba(30,41,59,0.88);
+  color:#fde68a;
+  border:1px solid rgba(245,208,97,0.35);
+  padding:6px 12px;
+  border-radius:12px;
+  font-size:12px;
+  cursor:pointer;
+  font-weight:700;
+  transition:background 0.2s, transform 0.12s;
+}
+.h-btn:hover{background:rgba(245,208,97,0.16)}
+.h-btn:active{transform:scale(0.96)}
+
+.mode-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  background:#060a14;
+  padding:5px;
+  border-radius:16px;
+  border:1px solid rgba(245,208,97,0.2);
+  margin-bottom:12px;
+}
+.tab-btn{
+  padding:8px 10px;
+  border:none;
+  border-radius:12px;
+  background:transparent;
+  color:#94a3b8;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  transition:background 0.2s, color 0.2s, transform 0.12s;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,#fde68a 0%,#eab308 55%,#b45309 100%);
+  color:#090d16;
+  box-shadow:0 4px 14px rgba(234,179,8,0.25);
+}
+.tab-btn:active{transform:scale(0.97)}
+
+#hist-box{
+  display:none;
+  background:#070b14;
+  border:1px solid rgba(245,208,97,0.25);
+  border-radius:16px;
+  padding:10px;
+  margin-bottom:12px;
+  max-height:165px;
+  overflow-y:auto;
+  font-size:13px;
+}
+.h-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #1e293b;color:#cbd5e1}
+.h-clr{background:rgba(127,29,29,0.75);color:#fecaca;border:1px solid rgba(248,113,113,0.3);padding:4px 10px;border-radius:8px;font-size:11px;cursor:pointer}
+.h-item{display:flex;justify-content:space-between;align-items:center;padding:7px 5px;border-bottom:1px dashed #1e293b;direction:ltr;gap:8px}
+.h-del{color:#f87171;font-weight:bold;padding:2px 6px;cursor:pointer}
+
+.presets{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:thin}
+.preset-chip{flex:0 0 auto;background:rgba(30,41,59,0.8);color:#e2e8f0;border:1px solid rgba(148,163,184,0.22);border-radius:999px;padding:5px 11px;font-size:11.5px;cursor:pointer;direction:ltr;transition:border-color 0.2s, background 0.2s, transform 0.12s}
+.preset-chip:hover{border-color:rgba(245,208,97,0.55);background:rgba(245,208,97,0.12)}
+.preset-chip:active{transform:scale(0.96)}
+
+.screen{background:linear-gradient(180deg,#050811,#0b1122);padding:14px;border-radius:20px;margin-bottom:10px;border:1px solid rgba(245,208,97,0.24);box-shadow:inset 0 4px 14px rgba(0,0,0,0.65)}
+#disp{width:100%;height:38px;font-size:21px;text-align:left;border:none;background:transparent;color:#f8fafc;direction:ltr;outline:none}
+#res{width:100%;min-height:28px;font-size:18.5px;font-weight:800;text-align:right;color:#f5d061;margin-top:4px;word-wrap:break-word}
+#res.err-text{color:#fca5a5}
+
+.action-row{display:none;gap:8px;margin-top:9px;flex-wrap:wrap}
+.exp-btn{flex:1;min-width:145px;padding:8px 10px;background:rgba(245,208,97,0.13);border:1px solid rgba(245,208,97,0.45);color:#fde68a;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background 0.2s, transform 0.12s}
+.exp-btn:hover{background:rgba(245,208,97,0.22)}
+.exp-btn:active{transform:scale(0.98)}
+.confused-btn{flex:1;min-width:145px;padding:8px 10px;background:rgba(88,28,135,0.45);border:1px solid rgba(216,180,254,0.45);color:#f3e8ff;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background 0.2s, transform 0.12s}
+.confused-btn:hover{background:rgba(107,33,168,0.6)}
+.confused-btn:active{transform:scale(0.98)}
+
+#exp-box{display:none;margin-top:9px;padding:12px;background:#0d1528;border-right:3px solid #f5d061;border-radius:10px;font-size:13px;line-height:1.85;color:#e2e8f0;text-align:right;max-height:260px;overflow-y:auto}
+.exp-why{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(148,163,184,0.25);color:#fde68a;font-size:12.5px}
+.exp-extra{margin-top:10px;padding:10px;background:rgba(88,28,135,0.22);border:1px solid rgba(216,180,254,0.28);border-radius:9px;color:#f5d0fe;font-size:12.5px;line-height:1.8}
+
+#stat{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:8px;min-height:18px}
+#stat.warn{color:#fca5a5;font-weight:700}
+
+.mic{width:100%;padding:11px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#1e293b,#2e1f52);color:#fde68a;border:1px solid rgba(245,208,97,0.38);border-radius:14px;cursor:pointer;margin-bottom:12px;transition:background 0.2s, transform 0.12s, border-color 0.2s}
+.mic:hover{border-color:rgba(245,208,97,0.7)}
+.mic:active{transform:scale(0.98)}
+.mic.on{background:linear-gradient(135deg,#581c87,#7e22ce);color:#fff;border-color:#f3e8ff}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;direction:ltr}
+button.k{padding:13px 2px;font-size:16px;border:1px solid rgba(255,255,255,0.06);border-radius:13px;background:#152036;color:#f1f5f9;cursor:pointer;font-weight:700;transition:transform 0.11s ease, background 0.16s ease, border-color 0.16s ease}
+button.k:hover{background:#1f2e4d;border-color:rgba(245,208,97,0.25)}
+button.k:active{transform:scale(0.95);background:#283b61;border-color:rgba(245,208,97,0.45)}
+button.sci{background:#111b30;color:#93c5fd;font-size:13px;border-color:rgba(147,197,253,0.14)}
+button.sci:hover{background:#182642}
+button.sci:active{transform:scale(0.95);background:#203257}
+button.var{background:#341954;color:#f3e8ff;border-color:rgba(192,132,252,0.25)}
+button.var:hover{background:#44216e}
+button.var:active{transform:scale(0.95);background:#532887}
+button.op{background:#382910;color:#fde68a;border-color:rgba(245,208,97,0.24)}
+button.op:hover{background:#4a3616}
+button.op:active{transform:scale(0.95);background:#5c431c}
+button.clr{background:#45151d;color:#fecaca;font-size:13px;border-color:rgba(248,113,113,0.25)}
+button.clr:hover{background:#591b25}
+button.clr:active{transform:scale(0.95);background:#6e212e}
+button.eq{background:linear-gradient(135deg,#fde68a 0%,#eab308 55%,#b45309 100%);color:#090d16;grid-column:span 2;font-size:15px;font-weight:800;border:none;box-shadow:0 6px 18px rgba(234,179,8,0.28)}
+button.eq:hover{filter:brightness(1.06)}
+button.eq:active{transform:scale(0.97)}
+
+#geo-panel{display:none}
+.geo-card{background:#070c18;border:1px solid rgba(245,208,97,0.25);border-radius:18px;padding:14px}
+.geo-label{display:block;font-size:12.5px;color:#fde68a;font-weight:700;margin-bottom:6px}
+.geo-select{width:100%;padding:10px 12px;border-radius:12px;background:#152036;color:#f8fafc;border:1px solid rgba(245,208,97,0.35);font-size:13.5px;font-weight:700;margin-bottom:12px;outline:none}
+.geo-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.geo-field label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px}
+.geo-field input{width:100%;padding:9px 10px;border-radius:11px;background:#0d1528;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);font-size:14px;text-align:left;direction:ltr;outline:none}
+.geo-field input:focus{border-color:#f5d061}
+.geo-solve-btn{width:100%;padding:11px;border:none;border-radius:13px;background:linear-gradient(135deg,#fde68a 0%,#eab308 55%,#b45309 100%);color:#090d16;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform 0.12s, filter 0.2s}
+.geo-solve-btn:hover{filter:brightness(1.06)}
+.geo-solve-btn:active{transform:scale(0.98)}
+#geo-out{display:none;margin-top:12px;padding:12px;background:#0d1528;border-right:3px solid #f5d061;border-radius:12px;font-size:13px;line-height:1.85;color:#e2e8f0}
+.geo-ans{font-size:16px;font-weight:800;color:#f5d061;margin-bottom:8px}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>آلة حاسبة رياضيات الصف التاسع</h1>
+  <div id="welcome">
+  <div class="crown">👑</div>
+  <div class="w-title">حاسبة الصف التاسع الملكية</div>
+  <div class="w-sub">رفيقك الذكي في الجبر والهندسة: معادلات، متراجحات، جذور، قوى، قيمة مطلقة، مساحات، حجوم، فيثاغورس، وطاليس مع شرح قريب من العامية وزر "ما فهمت".</div>
+  <button type="button" class="start-btn" onclick="var w=document.getElementById('welcome');w.style.opacity='0';w.style.visibility='hidden';w.style.pointerEvents='none';setTimeout(function(){w.style.display='none';},900);">ابدأ التميز الآن ✨</button>
+</div>
 
-    <div class="box">
-      <strong>1. حل معادلة خطية: أ س + ب = 0</strong>
-      <label>قيمة أ:</label>
-      <input type="number" id="linA" step="any" placeholder="مثال: 2" />
-      <label>قيمة ب:</label>
-      <input type="number" id="linB" step="any" placeholder="مثال: -6" />
-      <button onclick="solveLinear()">احسب س</button>
-      <div class="result" id="linRes"></div>
+<div class="calc">
+  <div class="top">
+    <span class="brand">👑 حاسبة التاسع الملكية</span>
+    <button type="button" class="h-btn" onclick="toggleHist()">📜 الحافظة (<span id="h-cnt">0</span>)</button>
+  </div>
+
+  <div class="mode-tabs">
+    <button type="button" class="tab-btn active" id="tabAlgebra" onclick="switchMode('algebra')">📐 الجبر والمعادلات</button>
+    <button type="button" class="tab-btn" id="tabGeo" onclick="switchMode('geo')">📏 الهندسة والأشكال</button>
+  </div>
+
+  <div id="hist-box">
+    <div class="h-head">
+      <span>العمليات المحفوظة</span>
+      <button type="button" class="h-clr" onclick="clearHist()">🗑️ مسح الحافظة</button>
+    </div>
+    <div id="h-list"></div>
+  </div>
+
+  <div id="algebra-panel">
+    <div class="presets">
+      <button type="button" class="preset-chip" onclick="usePreset('2x+6=14')">2x+6=14</button>
+      <button type="button" class="preset-chip" onclick="usePreset('x^2-5x+6=0')">x²-5x+6=0</button>
+      <button type="button" class="preset-chip" onclick="usePreset('-3x+6>0')">-3x+6>0</button>
+      <button type="button" class="preset-chip" onclick="usePreset('√(49)+2^3')">√(49)+2³</button>
+      <button type="button" class="preset-chip" onclick="usePreset('|-9|+4')">|-9|+4</button>
     </div>
 
-    <div class="box">
-      <strong>2. محيط ومساحة المستطيل</strong>
-      <label>الطول:</label>
-      <input type="number" id="rectL" step="any" placeholder="مثال: 8" />
-      <label>العرض:</label>
-      <input type="number" id="rectW" step="any" placeholder="مثال: 5" />
-      <button onclick="calcRect()">احسب المحيط والمساحة</button>
-      <div class="result" id="rectRes"></div>
+    <div class="screen">
+      <input type="text" id="disp" placeholder="اكتب معادلة أو متراجحة أو عملية..." oninput="liveCheck()">
+      <div id="res"></div>
+
+      <div class="action-row" id="actionRow">
+        <button type="button" class="exp-btn" id="expBtn" onclick="toggleExp()">📖 شرح الحل والسبب</button>
+        <button type="button" class="confused-btn" id="confusedBtn" onclick="explainMore()">🤔 ما فهمت؟ وضّح لي أكثر!</button>
+      </div>
+
+      <div id="exp-box"></div>
     </div>
 
-    <div class="box">
-      <strong>3. نظرية فيثاغورس (الوتر = √(أ² + ب²))</strong>
-      <label>الضلع الأول (أ):</label>
-      <input type="number" id="pyA" step="any" placeholder="مثال: 3" />
-      <label>الضلع الثاني (ب):</label>
-      <input type="number" id="pyB" step="any" placeholder="مثال: 4" />
-      <button onclick="calcPyth()">احسب الوتر</button>
-      <div class="result" id="pyRes"></div>
+    <div id="stat">اكتب مسألتك أو اختر مثالاً أو استخدم زر الاستماع</div>
+    <button type="button" class="mic" id="micBtn" onclick="toggleVoice()">🎙️ زر الاستماع: اضغط للتحدث</button>
+
+    <div class="grid">
+      <button type="button" class="k sci" onclick="add('√(')">√</button>
+      <button type="button" class="k sci" onclick="add('^2')">x²</button>
+      <button type="button" class="k sci" onclick="add('^')">xʸ</button>
+      <button type="button" class="k sci" onclick="add('(')">(</button>
+      <button type="button" class="k sci" onclick="add(')')">)</button>
+
+      <button type="button" class="k var" onclick="add('x')">x</button>
+      <button type="button" class="k sci" onclick="add('=')">=</button>
+      <button type="button" class="k sci" onclick="add('>')">></button>
+      <button type="button" class="k sci" onclick="add('<')"><</button>
+      <button type="button" class="k sci" onclick="add('π')">π</button>
+
+      <button type="button" class="k sci" onclick="add('>=')">≥</button>
+      <button type="button" class="k sci" onclick="add('<=')">≤</button>
+      <button type="button" class="k sci" onclick="add('|')">|x|</button>
+      <button type="button" class="k clr" onclick="del()">⌫ مسح</button>
+      <button type="button" class="k clr" onclick="clr()">C الكل</button>
+
+      <button type="button" class="k" onclick="add('7')">7</button>
+      <button type="button" class="k" onclick="add('8')">8</button>
+      <button type="button" class="k" onclick="add('9')">9</button>
+      <button type="button" class="k op" onclick="add('÷')">÷</button>
+      <button type="button" class="k op" onclick="add('×')">×</button>
+
+      <button type="button" class="k" onclick="add('4')">4</button>
+      <button type="button" class="k" onclick="add('5')">5</button>
+      <button type="button" class="k" onclick="add('6')">6</button>
+      <button type="button" class="k op" onclick="add('-')">-</button>
+      <button type="button" class="k op" onclick="add('+')">+</button>
+
+      <button type="button" class="k" onclick="add('1')">1</button>
+      <button type="button" class="k" onclick="add('2')">2</button>
+      <button type="button" class="k" onclick="add('3')">3</button>
+      <button type="button" class="k" onclick="add('0')">0</button>
+      <button type="button" class="k" onclick="add('.')">.</button>
+
+      <button type="button" class="k sci" onclick="add('sin(')">sin</button>
+      <button type="button" class="k sci" onclick="add('cos(')">cos</button>
+      <button type="button" class="k sci" onclick="add('tan(')">tan</button>
+      <button type="button" class="k eq" onclick="solve()">احسب / حل</button>
     </div>
   </div>
 
-  <script>
-    function solveLinear() {
-      const a = parseFloat(document.getElementById("linA").value);
-      const b = parseFloat(document.getElementById("linB").value);
-      const out = document.getElementById("linRes");
-      if (isNaN(a) || isNaN(b)) {
-        out.textContent = "يرجى إدخال قيمتي أ و ب.";
-        return;
+  <div id="geo-panel">
+    <div class="geo-card">
+      <label class="geo-label" for="geoShape">اختر موضوع الهندسة أو الشكل:</label>
+      <select id="geoShape" class="geo-select" onchange="renderGeoFields()">
+        <option value="pythagoras_hyp">مبرهنة فيثاغورس: إيجاد الوتر (c)</option>
+        <option value="pythagoras_leg">مبرهنة فيثاغورس: إيجاد ضلع قائم (a)</option>
+        <option value="thales">مبرهنة طاليس: إيجاد قطعة مجهولة (x)</option>
+        <option value="circle">الدائرة: المساحة والمحيط</option>
+        <option value="triangle">المثلث: المساحة</option>
+        <option value="trapezoid">شبه المنحرف: المساحة</option>
+        <option value="cylinder">الأسطوانة: الحجم والمساحة الجانبية</option>
+        <option value="cone">المخروط: الحجم</option>
+        <option value="sphere">الكرة: الحجم والمساحة السطحية</option>
+      </select>
+
+      <div id="geoFields" class="geo-inputs"></div>
+
+      <button type="button" class="geo-solve-btn" onclick="solveGeo()">حل المسألة الهندسية واشرحها</button>
+
+      <div id="geo-out"></div>
+    </div>
+  </div>
+</div>
+<script>
+var disp = document.getElementById('disp');
+var resBox = document.getElementById('res');
+var actionRow = document.getElementById('actionRow');
+var expBtn = document.getElementById('expBtn');
+var confusedBtn = document.getElementById('confusedBtn');
+var expBox = document.getElementById('exp-box');
+var stat = document.getElementById('stat');
+var hist = [];
+
+var lastDeeperHtml = '';
+var recognition = null;
+var isListening = false;
+
+function switchMode(mode) {
+  var algPanel = document.getElementById('algebra-panel');
+  var geoPanel = document.getElementById('geo-panel');
+  var tabAlg = document.getElementById('tabAlgebra');
+  var tabGeo = document.getElementById('tabGeo');
+
+  if (mode === 'geo') {
+    algPanel.style.display = 'none';
+    geoPanel.style.display = 'block';
+    tabAlg.classList.remove('active');
+    tabGeo.classList.add('active');
+    renderGeoFields();
+  } else {
+    geoPanel.style.display = 'none';
+    algPanel.style.display = 'block';
+    tabGeo.classList.remove('active');
+    tabAlg.classList.add('active');
+  }
+}
+
+function add(v) {
+  disp.value = disp.value + v;
+  liveCheck();
+}
+
+function usePreset(expr) {
+  disp.value = expr;
+  solve();
+}
+
+function del() {
+  disp.value = disp.value.slice(0, -1);
+  liveCheck();
+}
+
+function clr() {
+  disp.value = '';
+  resBox.innerText = '';
+  resBox.classList.remove('err-text');
+  actionRow.style.display = 'none';
+  expBox.style.display = 'none';
+  expBox.innerHTML = '';
+  lastDeeperHtml = '';
+  stat.classList.remove('warn');
+  stat.innerText = 'تم مسح الشاشة، اكتب مسألة جديدة';
+}
+
+function setWarning(msg) {
+  stat.classList.add('warn');
+  stat.innerText = '⚠️ تنبيه: ' + msg;
+}
+
+function clearWarning(msg) {
+  stat.classList.remove('warn');
+  if (msg) stat.innerText = msg;
+}
+
+function checkSyntaxIssues(raw) {
+  var s = raw.trim();
+  if (!s) return null;
+
+  var openP = 0;
+  for (var i = 0; i < s.length; i++) {
+    if (s[i] === '(') openP++;
+    else if (s[i] === ')') openP--;
+    if (openP < 0) {
+      return 'في قوس إغلاق ")" زيادة ما له قوس فتح "(" قبله.';
+    }
+  }
+  if (openP > 0) {
+    return 'في قوس مفتوح "(" ما تسكر، سكر القوس بـ ")" قبل الحل.';
+  }
+
+  var pipes = (s.match(/\|/g) || []).length;
+  if (pipes % 2 !== 0) {
+    return 'إشارة القيمة المطلقة "|" عددها فردي؛ لازم تسكرها بخط ثاني "|".';
+  }
+
+  var cleanEq = s.replace(/>=|<=|==/g, '');
+  if ((cleanEq.match(/=/g) || []).length > 1) {
+    return 'في أكثر من إشارة "=" بالمعادلة، لازم تكون إشارة يساوي وحدة بس.';
+  }
+
+  var norm = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/≥/g, '>=').replace(/≤/g, '<=');
+  if (/(\*\*|\/\/|\+\+|÷÷|××)/.test(s)) {
+    return 'في رموز عمليات مكررة ورا بعض غلط (مثل ++ أو ×× أو ÷÷).';
+  }
+  if (/[*\/^+\-]\s*[*\/^]/.test(norm)) {
+    return 'ترتيب إشارات العمليات غلط (مثلاً ×/ أو ^* أو +/).';
+  }
+  if (/^[*\/^]/.test(norm)) {
+    return 'المسألة بادية برمز عملية (مثل × أو ÷ أو ^) بدون رقم قبلها.';
+  }
+  if (/[+\-*\/^=><]$/.test(norm.replace(/<=|>=/g, 'OP'))) {
+    return 'المسألة منتهية برمز عملية أو يساوي بدون رقم أو حد بعدها.';
+  }
+
+  return null;
+}
+
+function liveCheck() {
+  var issue = checkSyntaxIssues(disp.value);
+  if (issue) {
+    setWarning(issue);
+  } else {
+    clearWarning('الكتابة سليمة، اضغط "احسب / حل"');
+  }
+}
+
+function toggleExp() {
+  if (!expBox.innerHTML) return;
+  expBox.style.display = (expBox.style.display === 'block') ? 'none' : 'block';
+}
+
+function explainMore() {
+  if (!lastDeeperHtml) return;
+  expBox.style.display = 'block';
+  if (expBox.innerHTML.indexOf('exp-extra') === -1) {
+    expBox.innerHTML += lastDeeperHtml;
+  }
+  expBox.scrollTop = expBox.scrollHeight;
+}
+
+function toggleHist() {
+  var b = document.getElementById('hist-box');
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
+
+function clearHist() {
+  hist = [];
+  renderHist();
+}
+
+function delHistItem(idx) {
+  hist.splice(idx, 1);
+  renderHist();
+}
+
+function loadHist(idx) {
+  disp.value = hist[idx].e;
+  solve();
+}
+
+function renderHist() {
+  document.getElementById('h-cnt').innerText = hist.length;
+  var list = document.getElementById('h-list');
+  if (hist.length === 0) {
+    list.innerHTML = '<div style="text-align:center;color:#64748b">الحافظة فارغة</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < hist.length; i++) {
+    html += '<div class="h-item">' +
+            '<span class="h-del" onclick="delHistItem(' + i + ')">✕</span>' +
+            '<span style="color:#93c5fd;cursor:pointer;flex:1" onclick="loadHist(' + i + ')">' + hist[i].e + '</span>' +
+            '<span style="color:#f5d061;font-weight:bold">' + hist[i].r + '</span>' +
+            '</div>';
+  }
+  list.innerHTML = html;
+}
+renderHist();
+
+function normalizeSymbols(raw) {
+  return raw
+    .replace(/≥/g, '>=')
+    .replace(/≤/g, '<=')
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/−/g, '-');
+}
+
+function toJS(raw) {
+  var s = normalizeSymbols(raw)
+    .split('π').join('(Math.PI)')
+    .split('√(').join('Math.sqrt(')
+    .split('^').join('**')
+    .split('sin(').join('Math.sin((Math.PI/180)*')
+    .split('cos(').join('Math.cos((Math.PI/180)*')
+    .split('tan(').join('Math.tan((Math.PI/180)*');
+
+  var out = '';
+  var absOpen = false;
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i];
+    var prev = i > 0 ? s[i - 1] : '';
+    var next = i < s.length - 1 ? s[i + 1] : '';
+    if (ch === '|') {
+      if (!absOpen) {
+        if ((prev >= '0' && prev <= '9') || prev === ')') out += '*';
+        out += 'Math.abs(';
+        absOpen = true;
+      } else {
+        out += ')';
+        absOpen = false;
+        if ((next >= '0' && next <= '9') || next === '(') out += '*';
       }
-      if (a === 0) {
-        out.textContent = b === 0 ? "عدد لا نهائي من الحلول." : "لا يوجد حل.";
-        return;
+    } else if (ch === 'x') {
+      if ((prev >= '0' && prev <= '9') || prev === ')') {
+        out += '*x';
+      } else {
+        out += 'x';
       }
-      const x = -b / a;
-      out.textContent = "قيمة س = " + x;
+    } else {
+      out += ch;
+    }
+  }
+  if (absOpen) out += ')';
+  return out;
+}
+
+function evalAt(expr, xVal) {
+  var fn = new Function('x', 'return ' + expr + ';');
+  return fn(xVal);
+}
+
+function formatNum(n) {
+  if (!isFinite(n) || isNaN(n)) return null;
+  var r = Math.round(n * 100000) / 100000;
+  return Object.is(r, -0) ? 0 : r;
+}
+
+function isPolynomialLike(raw) {
+  return raw.indexOf('√') === -1 &&
+         raw.indexOf('|') === -1 &&
+         raw.indexOf('sin(') === -1 &&
+         raw.indexOf('cos(') === -1 &&
+         raw.indexOf('tan(') === -1 &&
+         raw.indexOf('π') === -1;
+}
+
+function showError(msg) {
+  resBox.innerText = 'غلط بالكتابة أو المعادلة';
+  resBox.classList.add('err-text');
+  actionRow.style.display = 'none';
+  expBox.style.display = 'none';
+  expBox.innerHTML = '';
+  lastDeeperHtml = '';
+  setWarning(msg);
+}
+
+function solve() {
+  var raw = disp.value.trim();
+  if (!raw) {
+    showError('اكتب معادلة أو متراجحة أو عملية حسابية أولاً.');
+    return;
+  }
+
+  var syntaxErr = checkSyntaxIssues(raw);
+  if (syntaxErr) {
+    showError(syntaxErr);
+    return;
+  }
+
+  try {
+    var norm = normalizeSymbols(raw);
+    var resultText = '';
+    var explanation = '';
+    var deeperHtml = '';
+
+    var ineqOps = ['>=', '<=', '>', '<'];
+    var foundOp = null;
+    for (var k = 0; k < ineqOps.length; k++) {
+      if (norm.indexOf(ineqOps[k]) !== -1) {
+        foundOp = ineqOps[k];
+        break;
+      }
     }
 
-    function calcRect() {
-      const l = parseFloat(document.getElementById("rectL").value);
-      const w = parseFloat(document.getElementById("rectW").value);
-      const out = document.getElementById("rectRes");
-      if (isNaN(l) || isNaN(w) || l < 0 || w < 0) {
-        out.textContent = "يرجى إدخال طول وعرض صحيحين غير سالبين.";
-        return;
+    if (foundOp) {
+      var iparts = norm.split(foundOp);
+      if (iparts.length !== 2 || !iparts[0].trim() || !iparts[1].trim()) {
+        throw new Error('المتراجحة ناقصة طرف يمين أو يسار.');
       }
-      const perimeter = 2 * (l + w);
-      const area = l * w;
-      out.textContent = "المحيط = " + perimeter + " | المساحة = " + area;
+      var iL = toJS(iparts[0]);
+      var iR = toJS(iparts[1]);
+      var if0 = evalAt(iL, 0) - evalAt(iR, 0);
+      var if1 = evalAt(iL, 1) - evalAt(iR, 1);
+      var ia = if1 - if0;
+      var ib = if0;
+
+      if (Math.abs(ia) < 1e-10) {
+        var holds = (foundOp === '>=') ? (ib >= -1e-10) :
+                    (foundOp === '<=') ? (ib <= 1e-10) :
+                    (foundOp === '>')  ? (ib > 1e-10) :
+                                         (ib < -1e-10);
+        resultText = holds ? 'المتراجحة صح دائماً (لكل قيم x)' : 'ما في أي حل يحقق المتراجحة';
+        explanation = '<b>شو عملنا؟</b> بسطنا الطرفين فراح المجهول x وبقي بس رقم ثابت (' + formatNum(ib) + ').<br>' +
+                      '<div class="exp-why"><b>ليش هيك؟</b> لأن x انحذف، فالمتراجحة صارت مقارنة بين أرقام عادية فقط.</div>';
+        deeperHtml = '<div class="exp-extra"><b>تبسيط إضافي:</b> لما يختفي المجهول x، نسأل حالنا: هل الجملة الرقمية صحيحة؟ إذا إيه فهي صح لكل x، وإذا لأ فما إلها حل.</div>';
+      } else {
+        var ix = formatNum(-ib / ia);
+        var finalOp = foundOp;
+        var flipText = '';
+        if (ia < 0) {
+          finalOp = foundOp === '>' ? '<' : foundOp === '<' ? '>' : foundOp === '>=' ? '<=' : '>=';
+          flipText = '<b>الخطوة 3:</b> منقسم على معامل x السالب (<b>' + formatNum(ia) + '</b>) <u>ومنقلب إشارة المتراجحة</u> من (' + foundOp + ') إلى (' + finalOp + ').<br>';
+        } else {
+          flipText = '<b>الخطوة 3:</b> منقسم الطرفين على معامل x الموجب (<b>' + formatNum(ia) + '</b>) وبتضل إشارة المتراجحة (' + finalOp + ') متل ما هي.<br>';
+        }
+        resultText = 'x ' + finalOp + ' ' + ix;
+        explanation = '<b>المتراجحة:</b> ' + raw + '<br>' +
+                      '<b>الخطوة 1:</b> منجمع الحدود وننقل الرقم الثابت للطرف الثاني مشان نخلي x لحالها.<br>' +
+                      '<b>الخطوة 2:</b> بصير الشكل: ' + formatNum(ia) + 'x ' + foundOp + ' ' + formatNum(-ib) + '.<br>' +
+                      flipText +
+                      '<b>الخطوة 4:</b> الجواب النهائي هو: <b>' + resultText + '</b>.<br>' +
+                      '<div class="exp-why"><b>ليش منقلب الإشارة لما نقسم أو نضرب بسالب؟</b> لأن العدد السالب بيعكس الترتيب على خط الأعداد (مثلاً 2 أصغر من 5، بس -2 أكبر من -5).</div>';
+        deeperHtml = '<div class="exp-extra"><b>كيف تفهمها ببساطة؟</b> تعامل مع المتراجحة متل المعادلة تماماً (نقل وجمع وقسمة)، بس انتبه: إذا ضربت أو قسمت على عدد سالب، اقلب الإشارة فوراً.</div>';
+      }
+    } else if (norm.indexOf('=') !== -1) {
+      var parts = norm.split('=');
+      if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) {
+        throw new Error('المعادلة ناقصة طرف قبل أو بعد "=".');
+      }
+      var L = toJS(parts[0]);
+      var R = toJS(parts[1]);
+
+      var isQuad = false;
+      if (isPolynomialLike(norm)) {
+        var g0 = evalAt(L, 0) - evalAt(R, 0);
+        var g1 = evalAt(L, 1) - evalAt(R, 1);
+        var gm1 = evalAt(L, -1) - evalAt(R, -1);
+        var g2 = evalAt(L, 2) - evalAt(R, 2);
+
+        var d1_0 = g1 - g0;
+        var d1_1 = g2 - g1;
+        var d2 = d1_1 - d1_0;
+        var aQuad = d2 / 2;
+        var bQuad = (g1 - gm1) / 2;
+        var cQuad = g0;
+
+        if (Math.abs(aQuad) > 1e-8) {
+          var check2 = aQuad * 4 + bQuad * 2 + cQuad;
+          if (Math.abs(check2 - g2) < 1e-5) {
+            isQuad = true;
+            var aFmt = formatNum(aQuad);
+            var bFmt = formatNum(bQuad);
+            var cFmt = formatNum(cQuad);
+            var delta = formatNum(bQuad * bQuad - 4 * aQuad * cQuad);
+
+            explanation = '<b>المعادلة التربيعية:</b> ' + raw + '<br>' +
+                          '<b>الخطوة 1:</b> منرتبها على شكل ax² + bx + c = 0 فبتكون: <b>a = ' + aFmt + '</b> ، <b>b = ' + bFmt + '</b> ، <b>c = ' + cFmt + '</b>.<br>' +
+                          '<b>الخطوة 2:</b> منحسب المميز Δ = b² - 4ac = (' + bFmt + ')² - 4×(' + aFmt + ')×(' + cFmt + ') = <b>' + delta + '</b>.<br>';
+
+            if (delta > 0) {
+              var sqrtD = Math.sqrt(delta);
+              var x1 = formatNum((-bQuad + sqrtD) / (2 * aQuad));
+              var x2 = formatNum((-bQuad - sqrtD) / (2 * aQuad));
+              resultText = 'x₁ = ' + x1 + '  ،  x₂ = ' + x2;
+              explanation += '<b>الخطوة 3:</b> بما أن Δ أكبر من صفر، في حلّين مختلفين:<br>' +
+                             '• الحل الأول: x₁ = (-b + √Δ) ÷ (2a) = <b>' + x1 + '</b><br>' +
+                             '• الحل الثاني: x₂ = (-b - √Δ) ÷ (2a) = <b>' + x2 + '</b><br>' +
+                             '<div class="exp-why"><b>ليش طلع حلّين؟</b> لأن المميز موجب، فالمعادلة التربيعية إلها قيمتين مختلفتين لـ x بيحققوها.</div>';
+              deeperHtml = '<div class="exp-extra"><b>شرح أسهل:</b> المميز Δ هو اللي بيخبرنا كم حل في. هون طلع موجب، فمرة منجمع الجذر ومرة منطرح الجذر، وبعدين منقسم على 2a.</div>';
+            } else if (Math.abs(delta) < 1e-10) {
+              var xSingle = formatNum(-bQuad / (2 * aQuad));
+              resultText = 'x = ' + xSingle + ' (حل وحيد مضاعف)';
+              explanation += '<b>الخطوة 3:</b> بما أن Δ = 0، في حل واحد بس:<br>' +
+                             '• x = -b ÷ (2a) = <b>' + xSingle + '</b><br>' +
+                             '<div class="exp-why"><b>ليش حل واحد بس؟</b> لأن المميز صفر، والمعادلة بتكون متطابقة تربيعية كاملة.</div>';
+              deeperHtml = '<div class="exp-extra"><b>شرح أسهل:</b> لما يطلع Δ = 0 ما في داعي نجمع ونطرح جذر، الجواب مباشرة هو -b مقسوم على 2a.</div>';
+            } else {
+              resultText = 'ما في حل حقيقي (Δ أصغر من صفر)';
+              explanation += '<b>الخطوة 3:</b> بما أن Δ سالب، ما في عدد حقيقي له جذر تربيعي سالب في منهج التاسع.<br>' +
+                             '<div class="exp-why"><b>ليش ما في حل؟</b> لأن أي عدد حقيقي بتربّعه بيطلع موجب أو صفر، مستحيل يطلع سالب.</div>';
+              deeperHtml = '<div class="exp-extra"><b>شرح أسهل:</b> شفت Δ طالعة ناقص؟ وقف هون واكتب: لا يوجد حل في مجموعة الأعداد الحقيقية لأن تحت الجذر التربيعي سالب.</div>';
+            }
+          }
+        }
+      }
+
+      if (!isQuad) {
+        var f0 = evalAt(L, 0) - evalAt(R, 0);
+        var f1 = evalAt(L, 1) - evalAt(R, 1);
+        var aLin = f1 - f0;
+        var bLin = f0;
+
+        if (Math.abs(aLin) < 1e-10) {
+          if (Math.abs(bLin) < 1e-10) {
+            resultText = 'عدد لا نهائي من الحلول';
+            explanation = '<b>شو صار؟</b> الطرفين طلعوا متساويين دائماً، فأي رقم بتحطه محل x بيمشي الحال.<br>' +
+                          '<div class="exp-why"><b>ليش؟</b> لأن المعادلة متطابقة والطرفين متكافئين.</div>';
+            deeperHtml = '<div class="exp-extra"><b>شرح أسهل:</b> لما يروح x ويطلع عندك 0 = 0 مثلاً، معناه كل الأعداد بتحقق المعادلة.</div>';
+          } else {
+            resultText = 'ما في حل للمعادلة';
+            explanation = '<b>شو صار؟</b> راح المجهول x وبقيت جملة غلط (' + formatNum(bLin) + ' = 0).<br>' +
+                          '<div class="exp-why"><b>ليش؟</b> لأن مستحيل رقم غير صفري يساوي الصفر.</div>';
+            deeperHtml = '<div class="exp-extra"><b>شرح أسهل:</b> لما يختفي x ويطلع شي غلط متل 5 = 0، مباشرة منقول: لا يوجد حل.</div>';
+          }
+        } else {
+          var xSol = formatNum(-bLin / aLin);
+          resultText = 'x = ' + xSol;
+          explanation = '<b>المعادلة:</b> ' + raw + '<br>' +
+                        '<b>الخطوة 1:</b> مننقل الرقم الثابت للطرف الثاني ومنعكس إشارته مشان يضل x لحاله.<br>' +
+                        '<b>الخطوة 2:</b> بصير عندنا: ' + formatNum(aLin) + 'x = ' + formatNum(-bLin) + '.<br>' +
+                        '<b>الخطوة 3:</b> منقسم على معامل x يلي هو (<b>' + formatNum(aLin) + '</b>) فبيطلع: <b>x = ' + xSol + '</b>.<br>' +
+                        '<div class="exp-why"><b>ليش منغيّر الإشارة لما ننقل؟</b> مشان يضل ميزان المعادلة متوازن؛ أي شي بتعمله على طرف لازم يوازن الطرف الثاني.</div>';
+          deeperHtml = '<div class="exp-extra"><b>كيف تحلها لحالك بالامتحان؟</b> 1) الأرقام لحال وx لحال. 2) إذا نقلت رقم من جهة لجهة اقلب إشارته. 3) آخر شي اقسم على الرقم اللي لازق بـ x.</div>';
+        }
+      }
+    } else {
+      var expr = toJS(raw);
+      var val = formatNum(evalAt(expr, 0));
+      if (val === null) {
+        throw new Error('النتيجة غير معرفة (مثلاً قسمة على صفر أو جذر عدد سالب).');
+      }
+      resultText = '= ' + val;
+      explanation = '<b>المسألة:</b> ' + raw + '<br>' +
+                    '<b>الخطوة 1:</b> منمشي حسب ترتيب العمليات: أولاً الأقواس والأسس والجذور والقيمة المطلقة، ثانياً الضرب والقسمة، وأخيراً الجمع والطرح.<br>' +
+                    '<b>الخطوة 2:</b> الناتج هو: <b>' + val + '</b>.<br>' +
+                    '<div class="exp-why"><b>ليش منمشي بالترتيب؟</b> مشان الكل يطلع معه نفس الجواب الصحيح وما يصير خربطة بين الضرب والجمع.</div>';
+      deeperHtml = '<div class="exp-extra"><b>نصيحة سريعة:</b> لا تجمع وتطرح قبل ما تخلص من الأقواس والأسس والجذور والضرب والقسمة.</div>';
     }
 
-    function calcPyth() {
-      const a = parseFloat(document.getElementById("pyA").value);
-      const b = parseFloat(document.getElementById("pyB").value);
-      const out = document.getElementById("pyRes");
-      if (isNaN(a) || isNaN(b) || a < 0 || b < 0) {
-        out.textContent = "يرجى إدخال طولي ضلعين غير سالبين.";
-        return;
-      }
-      const c = Math.sqrt(a * a + b * b);
-      out.textContent = "طول الوتر = " + c;
+    resBox.innerText = resultText;
+    resBox.classList.remove('err-text');
+    expBox.innerHTML = explanation;
+    expBox.style.display = 'none';
+    actionRow.style.display = 'flex';
+    lastDeeperHtml = deeperHtml;
+    clearWarning('تم الحل بنجاح! فيك تكبس "شرح الحل" أو "ما فهمت؟ وضّح لي أكثر!"');
+
+    hist.unshift({ e: raw, r: resultText });
+    renderHist();
+  } catch (err) {
+    showError(err.message || 'تأكد من كتابة الأرقام والأقواس والرموز بشكل صحيح.');
+  }
+}
+
+function renderGeoFields() {
+  var shape = document.getElementById('geoShape').value;
+  var box = document.getElementById('geoFields');
+
+  var fieldsMap = {
+    pythagoras_hyp: [
+      { id: 'a', label: 'الضلع القائم الأول (a)' },
+      { id: 'b', label: 'الضلع القائم الثاني (b)' }
+    ],
+    pythagoras_leg: [
+      { id: 'c', label: 'الوتر (c)' },
+      { id: 'b', label: 'الضلع القائم المعلوم (b)' }
+    ],
+    thales: [
+      { id: 'a', label: 'الجزء الأول (a)' },
+      { id: 'b', label: 'الجزء الثاني (b)' },
+      { id: 'd', label: 'الجزء المقابل (d)' }
+    ],
+    circle: [{ id: 'r', label: 'نصف القطر (r)' }],
+    triangle: [
+      { id: 'base', label: 'طول القاعدة' },
+      { id: 'h', label: 'الارتفاع' }
+    ],
+    trapezoid: [
+      { id: 'b1', label: 'القاعدة الأولى' },
+      { id: 'b2', label: 'القاعدة الثانية' },
+      { id: 'h', label: 'الارتفاع' }
+    ],
+    cylinder: [
+      { id: 'r', label: 'نصف القطر (r)' },
+      { id: 'h', label: 'الارتفاع (h)' }
+    ],
+    cone: [
+      { id: 'r', label: 'نصف القطر (r)' },
+      { id: 'h', label: 'الارتفاع (h)' }
+    ],
+    sphere: [{ id: 'r', label: 'نصف القطر (r)' }]
+  };
+
+  var list = fieldsMap[shape] || [];
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    html += '<div class="geo-field">' +
+            '<label for="gf_' + list[i].id + '">' + list[i].label + '</label>' +
+            '<input type="number" step="any" id="gf_' + list[i].id + '" placeholder="0">' +
+            '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function getNumField(id) {
+  var el = document.getElementById('gf_' + id);
+  if (!el || el.value.trim() === '') return NaN;
+  return parseFloat(el.value);
+}
+
+function solveGeo() {
+  var shape = document.getElementById('geoShape').value;
+  var out = document.getElementById('geo-out');
+  var pi = Math.PI;
+
+  function showGeo(ans, steps, why) {
+    out.style.display = 'block';
+    out.innerHTML = '<div class="geo-ans">' + ans + '</div>' +
+                    '<div>' + steps + '</div>' +
+                    '<div class="exp-why"><b>ليش استخدمنا هالقانون؟</b> ' + why + '</div>';
+  }
+
+  function showGeoErr(msg) {
+    out.style.display = 'block';
+    out.innerHTML = '<div class="geo-ans" style="color:#fca5a5">⚠️ ' + msg + '</div>';
+  }
+
+  if (shape === 'pythagoras_hyp') {
+    var a = getNumField('a');
+    var b = getNumField('b');
+    if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+      showGeoErr('دخل أرقام موجبة أكبر من صفر للضلعين القائمين.');
+      return;
     }
-  </script>
+    var c = formatNum(Math.sqrt(a * a + b * b));
+    showGeo(
+      'طول الوتر c = ' + c,
+      '1. القانون: c² = a² + b²<br>' +
+      '2. نعوض: c² = (' + a + ')² + (' + b + ')² = ' + formatNum(a * a) + ' + ' + formatNum(b * b) + ' = ' + formatNum(a * a + b * b) + '<br>' +
+      '3. ناخذ الجذر التربيعي: c = √(' + formatNum(a * a + b * b) + ') = <b>' + c + '</b>',
+      'لأن المثلث قائم الزاوية، ومربع الوتر يساوي مجموع مربعي الضلعين القائمين.'
+    );
+  } else if (shape === 'pythagoras_leg') {
+    var cLeg = getNumField('c');
+    var bLeg = getNumField('b');
+    if (isNaN(cLeg) || isNaN(bLeg) || cLeg <= 0 || bLeg <= 0) {
+      showGeoErr('دخل أرقام موجبة للوتر والضلع المعلوم.');
+      return;
+    }
+    if (cLeg <= bLeg) {
+      showGeoErr('غلط هندسي: الوتر لازم يكون أطول من أي ضلع قائم!');
+      return;
+    }
+    var aLeg = formatNum(Math.sqrt(cLeg * cLeg - bLeg * bLeg));
+    showGeo(
+      'طول الضلع المجهول a = ' + aLeg,
+      '1. القانون: a² = c² - b²<br>' +
+      '2. نعوض: a² = (' + cLeg + ')² - (' + bLeg + ')² = ' + formatNum(cLeg * cLeg) + ' - ' + formatNum(bLeg * bLeg) + ' = ' + formatNum(cLeg * cLeg - bLeg * bLeg) + '<br>' +
+      '3. ناخذ الجذر التربيعي: a = <b>' + aLeg + '</b>',
+      'نطرح مربع الضلع المعلوم من مربع الوتر لأن الوتر هو أطول ضلع في المثلث القائم.'
+    );
+  } else if (shape === 'thales') {
+    var ta = getNumField('a');
+    var tb = getNumField('b');
+    var td = getNumField('d');
+    if (isNaN(ta) || isNaN(tb) || isNaN(td) || ta <= 0 || tb <= 0 || td <= 0) {
+      showGeoErr('دخل أرقام موجبة للأجزاء الثلاثة.');
+      return;
+    }
+    var tx = formatNum((ta * td) / tb);
+    showGeo(
+      'القطعة المجهولة x = ' + tx,
+      '1. حسب تناسب طاليس: a / b = x / d<br>' +
+      '2. نضرب تقاطعياً: b × x = a × d → ' + tb + 'x = ' + formatNum(ta * td) + '<br>' +
+      '3. نقسم على ' + tb + ': x = <b>' + tx + '</b>',
+      'لأن المستقيمات الموازية تقسم الأضلاع المتقاطعة إلى أجزاء متناسبة.'
+    );
+  } else if (shape === 'circle') {
+    var r = getNumField('r');
+    if (isNaN(r) || r <= 0) {
+      showGeoErr('دخل نصف قطر موجب أكبر من صفر.');
+      return;
+    }
+    var area = formatNum(pi * r * r);
+    var circ = formatNum(2 * pi * r);
+    showGeo(
+      'المساحة ≈ ' + area + '  ،  المحيط ≈ ' + circ,
+      '1. مساحة الدائرة = π × r² = π × (' + r + ')² ≈ <b>' + area + '</b><br>' +
+      '2. محيط الدائرة = 2 × π × r = 2 × π × ' + r + ' ≈ <b>' + circ + '</b>',
+      'نستخدم π ≈ 3.14159 لحساب مساحة السطح والمحيط الخارجي للدائرة.'
+    );
+  } else if (shape === 'triangle') {
+    var base = getNumField('base');
+    var h = getNumField('h');
+    if (isNaN(base) || isNaN(h) || base <= 0 || h <= 0) {
+      showGeoErr('دخل قاعدة وارتفاع موجبين.');
+      return;
+    }
+    var triArea = formatNum(0.5 * base * h);
+    showGeo(
+      'مساحة المثلث = ' + triArea,
+      '1. القانون: المساحة = (القاعدة × الارتفاع) ÷ 2<br>' +
+      '2. نعوض: (' + base + ' × ' + h + ') ÷ 2 = <b>' + triArea + '</b>',
+      'لأن مساحة المثلث تساوي نصف مساحة متوازي الأضلاع المشترك معه بالقاعدة والارتفاع.'
+    );
+  } else if (shape === 'trapezoid') {
+    var b1 = getNumField('b1');
+    var b2 = getNumField('b2');
+    var th = getNumField('h');
+    if (isNaN(b1) || isNaN(b2) || isNaN(th) || b1 <= 0 || b2 <= 0 || th <= 0) {
+      showGeoErr('دخل القاعدتين والارتفاع بأرقام موجبة.');
+      return;
+    }
+    var trapArea = formatNum(((b1 + b2) / 2) * th);
+    showGeo(
+      'مساحة شبه المنحرف = ' + trapArea,
+      '1. القانون: المساحة = ((القاعدة الأولى + القاعدة الثانية) ÷ 2) × الارتفاع<br>' +
+      '2. نعوض: ((' + b1 + ' + ' + b2 + ') ÷ 2) × ' + th + ' = <b>' + trapArea + '</b>',
+      'نأخذ متوسط القاعدتين المتوازيتين ثم نضربه بالارتفاع العمودي.'
+    );
+  } else if (shape === 'cylinder') {
+    var cr = getNumField('r');
+    var ch = getNumField('h');
+    if (isNaN(cr) || isNaN(ch) || cr <= 0 || ch <= 0) {
+      showGeoErr('دخل نصف قطر وارتفاع موجبين للأسطوانة.');
+      return;
+    }
+    var cVol = formatNum(pi * cr * cr * ch);
+    var cLat = formatNum(2 * pi * cr * ch);
+    showGeo(
+      'الحجم ≈ ' + cVol + '  ،  المساحة الجانبية ≈ ' + cLat,
+      '1. الحجم = مساحة القاعدة × الارتفاع = π × r² × h ≈ <b>' + cVol + '</b><br>' +
+      '2. المساحة الجانبية = محيط القاعدة × الارتفاع = 2 × π × r × h ≈ <b>' + cLat + '</b>',
+      'الأسطوانة قاعدتها دائرية، فالحجم هو مساحة الدائرة مضروبة بالارتفاع.'
+    );
+  } else if (shape === 'cone') {
+    var knR = getNumField('r');
+    var knH = getNumField('h');
+    if (isNaN(knR) || isNaN(knH) || knR <= 0 || knH <= 0) {
+      showGeoErr('دخل نصف قطر وارتفاع موجبين للمخروط.');
+      return;
+    }
+    var coneVol = formatNum((pi * knR * knR * knH) / 3);
+    showGeo(
+      'حجم المخروط ≈ ' + coneVol,
+      '1. القانون: الحجم = (1 ÷ 3) × π × r² × h<br>' +
+      '2. نعوض: (π × (' + knR + ')² × ' + knH + ') ÷ 3 ≈ <b>' + coneVol + '</b>',
+      'حجم المخروط يساوي ثلث حجم الأسطوانة المساوية له بالقاعدة والارتفاع.'
+    );
+  } else if (shape === 'sphere') {
+    var sr = getNumField('r');
+    if (isNaN(sr) || sr <= 0) {
+      showGeoErr('دخل نصف قطر موجب للكرة.');
+      return;
+    }
+    var sVol = formatNum((4 / 3) * pi * sr * sr * sr);
+    var sArea = formatNum(4 * pi * sr * sr);
+    showGeo(
+      'الحجم ≈ ' + sVol + '  ،  المساحة السطحية ≈ ' + sArea,
+      '1. حجم الكرة = (4 ÷ 3) × π × r³ ≈ <b>' + sVol + '</b><br>' +
+      '2. المساحة السطحية = 4 × π × r² ≈ <b>' + sArea + '</b>',
+      'هذه القوانين القياسية للكرة بدلالة نصف القطر r.'
+    );
+  }
+}
+
+function parseArabicMathSpeech(text) {
+  var t = text.trim();
+  var arDigits = '٠١٢٣٤٥٦٧٨٩';
+  for (var i = 0; i < 10; i++) {
+    t = t.split(arDigits[i]).join(String(i));
+  }
+  t = t
+    .replace(/زائد|جمع/g, ' + ')
+    .replace(/ناقص|طرح/g, ' - ')
+    .replace(/ضرب|في/g, ' × ')
+    .replace(/تقسيم|على|قسمة/g, ' ÷ ')
+    .replace(/يساوي|تساوي/g, ' = ')
+    .replace(/أكبر من أو يساوي/g, ' >= ')
+    .replace(/أصغر من أو يساوي/g, ' <= ')
+    .replace(/أكبر من/g, ' > ')
+    .replace(/أصغر من/g, ' < ')
+    .replace(/سين|إكس|اكس/g, 'x')
+    .replace(/تربيع|أس اثنين|اس اثنين/g, '^2')
+    .replace(/تكعيب|أس ثلاثة|اس ثلاثة/g, '^3')
+    .replace(/جذر/g, '√(');
+
+  var openSqrt = (t.match(/√\(/g) || []).length;
+  var closeParen = (t.match(/\)/g) || []).length;
+  for (var j = 0; j < openSqrt - closeParen; j++) {
+    t += ')';
+  }
+  return t.replace(/\s+/g, ' ').trim();
+}
+
+function stopVoice() {
+  isListening = false;
+  var btn = document.getElementById('micBtn');
+  btn.classList.remove('on');
+  btn.innerText = '🎙️ زر الاستماع: اضغط للتحدث';
+  if (recognition) {
+    try {
+      recognition.stop();
+    } catch (e) {}
+  }
+}
+
+function toggleVoice() {
+  var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    setWarning('المتصفح الحالي ما بيدعم الاستماع الصوتي.');
+    return;
+  }
+
+  if (isListening) {
+    stopVoice();
+    clearWarning('تم إيقاف الاستماع');
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = 'ar-SA';
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+
+  var btn = document.getElementById('micBtn');
+  var gotFinal = false;
+
+  recognition.onstart = function() {
+    isListening = true;
+    gotFinal = false;
+    btn.classList.add('on');
+    btn.innerText = '⏹️ عم أسمعك... اكبس هون للإيقاف';
+    clearWarning('احكي المعادلة أو العملية بصوت واضح...');
+  };
+
+  recognition.onresult = function(event) {
+    var transcript = '';
+    for (var i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        gotFinal = true;
+      }
+    }
+    var converted = parseArabicMathSpeech(transcript);
+    disp.value = converted;
+    clearWarning(gotFinal ? 'تم التقاط الكلام وعم نحل...' : 'عم أسمع: ' + converted);
+
+    if (gotFinal) {
+      stopVoice();
+      solve();
+    }
+  };
+
+  recognition.onerror = function(event) {
+    var msg = 'ما قدرت ألقط الصوت، جرب مرة ثانية.';
+    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+      msg = 'افتح صلاحية الميكروفون من إعدادات المتصفح.';
+    } else if (event.error === 'no-speech') {
+      msg = 'ما سمعت صوت، اكبس زر الاستماع واحكي بوضوح.';
+    } else if (event.error === 'network') {
+      msg = 'في مشكلة بالشبكة أثناء تحويل الصوت.';
+    }
+    stopVoice();
+    showError(msg);
+  };
+
+  recognition.onend = function() {
+    var wasListening = isListening;
+    isListening = false;
+    btn.classList.remove('on');
+    btn.innerText = '🎙️ زر الاستماع: اضغط للتحدث';
+    if (wasListening && !gotFinal && !disp.value.trim()) {
+      clearWarning('خلص وقت الاستماع وما تسجل شي، جرب مرة ثانية.');
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (e) {
+    stopVoice();
+    showError('ما قدر يشغل الميكروفون، جرب مرة ثانية.');
+  }
+}
+</script>
 </body>
 </html>
