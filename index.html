@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آلة حاسبة - رياضيات الصف التاسع</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      font-size: 20px;
+      margin-top: 0;
+      text-align: center;
+      color: #38bdf8;
+    }
+    .box {
+      background: #0f172a;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #14532d;
+      color: #dcfce7;
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>آلة حاسبة رياضيات الصف التاسع</h1>
+
+    <div class="box">
+      <strong>1. حل معادلة خطية: أ س + ب = 0</strong>
+      <label>قيمة أ:</label>
+      <input type="number" id="linA" step="any" placeholder="مثال: 2" />
+      <label>قيمة ب:</label>
+      <input type="number" id="linB" step="any" placeholder="مثال: -6" />
+      <button onclick="solveLinear()">احسب س</button>
+      <div class="result" id="linRes"></div>
+    </div>
+
+    <div class="box">
+      <strong>2. محيط ومساحة المستطيل</strong>
+      <label>الطول:</label>
+      <input type="number" id="rectL" step="any" placeholder="مثال: 8" />
+      <label>العرض:</label>
+      <input type="number" id="rectW" step="any" placeholder="مثال: 5" />
+      <button onclick="calcRect()">احسب المحيط والمساحة</button>
+      <div class="result" id="rectRes"></div>
+    </div>
+
+    <div class="box">
+      <strong>3. نظرية فيثاغورس (الوتر = √(أ² + ب²))</strong>
+      <label>الضلع الأول (أ):</label>
+      <input type="number" id="pyA" step="any" placeholder="مثال: 3" />
+      <label>الضلع الثاني (ب):</label>
+      <input type="number" id="pyB" step="any" placeholder="مثال: 4" />
+      <button onclick="calcPyth()">احسب الوتر</button>
+      <div class="result" id="pyRes"></div>
+    </div>
+  </div>
+
+  <script>
+    function solveLinear() {
+      const a = parseFloat(document.getElementById("linA").value);
+      const b = parseFloat(document.getElementById("linB").value);
+      const out = document.getElementById("linRes");
+      if (isNaN(a) || isNaN(b)) {
+        out.textContent = "يرجى إدخال قيمتي أ و ب.";
+        return;
+      }
+      if (a === 0) {
+        out.textContent = b === 0 ? "عدد لا نهائي من الحلول." : "لا يوجد حل.";
+        return;
+      }
+      const x = -b / a;
+      out.textContent = "قيمة س = " + x;
+    }
+
+    function calcRect() {
+      const l = parseFloat(document.getElementById("rectL").value);
+      const w = parseFloat(document.getElementById("rectW").value);
+      const out = document.getElementById("rectRes");
+      if (isNaN(l) || isNaN(w) || l < 0 || w < 0) {
+        out.textContent = "يرجى إدخال طول وعرض صحيحين غير سالبين.";
+        return;
+      }
+      const perimeter = 2 * (l + w);
+      const area = l * w;
+      out.textContent = "المحيط = " + perimeter + " | المساحة = " + area;
+    }
+
+    function calcPyth() {
+      const a = parseFloat(document.getElementById("pyA").value);
+      const b = parseFloat(document.getElementById("pyB").value);
+      const out = document.getElementById("pyRes");
+      if (isNaN(a) || isNaN(b) || a < 0 || b < 0) {
+        out.textContent = "يرجى إدخال طولي ضلعين غير سالبين.";
+        return;
+      }
+      const c = Math.sqrt(a * a + b * b);
+      out.textContent = "طول الوتر = " + c;
+    }
+  </script>
+</body>
+</html>
