@@ -2,52 +2,112 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>👑 حاسبة الصف التاسع الملكية - النسخة الفاخرة</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة الصف التاسع الملكية</title>
   <style>
     :root {
-      --bg-dark: #07090f;
+      --bg-dark: #06080e;
       --card-bg: #111625;
-      --card-border: #2a324b;
       --gold-primary: #f5b942;
-      --gold-light: #ffd97d;
-      --gold-dark: #b88218;
-      --purple-accent: #7c3aed;
-      --purple-glow: rgba(124, 58, 237, 0.35);
+      --gold-dark: #c98a12;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --btn-bg: #1b2238;
-      --btn-hover: #273152;
-      --danger: #e11d48;
+      --border: #26304a;
+      --accent: #7c3aed;
       --success: #10b981;
+      --danger: #ef4444;
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
-      padding: 16px;
-      background: radial-gradient(circle at 15% 10%, #1e1338 0%, #0a0d17 45%, #040509 100%);
-      color: var(--text-main);
       min-height: 100vh;
+      background: radial-gradient(circle at 18% 12%, #2c1d5a 0%, #0b1021 48%, #04060c 100%);
+      color: var(--text-main);
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      padding: 12px;
     }
 
-    .app-container {
+    .app {
       width: 100%;
       max-width: 480px;
-      background: linear-gradient(180deg, rgba(17, 22, 37, 0.96) 0%, rgba(10, 14, 24, 0.98) 100%);
-      border: 1px solid rgba(245, 185, 66, 0.35);
+      background: rgba(17, 22, 37, 0.94);
+      border: 1px solid rgba(245, 185, 66, 0.25);
       border-radius: 26px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(245, 185, 66, 0.08);
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* شاشة الترحيب الملكية */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #231547 0%, #0d111f 55%, #05070c 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      padding: 20px;
+      text-align: center;
+    }
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-card {
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      background: rgba(17, 22, 37, 0.85);
+      padding: 32px 24px;
+      border-radius: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(245, 185, 66, 0.18);
+      max-width: 350px;
+      width: 100%;
+    }
+    .splash-crown {
+      font-size: 64px;
+      filter: drop-shadow(0 0 18px rgba(245, 185, 66, 0.65));
+      animation: bounceCrown 1.6s infinite ease-in-out;
+    }
+    .splash-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 10px;
+      background: linear-gradient(90deg, #ffe8a3, var(--gold-primary), #e29d18);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .splash-sub {
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+    .splash-enter-btn {
+      margin-top: 20px;
+      padding: 12px 26px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #07090f;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @keyframes bounceCrown {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
     }
 
     /* الترويسة */
@@ -55,30 +115,49 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-
     .brand {
-      font-size: 19px;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--gold-light), var(--gold-primary), #e29d18);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       display: flex;
       align-items: center;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-primary);
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
       gap: 6px;
     }
-
-    .history-btn {
-      background: rgba(245, 185, 66, 0.12);
-      border: 1px solid rgba(245, 185, 66, 0.4);
-      color: var(--gold-light);
-      padding: 6px 12px;
+    .icon-btn {
+      background: #1a2238;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 10px;
       border-radius: 12px;
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:hover { border-color: var(--gold-primary); }
+    .danger-btn {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -87,870 +166,943 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: #0a0d17;
-      padding: 6px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-      border: 1px solid var(--card-border);
+      margin-bottom: 10px;
     }
-
     .tab-btn {
-      padding: 11px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #151c30;
       color: var(--text-muted);
-      background: transparent;
-      transition: all 0.25s ease;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #07090f;
+      border-color: transparent;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
-      color: #0b0e17;
-      box-shadow: 0 4px 15px rgba(245, 185, 66, 0.35);
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* محدد نوع المسألة */
+    .mode-bar {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      margin-bottom: 8px;
+      padding-bottom: 2px;
+    }
+    .mode-btn {
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #12182a;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: rgba(124, 58, 237, 0.25);
+      border-color: #8b5cf6;
+      color: #e9d5ff;
     }
 
     /* أمثلة سريعة */
-    .examples {
+    .chips {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       margin-bottom: 8px;
-      scrollbar-width: none;
     }
-    .examples::-webkit-scrollbar { display: none; }
-
-    .ex-chip {
+    .chip {
       white-space: nowrap;
-      background: #171e31;
-      border: 1px solid #2e3856;
-      color: var(--gold-light);
-      padding: 6px 12px;
+      background: #161e33;
+      border: 1px solid var(--border);
+      color: #ffd97d;
+      padding: 5px 10px;
       border-radius: 20px;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
       direction: ltr;
     }
 
-    /* شاشة العرض */
-    .display-box {
-      background: #06080e;
-      border: 1.5px solid #2f3b5c;
+    /* الشاشة */
+    .screen {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px;
+      padding: 12px;
       margin-bottom: 12px;
-      box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.8);
     }
-
     .expr-input {
       width: 100%;
       background: transparent;
       border: none;
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: bold;
-      text-align: left;
-      direction: ltr;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
       outline: none;
-      min-height: 36px;
+      direction: ltr;
+      text-align: left;
+      padding: 6px 2px;
     }
-
+    .sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #24304d;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .sub-input {
+      width: 85px;
+      background: #13192b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #ffd97d;
+      padding: 4px 8px;
+      font-size: 13px;
+      direction: ltr;
+      text-align: center;
+      outline: none;
+    }
+    .detected-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #07090f;
+      background: var(--gold-primary);
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
     .result-box {
       margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
-      color: var(--gold-light);
-      font-size: 15px;
+      font-size: 13px;
       line-height: 1.7;
+      color: #e2e8f0;
       min-height: 28px;
+    }
+    .step-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .err-box {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 12px;
+      padding: 9px;
+      color: #fca5a5;
     }
 
     /* لوحة المفاتيح */
     .keypad {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
-
     .key {
-      padding: 14px 4px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: var(--btn-bg);
-      color: var(--text-main);
-      font-size: 18px;
+      padding: 13px 4px;
+      border-radius: 13px;
+      border: 1px solid #26314d;
+      background: #182036;
+      color: #f8fafc;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s, background 0.2s;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      transition: transform 0.08s;
     }
-
-    .key:active { transform: scale(0.94); }
-    .key:hover { background: var(--btn-hover); }
-
-    /* زر المتغير x البنفسجي الفخم */
-    .key-x {
-      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
-      color: #fff;
-      font-style: italic;
-      font-family: 'Times New Roman', serif;
-      font-size: 22px;
-      border: 1px solid #a78bfa;
-      box-shadow: 0 4px 12px var(--purple-glow);
-    }
-
-    /* أزرار العمليات */
-    .key-op {
-      background: rgba(245, 185, 66, 0.15);
-      color: var(--gold-light);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      font-size: 20px;
-    }
-
-    .key-clear {
-      background: rgba(225, 29, 72, 0.2);
-      color: #fda4af;
-      border: 1px solid rgba(225, 29, 72, 0.45);
-      font-size: 14px;
-    }
-
-    .key-solve {
-      grid-column: span 5;
-      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    .key:active { transform: scale(0.95); }
+    .key.op { background: #26203a; color: #ffd97d; border-color: #3d335c; }
+    .key.x-btn { background: linear-gradient(135deg, #6d28d9, #4c1d95); border-color: #8b5cf6; font-style: italic; }
+    .key.danger { background: #3b1720; color: #fda4af; border-color: #6b2232; font-size: 13px; }
+    .key.solve {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #07090f;
-      font-size: 18px;
-      font-weight: 800;
-      padding: 14px;
       border: none;
-      margin-top: 4px;
-      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.35);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px;
     }
 
-    /* قسم الهندسة والصور */
-    .geo-section {
-      display: none;
-    }
-    .geo-section.active {
-      display: block;
-    }
-
-    .upload-card {
-      background: rgba(124, 58, 237, 0.08);
-      border: 2px dashed rgba(245, 185, 66, 0.5);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .geo-card {
-      background: #0d1220;
-      border: 1px solid var(--card-border);
+    /* بطاقات الهندسة المحسّنة */
+    .geo-banner {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(124, 58, 237, 0.14));
+      border: 1px solid rgba(245, 185, 66, 0.35);
       border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    .geo-card {
+      background: linear-gradient(180deg, #161f36 0%, #111728 100%);
+      border: 1px solid rgba(245, 185, 66, 0.22);
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-
-    .geo-card h3 {
-      margin: 0 0 10px 0;
-      font-size: 15px;
-      color: var(--gold-light);
+    .geo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
     }
-
+    .geo-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-primary);
+    }
+    .geo-tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-weight: 700;
+    }
+    .geo-rule {
+      font-size: 11.5px;
+      color: #94a3b8;
+      background: rgba(6, 8, 14, 0.55);
+      padding: 6px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border-right: 3px solid var(--gold-primary);
+    }
     .geo-inputs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 9px;
     }
-
-    .geo-input {
+    .geo-inputs input {
       width: 100%;
-      padding: 10px;
+      padding: 8px;
       border-radius: 10px;
-      border: 1px solid #334155;
-      background: #171e31;
-      color: white;
-      font-size: 14px;
+      border: 1px solid var(--border);
+      background: #0a0e19;
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
       outline: none;
     }
-
+    .geo-inputs input:focus {
+      border-color: var(--gold-primary);
+    }
     .geo-btn {
       width: 100%;
       padding: 10px;
+      border-radius: 11px;
       border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: #07090f;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .geo-result {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #34d399;
-      font-weight: bold;
-      line-height: 1.6;
-    }
-
-    .mini-upload {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 6px 12px;
-      background: rgba(124, 58, 237, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: #ddd6fe;
-      border-radius: 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .mini-preview {
-      max-width: 100%;
-      max-height: 160px;
-      border-radius: 10px;
-      margin-top: 8px;
-      display: none;
-      border: 1px solid var(--gold-primary);
-    }
-
-    .step-box {
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.08);
-      border-right: 3px solid var(--success);
-      color: #e2e8f0;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-weight: 700;
       font-size: 13px;
-      line-height: 1.8;
+      cursor: pointer;
+    }
+    .geo-res { margin-top: 9px; font-size: 12.5px; line-height: 1.7; }
+    .img-upload {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .preview-img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-top: 7px;
+      display: none;
+      border: 1px solid var(--border);
+      background: #070a12;
     }
 
-    /* نافذة الحافظة */
+    /* النوافذ المنبثقة (السجل والإعدادات) */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       justify-content: center;
       align-items: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 950;
     }
     .modal.active { display: flex; }
     .modal-content {
-      background: #111625;
-      border: 1px solid var(--gold-primary);
-      border-radius: 20px;
       width: 100%;
       max-width: 420px;
+      background: #111625;
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 22px;
       padding: 18px;
-      max-height: 80vh;
+      max-height: 82vh;
       overflow-y: auto;
+    }
+    .guide-section {
+      background: #171f36;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    .guide-section h4 {
+      margin: 0 0 6px 0;
+      color: var(--gold-primary);
+      font-size: 13.5px;
+    }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #222c46;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
 
-<div class="app-container">
-  <!-- الترويسة -->
-  <div class="header">
-    <div class="brand">👑 حاسبة التاسع الملكية</div>
-    <button class="history-btn" onclick="toggleHistory()">📜 الحافظة (<span id="histCount">0</span>)</button>
-  </div>
-
-  <!-- التبويبات -->
-  <div class="tabs">
-    <button class="tab-btn active" id="tabAlg" onclick="switchTab('alg')">📐 الجبر والمعادلات</button>
-    <button class="tab-btn" id="tabGeo" onclick="switchTab('geo')">📏 الهندسة والصور</button>
-  </div>
-
-  <!-- قسم الجبر والمعادلات -->
-  <div id="algSection">
-    <div class="examples">
-      <div class="ex-chip" onclick="setExpr('2x+6=14')">2x+6=14</div>
-      <div class="ex-chip" onclick="setExpr('-3x+6>0')">-3x+6>0</div>
-      <div class="ex-chip" onclick="setExpr('x^2-5x+6=0')">x²-5x+6=0</div>
-      <div class="ex-chip" onclick="setExpr('sin(30)+cos(60)')">sin(30)+cos(60)</div>
-      <div class="ex-chip" onclick="setExpr('√(49)+2^3')">√(49)+2³</div>
-    </div>
-
-    <div class="display-box">
-      <input type="text" id="exprInput" class="expr-input" placeholder="اكتب معادلة أو متراجحة أو دالة مثلثية" />
-      <div class="result-box" id="algResult">أدخل المسألة واضغط "👑 احسب / حل مع الشرح"</div>
-    </div>
-
-    <div class="keypad">
-      <!-- الصف 1: الدوال المثلثية والجذر والقوى -->
-      <button class="key" style="font-size:14px;" onclick="insert('sin(')">sin</button>
-      <button class="key" style="font-size:14px;" onclick="insert('cos(')">cos</button>
-      <button class="key" style="font-size:14px;" onclick="insert('tan(')">tan</button>
-      <button class="key" onclick="insert('√(')">√</button>
-      <button class="key" onclick="insert('^2')">x²</button>
-
-      <!-- الصف 2: المتغير والأقواس والرموز -->
-      <button class="key key-x" onclick="insert('x')" title="المتغير المجهول x">x</button>
-      <button class="key" onclick="insert('^')">xʸ</button>
-      <button class="key" dir="ltr" onclick="insert('(')" title="فتح قوس">(</button>
-      <button class="key" dir="ltr" onclick="insert(')')" title="إغلاق قوس">)</button>
-      <button class="key" onclick="insert('π')">π</button>
-
-      <!-- الصف 3: المساواة والمتراجحات -->
-      <button class="key key-op" dir="ltr" onclick="insert('=')">=</button>
-      <button class="key key-op" dir="ltr" onclick="insert('>')" title="أكبر من">&gt;</button>
-      <button class="key key-op" dir="ltr" onclick="insert('<')" title="أصغر من">&lt;</button>
-      <button class="key key-op" dir="ltr" onclick="insert('≥')" title="أكبر أو يساوي">≥</button>
-      <button class="key key-op" dir="ltr" onclick="insert('≤')" title="أصغر أو يساوي">≤</button>
-
-      <!-- الصف 4 -->
-      <button class="key" onclick="insert('7')">7</button>
-      <button class="key" onclick="insert('8')">8</button>
-      <button class="key" onclick="insert('9')">9</button>
-      <button class="key key-clear" onclick="backspace()">مسح ⌫</button>
-      <button class="key key-clear" onclick="clearAll()">الكل C</button>
-
-      <!-- الصف 5 -->
-      <button class="key" onclick="insert('4')">4</button>
-      <button class="key" onclick="insert('5')">5</button>
-      <button class="key" onclick="insert('6')">6</button>
-      <button class="key key-op" onclick="insert('×')">×</button>
-      <button class="key key-op" onclick="insert('÷')">÷</button>
-
-      <!-- الصف 6 -->
-      <button class="key" onclick="insert('1')">1</button>
-      <button class="key" onclick="insert('2')">2</button>
-      <button class="key" onclick="insert('3')">3</button>
-      <button class="key key-op" onclick="insert('+')">+</button>
-      <button class="key key-op" onclick="insert('-')">-</button>
-
-      <!-- الصف 7 -->
-      <button class="key" onclick="insert('0')">0</button>
-      <button class="key" onclick="insert('.')">.</button>
-      <button class="key key-solve" style="grid-column: span 3; margin-top:0; font-size:15px;" onclick="solveExpression()">
-        👑 احسب / حل مع الشرح
-      </button>
+  <!-- اللقطة الترحيبية الملكية -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-card">
+      <div class="splash-crown">👑</div>
+      <div class="splash-title">حاسبة الصف التاسع الملكية</div>
+      <div class="splash-sub">المنهاج السوري الشامل • الجبر والهندسة<br>نشر واختزال، تعويض، معادلات، متراجحات مع الشرح الكامل</div>
+      <button class="splash-enter-btn" onclick="document.getElementById('splashScreen').classList.add('hide')">✨ ادخل إلى الحاسبة</button>
     </div>
   </div>
 
-  <!-- قسم الهندسة والصور -->
-  <div id="geoSection" class="geo-section">
-    <div class="upload-card">
-      <div style="font-size: 13px; color: var(--gold-light); font-weight: bold;">ℹ️ ملاحظة علمية هامة عند إرفاق الصور</div>
-      <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
-        يمكنك إرفاق صورة الشكل الهندسي داخل كل مبرهنة بالأسفل لتبقى معروضة أمامك أثناء الحل. ولضمان دقة 100% دون أخطاء قراءة آلية، أدخل الأرقام الظاهرة في الشكل داخل الحقول للحصول على البرهان والخطوات كاملة.
-      </div>
-    </div>
-
-    <!-- 1. مبرهنة فيثاغورس وعكسها -->
-    <div class="geo-card">
-      <h3>1. مبرهنة فيثاغورس (في المثلث القائم) وعكسها</h3>
-      <div class="geo-inputs">
-        <input type="number" id="pyA" class="geo-input" placeholder="الضلع الأول (a)" step="any" />
-        <input type="number" id="pyB" class="geo-input" placeholder="الضلع الثاني (b)" step="any" />
-        <input type="number" id="pyC" class="geo-input" placeholder="الوتر (c) اختياري للعكس" step="any" style="grid-column: span 2;" />
-      </div>
-      <button class="geo-btn" onclick="calcPyth()">احسب الوتر / تحقق من عكس فيثاغورس</button>
-      <label class="mini-upload">📷 إرفاق صورة المسألة<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="previewCardImage(event, 'pyImg')" /></label>
-      <img id="pyImg" class="mini-preview" alt="صورة فيثاغورس" />
-      <div class="geo-result" id="pyRes"></div>
-    </div>
-
-    <!-- 2. مبرهنة تالس -->
-    <div class="geo-card">
-      <h3>2. مبرهنة تالس (النسب المتساوية: a / b = c / d)</h3>
-      <div class="geo-inputs">
-        <input type="number" id="thA" class="geo-input" placeholder="a (معلوم)" step="any" />
-        <input type="number" id="thB" class="geo-input" placeholder="b (معلوم)" step="any" />
-        <input type="number" id="thC" class="geo-input" placeholder="c (معلوم)" step="any" />
-        <input type="text" class="geo-input" value="d = ؟ (المطلوب)" disabled style="color:#f5b942;" />
-      </div>
-      <button class="geo-btn" onclick="calcThales()">احسب الضلع المجهول (d) مع الشرح</button>
-      <label class="mini-upload">📷 إرفاق صورة المسألة<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="previewCardImage(event, 'thImg')" /></label>
-      <img id="thImg" class="mini-preview" alt="صورة تالس" />
-      <div class="geo-result" id="thRes"></div>
-    </div>
-
-    <!-- 3. النسب المثلثية في المثلث القائم -->
-    <div class="geo-card">
-      <h3>3. النسب المثلثية في المثلث القائم (بالدرجات)</h3>
-      <div class="geo-inputs">
-        <input type="number" id="triOpp" class="geo-input" placeholder="المقابل" step="any" />
-        <input type="number" id="triAdj" class="geo-input" placeholder="المجاور" step="any" />
-        <input type="number" id="triHyp" class="geo-input" placeholder="الوتر" step="any" style="grid-column: span 2;" />
-      </div>
-      <button class="geo-btn" onclick="calcTrigTriangle()">احسب sin / cos / tan والزاوية</button>
-      <label class="mini-upload">📷 إرفاق صورة المسألة<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="previewCardImage(event, 'triImg')" /></label>
-      <img id="triImg" class="mini-preview" alt="صورة المثلث" />
-      <div class="geo-result" id="triRes"></div>
-    </div>
-
-    <!-- 4. الزوايا في الدائرة -->
-    <div class="geo-card">
-      <h3>4. الزوايا في الدائرة (المحيطية والمركزية)</h3>
-      <div class="geo-inputs">
-        <input type="number" id="arcDeg" class="geo-input" placeholder="قياس القوس المقابل (بالدرجة)" step="any" style="grid-column: span 2;" />
-      </div>
-      <button class="geo-btn" onclick="calcCircleAngles()">احسب الزاوية المركزية والمحيطية</button>
-      <label class="mini-upload">📷 إرفاق صورة المسألة<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="previewCardImage(event, 'circImg')" /></label>
-      <img id="circImg" class="mini-preview" alt="صورة الدائرة" />
-      <div class="geo-result" id="circRes"></div>
-    </div>
-
-    <!-- 5. المستطيل والمربع -->
-    <div class="geo-card">
-      <h3>5. المستطيل والمربع</h3>
-      <div class="geo-inputs">
-        <input type="number" id="rectL" class="geo-input" placeholder="الطول" step="any" />
-        <input type="number" id="rectW" class="geo-input" placeholder="العرض" step="any" />
-      </div>
-      <button class="geo-btn" onclick="calcRect()">احسب المحيط والمساحة والقطر</button>
-      <label class="mini-upload">📷 إرفاق صورة المسألة<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="previewCardImage(event, 'rectImg')" /></label>
-      <img id="rectImg" class="mini-preview" alt="صورة المستطيل" />
-      <div class="geo-result" id="rectRes"></div>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة الحافظة -->
-<div id="historyModal" class="modal" onclick="if(event.target===this) toggleHistory()">
-  <div class="modal-content">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <strong style="color:#ffd97d;">📜 حافظة العمليات السابقة</strong>
-      <button onclick="toggleHistory()" style="background:none; border:none; color:#f8fafc; font-size:18px; cursor:pointer;">✖</button>
-    </div>
-    <div id="historyList" style="font-size:13px; color:#cbd5e1;">لا توجد عمليات محفوظة بعد.</div>
-  </div>
-</div>
-
-<script>
-  let historyData = [];
-
-  function switchTab(tab) {
-    const algSec = document.getElementById('algSection');
-    const geoSec = document.getElementById('geoSection');
-    const tabAlg = document.getElementById('tabAlg');
-    const tabGeo = document.getElementById('tabGeo');
-    if (tab === 'alg') {
-      algSec.style.display = 'block';
-      geoSec.classList.remove('active');
-      tabAlg.classList.add('active');
-      tabGeo.classList.remove('active');
-    } else {
-      algSec.style.display = 'none';
-      geoSec.classList.add('active');
-      tabGeo.classList.add('active');
-      tabAlg.classList.remove('active');
-    }
-  }
-
-  /* تنظيف وتحضير التعبير الرياضي وإغلاق الأقواس تلقائياً ودعم الدوال المثلثية بالدرجات */
-  function normalizeMath(s) {
-    let str = s
-      .replace(/×/g, '*')
-      .replace(/÷/g, '/')
-      .replace(/−/g, '-')
-      .replace(/π/g, 'Math.PI')
-      .replace(/√\(/g, 'Math.sqrt(')
-      .replace(/√(\d+(\.\d+)?)/g, 'Math.sqrt($1)')
-      .replace(/sin\(/gi, 'sinDeg(')
-      .replace(/cos\(/gi, 'cosDeg(')
-      .replace(/tan\(/gi, 'tanDeg(')
-      .replace(/\^/g, '**')
-      .replace(/(\d)(x|Math\.|sinDeg|cosDeg|tanDeg|\()/gi, '$1*$2')
-      .replace(/(\))(\d|x|Math\.|sinDeg|cosDeg|tanDeg|\()/gi, '$1*$2')
-      .replace(/(x)(\d|\(|Math\.|sinDeg|cosDeg|tanDeg)/gi, '$1*$2');
-
-    // إغلاق الأقواس المفتوحة تلقائياً لتجنب خطأ الجذر √(9 بدون إغلاق القوس
-    const openCount = (str.match(/\(/g) || []).length;
-    const closeCount = (str.match(/\)/g) || []).length;
-    if (openCount > closeCount) {
-      str += ')'.repeat(openCount - closeCount);
-    }
-    return str;
-  }
-
-  function evalMath(str) {
-    const sinDeg = (d) => Math.sin(d * Math.PI / 180);
-    const cosDeg = (d) => Math.cos(d * Math.PI / 180);
-    const tanDeg = (d) => Math.tan(d * Math.PI / 180);
-    return Function('sinDeg', 'cosDeg', 'tanDeg', `"use strict"; return (${str});`)(sinDeg, cosDeg, tanDeg);
-  }
-
-  /* محرك الحل الدقيق للمعادلات والمتراجحات والعمليات الحسابية والدوال المثلثية */
-  function solveExpression() {
-    let raw = document.getElementById('exprInput').value.trim();
-        const out = document.getElementById('algResult');
-    if (!raw) {
-      out.textContent = 'يرجى كتابة معادلة أو متراجحة أو عملية حسابية أولاً.';
-      return;
-    }
-
-    // 1. فحص المتراجحات (≥, ≤, >, <)
-    const ineqMatch = raw.match(/(≥|≤|>|<)/);
-    if (ineqMatch) {
-      const op = ineqMatch[0];
-      const parts = raw.split(op);
-      if (parts.length !== 2) {
-        out.textContent = 'صيغة المتراجحة غير صحيحة.';
-        return;
-      }
-      const lhs = normalizeMath(parts[0]);
-      const rhs = normalizeMath(parts[1]);
-
-      const evalDiff = (xVal) => {
-        try {
-          const f = (s) => s.replace(/x/gi, `(${xVal})`);
-          return evalMath(f(lhs)) - evalMath(f(rhs));
-        } catch {
-          return NaN;
-        }
-      };
-
-      const y0 = evalDiff(0);
-      const y1 = evalDiff(1);
-      if (isNaN(y0) || isNaN(y1)) {
-        out.textContent = 'تأكد من كتابة المتراجحة بشكل صحيح.';
-        return;
-      }
-
-      const b = y1 - y0; // معامل x
-      const c = y0;     // الحد الثابت
-      if (Math.abs(b) < 1e-9) {
-        const holds = (op === '>') ? c > 0 : (op === '<') ? c < 0 : (op === '≥') ? c >= 0 : c <= 0;
-        out.innerHTML = holds
-          ? `<div class="step-box">✅ المتراجحة محققة لجميع القيم الحقيقية (x ∈ ℝ).</div>`
-          : `<div class="step-box">❌ المتراجحة مستحيلة الحل (ليس لها حلول في ℝ).</div>`;
-        return;
-      }
-
-      const val = -c / b;
-      const cleanVal = parseFloat(val.toFixed(6));
-      let finalOp = op;
-      let flipNote = '';
-      if (b < 0) {
-        const flipMap = { '>': '<', '<': '>', '≥': '≤', '≤': '≥' };
-        finalOp = flipMap[op];
-        flipNote = '<br>• لأننا قسمنا على عدد سالب، <strong>نعكس جهة المتراجحة</strong>.';
-      }
-
-      let interval = '';
-      if (finalOp === '>') interval = `(${cleanVal} , +∞)`;
-      else if (finalOp === '≥') interval = `[${cleanVal} , +∞)`;
-      else if (finalOp === '<') interval = `(-∞ , ${cleanVal})`;
-      else interval = `(-∞ , ${cleanVal}]`;
-
-      // رسم مستقيم الأعداد (SVG) لتوضيح منطقة الحلول بدقة
-      const isRight = (finalOp === '>' || finalOp === '≥');
-      const isClosed = (finalOp === '≥' || finalOp === '≤');
-      const cx = 150;
-      const lineStart = isRight ? cx : 24;
-      const lineEnd = isRight ? 276 : cx;
-      const arrowPoints = isRight ? '276,22 266,17 266,27' : '24,22 34,17 34,27';
-      const circleFill = isClosed ? '#10b981' : '#06080e';
-      const dirLabel = isRight ? 'إلى +∞ (اليمين)' : 'إلى -∞ (اليسار)';
-      const dotLabel = isClosed ? 'دائرة مغلقة ● (العدد داخل الحل)' : 'دائرة مفتوحة ○ (العدد خارج الحل)';
-
-      const numberLineSVG = `
-        <div style="margin-top:10px; background:#06080e; border:1px solid #2e3856; border-radius:12px; padding:8px; text-align:center;">
-          <div style="font-size:12px; color:#ffd97d; margin-bottom:4px;">📈 التمثيل على مستقيم الأعداد:</div>
-          <svg viewBox="0 0 300 58" style="width:100%; max-width:290px; height:auto; direction:ltr;">
-            <!-- خط الأعداد الأساسي -->
-            <line x1="15" y1="22" x2="285" y2="22" stroke="#64748b" stroke-width="2" />
-            <!-- سهمي النهاية -->
-            <polygon points="10,22 18,18 18,26" fill="#64748b" />
-            <polygon points="290,22 282,18 282,26" fill="#64748b" />
-            <text x="8" y="42" fill="#94a3b8" font-size="11">-∞</text>
-            <text x="275" y="42" fill="#94a3b8" font-size="11">+∞</text>
-            <!-- منطقة الحلول المظللة -->
-            <line x1="${lineStart}" y1="22" x2="${lineEnd}" y2="22" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
-            <polygon points="${arrowPoints}" fill="#10b981" />
-            <!-- نقطة الحل -->
-            <circle cx="${cx}" cy="22" r="6" fill="${circleFill}" stroke="#10b981" stroke-width="2.5" />
-            <text x="${cx}" y="46" fill="#ffd97d" font-size="13" font-weight="bold" text-anchor="middle">${cleanVal}</text>
-          </svg>
-          <div style="font-size:11px; color:#94a3b8;">${dotLabel} | الاتجاه: ${dirLabel}</div>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <span style="font-size:24px;">👑</span>
+        <div>
+          <div class="brand-title">حاسبة الصف التاسع الملكية</div>
+          <div class="brand-sub">المنهاج السوري • جبر وهندسة مشروحة</div>
         </div>
-      `;
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleSettings()" title="الإعدادات والشرح الكامل">⚙️</button>
+        <button class="icon-btn" onclick="toggleHistory()">السجل (<span id="histCount">0</span>)</button>
+      </div>
+    </div>
 
-      out.innerHTML = `<div class="step-box">
-        ✅ <strong>حل المتراجحة من الدرجة الأولى:</strong><br>
-        • ننقل المجاهيل لطرف والمعاليم لطرف: <span dir="ltr" style="display:inline-block;">${parseFloat(b.toFixed(4))}x ${op} ${parseFloat((-c).toFixed(4))}</span>${flipNote}<br>
-        • الحل: <strong dir="ltr" style="display:inline-block;">x ${finalOp} ${cleanVal}</strong><br>
-        • مجموعة الحلول (كمجال): <strong style="direction:ltr; display:inline-block;">${interval}</strong>
-        ${numberLineSVG}
-      </div>`;
-      addToHistory(raw, `x ${finalOp} ${cleanVal}`);
-      return;
-    }
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('alg', this)">📐 الجبر والمعادلات</button>
+      <button class="tab-btn" onclick="switchTab('geo', this)">📏 الهندسة والمبرهنات</button>
+    </div>
 
-    // 2. فحص المعادلات (=)
-    if (raw.includes('=')) {
-      const parts = raw.split('=');
-      if (parts.length !== 2) {
-        out.textContent = 'صيغة المعادلة غير صحيحة.';
-        return;
-      }
-      const lhs = normalizeMath(parts[0]);
-      const rhs = normalizeMath(parts[1]);
+    <!-- قسم الجبر والمعادلات -->
+    <div id="algPanel" class="panel active">
+      <div class="mode-bar">
+        <button class="mode-btn active" onclick="setMode('auto', this)">✨ كشف تلقائي</button>
+        <button class="mode-btn" onclick="setMode('expand', this)">🧩 نشر واختزال</button>
+        <button class="mode-btn" onclick="setMode('eq', this)">⚖️ معادلة (=)</button>
+        <button class="mode-btn" onclick="setMode('ineq', this)">📈 متراجحة</button>
+        <button class="mode-btn" onclick="setMode('calc', this)">🔢 حساب عادي</button>
+      </div>
 
-      const evalPoly = (xVal) => {
-        try {
-          const f = (s) => s.replace(/x/gi, `(${xVal})`);
-          return evalMath(f(lhs)) - evalMath(f(rhs));
-        } catch {
-          return NaN;
-        }
-      };
+      <div class="chips">
+        <div class="chip" onclick="setExpr('A=(2x-1)^2+(2x-1)(x+7)', '1/2', 'expand')">A=(2x-1)²+(2x-1)(x+7)</div>
+        <div class="chip" onclick="setExpr('(2x-1)^2+(2x-1)(x+7)', '1/2', 'expand')">(2x-1)²+(2x-1)(x+7)</div>
+        <div class="chip" onclick="setExpr('6x^2+9x-6=0', '', 'eq')">6x²+9x-6=0</div>
+        <div class="chip" onclick="setExpr('-3x+6>0', '', 'ineq')">-3x+6&gt;0</div>
+        <div class="chip" onclick="setExpr('sin(30)+cos(60)', '', 'calc')">sin(30)+cos(60)</div>
+        <div class="chip" onclick="setExpr('√(49)+2^3', '', 'calc')">√(49)+2³</div>
+      </div>
 
-      const y0 = evalPoly(0);
-      const y1 = evalPoly(1);
-      const yMinus1 = evalPoly(-1);
-      if (isNaN(y0) || isNaN(y1) || isNaN(yMinus1)) {
-        out.textContent = 'تأكد من كتابة المعادلة بشكل صحيح.';
-        return;
-      }
+      <div class="screen">
+        <input id="exprInput" class="expr-input" placeholder="مثال: A=(2x-1)^2+(2x-1)(x+7)" autocomplete="off" oninput="formatSymbolsOnInput(this)">
+        <div class="sub-row">
+          <span>تعويض اختياري عند <strong>x =</strong></span>
+          <input id="subXInput" class="sub-input" placeholder="مثال: 1/2">
+        </div>
+        <div id="algResult" class="result-box">اختر نوع المسألة أو اتركه «كشف تلقائي»، ثم اضغط «احسب / حل».</div>
+      </div>
 
-      const c = y0;
-      const a = (y1 + yMinus1) / 2 - c;
-      const b = y1 - a - c;
-      const eps = 1e-9;
+      <div class="keypad">
+        <button class="key op" style="font-size:13px;" onclick="insert('sin(')">sin</button>
+        <button class="key op" style="font-size:13px;" onclick="insert('cos(')">cos</button>
+        <button class="key op" style="font-size:13px;" onclick="insert('tan(')">tan</button>
+        <button class="key op" onclick="insert('√(')">√</button>
+        <button class="key op" onclick="insertSquare()" title="تربيع ذكي">x²</button>
 
-      if (Math.abs(a) < eps) {
-        if (Math.abs(b) < eps) {
-          out.textContent = Math.abs(c) < eps ? 'عدد لا نهائي من الحلول.' : 'المعادلة مستحيلة الحل.';
-        } else {
-          const x = -c / b;
-          const cleanX = parseFloat(x.toFixed(6));
-          out.innerHTML = `<div class="step-box">
-            ✅ <strong>حل المعادلة الخطية:</strong><br>
-            • الشكل المبسط: ${parseFloat(b.toFixed(4))}x = ${parseFloat((-c).toFixed(4))}<br>
-            • نقسم الطرفين على ${parseFloat(b.toFixed(4))}: <strong>x = ${cleanX}</strong>
-          </div>`;
-          addToHistory(raw, `x = ${cleanX}`);
-        }
-        return;
-      }
+        <button class="key x-btn" onclick="insert('x')">x</button>
+        <button class="key op" onclick="insert('^')">xʸ</button>
+        <button class="key op" dir="ltr" onclick="insert('(')">(</button>
+        <button class="key op" dir="ltr" onclick="insert(')')">)</button>
+        <button class="key op" onclick="insert('π')">π</button>
 
-      const delta = b * b - 4 * a * c;
-      if (delta < -eps) {
-        out.innerHTML = `<div class="step-box">المميز Δ = b² - 4ac = ${parseFloat(delta.toFixed(4))} (سالب) ← لا يوجد حلول حقيقية في ℝ.</div>`;
-        addToHistory(raw, 'لا يوجد حلول حقيقية');
-      } else if (Math.abs(delta) < eps) {
-        const x = -b / (2 * a);
-        const cleanX = parseFloat(x.toFixed(6));
-        out.innerHTML = `<div class="step-box">
-          ✅ <strong>معادلة تربيعية (Δ = 0 ← حل مضاعف):</strong><br>
-          • x = -b ÷ (2a) = <strong>${cleanX}</strong>
-        </div>`;
-        addToHistory(raw, `x = ${cleanX}`);
-      } else {
-        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
-        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
-        const c1 = parseFloat(x1.toFixed(6));
-        const c2 = parseFloat(x2.toFixed(6));
-        out.innerHTML = `<div class="step-box">
-          ✅ <strong>حل المعادلة التربيعية:</strong><br>
-          • المعاملات: a=${parseFloat(a.toFixed(3))}, b=${parseFloat(b.toFixed(3))}, c=${parseFloat(c.toFixed(3))}<br>
-          • المميز: Δ = b² - 4ac = ${parseFloat(delta.toFixed(4))}<br>
-          • الجذران: <strong>x₁ = ${c1} &nbsp;|&nbsp; x₂ = ${c2}</strong>
-        </div>`;
-        addToHistory(raw, `x₁=${c1}, x₂=${c2}`);
-      }
-      return;
-    }
+        <button class="key op" dir="ltr" onclick="insert('=')">=</button>
+        <button class="key op" dir="ltr" onclick="insert('>')">></button>
+        <button class="key op" dir="ltr" onclick="insert('<')">&lt;</button>
+        <button class="key op" dir="ltr" onclick="insert('≥')">≥</button>
+        <button class="key op" dir="ltr" onclick="insert('≤')">≤</button>
 
-    // 3. عملية حسابية عادية أو جذر أو نسب مثلثية
-    try {
-      const expr = normalizeMath(raw);
-      const val = evalMath(expr);
-      if (isNaN(val) || !isFinite(val)) throw new Error('Invalid');
-      const cleanVal = parseFloat(Number(val).toFixed(6));
-      out.innerHTML = `<div class="step-box">✅ الناتج الدقيق: <strong>${cleanVal}</strong></div>`;
-      addToHistory(raw, cleanVal);
-    } catch {
-      out.textContent = 'تأكد من صحة العملية الحسابية أو إغلاق الأقواس.';
-    }
-  }
+        <button class="key" onclick="insert('7')">7</button>
+        <button class="key" onclick="insert('8')">8</button>
+        <button class="key" onclick="insert('9')">9</button>
+        <button class="key danger" onclick="backspace()">مسح ⌫</button>
+        <button class="key danger" onclick="clearAll()">الكل C</button>
 
-  /* معاينة الصورة المرفوعة داخل كل مبرهنة */
-  function previewCardImage(event, imgId) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = document.getElementById(imgId);
-      img.src = e.target.result;
-      img.style.display = 'block';
-    };
-    reader.readAsDataURL(file);
-  }
+        <button class="key" onclick="insert('4')">4</button>
+        <button class="key" onclick="insert('5')">5</button>
+        <button class="key" onclick="insert('6')">6</button>
+        <button class="key op" onclick="insert('×')">×</button>
+        <button class="key op" onclick="insert('÷')">÷</button>
 
-  /* دوال الهندسة والمبرهنات مع الشرح المفصل */
-  function calcPyth() {
-    const a = parseFloat(document.getElementById('pyA').value);
-    const b = parseFloat(document.getElementById('pyB').value);
-    const cInput = parseFloat(document.getElementById('pyC').value);
-    const out = document.getElementById('pyRes');
+        <button class="key" onclick="insert('1')">1</button>
+        <button class="key" onclick="insert('2')">2</button>
+        <button class="key" onclick="insert('3')">3</button>
+        <button class="key op" onclick="insert('+')">+</button>
+        <button class="key op" onclick="insert('-')">-</button>
 
-    if (!isNaN(a) && !isNaN(b) && !isNaN(cInput) && a > 0 && b > 0 && cInput > 0) {
-      const sides = [a, b, cInput].sort((x, y) => x - y);
-      const lhs = sides[0] * sides[0] + sides[1] * sides[1];
-      const rhs = sides[2] * sides[2];
-      const isRight = Math.abs(lhs - rhs) < 1e-4;
-      out.innerHTML = `<div class="step-box">
-        • مربع أطول ضلع: ${sides[2]}² = ${parseFloat(rhs.toFixed(4))}<br>
-        • مجموع مربعي الضلعين الآخرين: ${sides[0]}² + ${sides[1]}² = ${parseFloat(lhs.toFixed(4))}<br>
-        ${isRight ? '✅ <strong>حسب عكس فيثاغورس: المثلث قائم الزاوية.</strong>' : '❌ <strong>المثلث ليس قائم الزاوية.</strong>'}
-      </div>`;
-      return;
-    }
+        <button class="key" onclick="insert('0')">0</button>
+        <button class="key" onclick="insert('.')">.</button>
+        <button class="key solve" style="grid-column: span 3;" onclick="solveExpression()">👑 احسب / حل مع الشرح</button>
+      </div>
+    </div>
 
-    if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
-      out.textContent = 'يرجى إدخال طولي ضلعين موجبين.';
-      return;
-    }
-    const c = Math.sqrt(a * a + b * b);
-    out.innerHTML = `<div class="step-box">
-      • حسب مبرهنة فيثاغورس: الوتر² = a² + b²<br>
-      • الوتر² = ${a}² + ${b}² = ${parseFloat((a * a + b * b).toFixed(4))}<br>
-      • الوتر = <strong>${parseFloat(c.toFixed(4))}</strong>
-    </div>`;
-  }
+    <!-- قسم الهندسة المحسّن -->
+    <div id="geoPanel" class="panel">
+      <div class="geo-banner">
+        <strong>📏 قسم المبرهنات والهندسة الدقيق:</strong> أدخل المعطيات لتحصل على الحل المفصل مع ذكر القاعدة والمبرهنة المستخدمة، ويمكنك إرفاق صورة لكل تمرين للمراجعة.
+      </div>
 
-  function calcThales() {
-    const a = parseFloat(document.getElementById('thA').value);
-    const b = parseFloat(document.getElementById('thB').value);
-    const c = parseFloat(document.getElementById('thC').value);
-    const out = document.getElementById('thRes');
-    if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
-      out.textContent = 'يرجى إدخال قيم صحيحة (a لا يساوي 0).';
-      return;
-    }
-    const d = (b * c) / a;
-    out.innerHTML = `<div class="step-box">
-      • حسب مبرهنة تالس (الضرب التقاطعي): a × d = b × c<br>
-      • d = (${b} × ${c}) ÷ ${a} = <strong>${parseFloat(d.toFixed(4))}</strong>
-    </div>`;
-  }
+      <div class="geo-card">
+        <div class="geo-head">
+          <div class="geo-title">1) مبرهنة فيثاغورس وعكسها</div>
+          <span class="geo-tag">مثلث قائم</span>
+        </div>
+        <div class="geo-rule">القاعدة: في المثلث القائم <span dir="ltr">c² = a² + b²</span> حيث <span dir="ltr">c</span> هو الوتر.</div>
+        <div class="geo-inputs">
+          <input id="pyA" type="number" step="any" placeholder="ضلع a">
+          <input id="pyB" type="number" step="any" placeholder="ضلع b">
+          <input id="pyC" type="number" step="any" placeholder="وتر c (اختياري)">
+        </div>
+        <button class="geo-btn" onclick="calcPyth()">تحليل وحساب مع الشرح</button>
+        <div id="pyRes" class="geo-res"></div>
+        <div class="img-upload">
+          <span>صورة التمرين:</span>
+          <input type="file" accept="image/*" onchange="previewCardImage(event, 'pyImg')">
+        </div>
+        <img id="pyImg" class="preview-img" alt="صورة تمرين فيثاغورس">
+      </div>
 
-  function calcTrigTriangle() {
-    const opp = parseFloat(document.getElementById('triOpp').value);
-    const adj = parseFloat(document.getElementById('triAdj').value);
-    const hyp = parseFloat(document.getElementById('triHyp').value);
-    const out = document.getElementById('triRes');
-    if (isNaN(opp) || isNaN(adj) || isNaN(hyp) || hyp <= 0 || adj <= 0) {
-      out.textContent = 'أدخل المقابل والمجاور والوتر بأرقام موجبة.';
-      return;
-    }
-    const sinV = opp / hyp;
-    const cosV = adj / hyp;
-    const tanV = opp / adj;
-    const angle = Math.asin(Math.min(1, Math.max(-1, sinV))) * 180 / Math.PI;
-    out.innerHTML = `<div class="step-box">
-      • sin(θ) = المقابل ÷ الوتر = <strong>${sinV.toFixed(4)}</strong><br>
-      • cos(θ) = المجاور ÷ الوتر = <strong>${cosV.toFixed(4)}</strong><br>
-      • tan(θ) = المقابل ÷ المجاور = <strong>${tanV.toFixed(4)}</strong><br>
-      • قياس الزاوية θ ≈ <strong>${angle.toFixed(2)}°</strong>
-    </div>`;
-  }
+      <div class="geo-card">
+        <div class="geo-head">
+          <div class="geo-title">2) مبرهنة تالس (التناسب)</div>
+          <span class="geo-tag">توازٍ وتناسب</span>
+        </div>
+        <div class="geo-rule">القاعدة: حسب التناسب <span dir="ltr">a / b = c / d  ⇒  d = (b × c) / a</span>.</div>
+        <div class="geo-inputs">
+          <input id="thA" type="number" step="any" placeholder="a">
+          <input id="thB" type="number" step="any" placeholder="b">
+          <input id="thC" type="number" step="any" placeholder="c">
+        </div>
+        <button class="geo-btn" onclick="calcThales()">حساب المجهول d مع الخطوات</button>
+        <div id="thRes" class="geo-res"></div>
+        <div class="img-upload">
+<span>صورة التمرين:</span>
+<input type="file" accept="image/*" onchange="previewCardImage(event, 'thImg')">
+</div>
+<img id="thImg" class="preview-img" alt="صورة تمرين تالس">
+</div>
+<div class="geo-card">
+<div class="geo-head">
+<div class="geo-title">3) النسب المثلثية في المثلث القائم</div>
+<span class="geo-tag">sin • cos • tan</span>
+</div>
+<div class="geo-rule">القاعدة: <span dir="ltr">sin = المقابل ÷ الوتر</span> ، <span dir="ltr">cos = المجاور ÷ الوتر</span> ، <span dir="ltr">tan = المقابل ÷ المجاور</span>.</div>
+<div class="geo-inputs">
+<input id="triOpp" type="number" step="any" placeholder="المقابل">
+<input id="triAdj" type="number" step="any" placeholder="المجاور">
+<input id="triHyp" type="number" step="any" placeholder="الوتر">
+</div>
+<button class="geo-btn" onclick="calcTrigTriangle()">حساب النسب والزاوية</button>
+<div id="triRes" class="geo-res"></div>
+</div>
+<div class="geo-card">
+<div class="geo-head">
+<div class="geo-title">4) الزوايا في الدائرة</div>
+<span class="geo-tag">مركزية ومحيطية</span>
+</div>
+<div class="geo-rule">القاعدة: المركزية تساوي قياس القوس، والمحيطية تساوي نصف قياس القوس المشترك معه.</div>
+<div class="geo-inputs" style="grid-template-columns: 1fr;">
+<input id="arcDeg" type="number" step="any" placeholder="قياس القوس بالدرجات (مثال: 80)">
+</div>
+<button class="geo-btn" onclick="calcCircleAngles()">حساب المركزية والمحيطية</button>
+<div id="circRes" class="geo-res"></div>
+</div>
+</div>
+</div>
+<!-- نافذة الإعدادات والشرح الكامل -->
+<div id="settingsModal" class="modal" onclick="if(event.target===this) toggleSettings()">
+<div class="modal-content">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+<strong style="color:var(--gold-primary); font-size:16px;">⚙️ الإعدادات ودليل الاستخدام</strong>
+<button class="icon-btn" onclick="toggleSettings()">إغلاق</button>
+</div>
+<div class="guide-section">
+<h4>🎛️ خيارات العرض</h4>
+<div class="setting-row">
+<span>إظهار خطوات الشرح التفصيلية</span>
+<input type="checkbox" id="optSteps" checked>
+</div>
+<div class="setting-row" style="border:none;">
+<span>تفعيل الكشف الذكي لنوع المسألة</span>
+<input type="checkbox" id="optAutoDetect" checked>
+</div>
+</div>
+<div class="guide-section">
+<h4>📖 كيف تستخدم الآلة الحاسبة بشكل صحيح؟</h4>
+• <strong>النشر والاختزال:</strong> يمكنك كتابة العبارة مباشرة أو تسميتها بأي حرف تريده (مثل <code>A=</code> أو <code>B=</code> أو <code>F=</code>):
 
-  function calcCircleAngles() {
-    const arc = parseFloat(document.getElementById('arcDeg').value);
-    const out = document.getElementById('circRes');
-    if (isNaN(arc) || arc <= 0 || arc >= 360) {
-      out.textContent = 'أدخل قياس قوس بين 0 و 360 درجة.';
-      return;
-    }
-    out.innerHTML = `<div class="step-box">
-      • <strong>الزاوية المركزية</strong> = قياس القوس المقابل لها = <strong>${arc}°</strong><br>
-      • <strong>الزاوية المحيطية</strong> = نصف قياس القوس = ${arc} ÷ 2 = <strong>${arc / 2}°</strong>
-    </div>`;
-  }
+<span dir="ltr" style="color:#ffd97d;">A=(2x-1)^2+(2x-1)(x+7)</span>
 
-  function calcRect() {
-    const l = parseFloat(document.getElementById('rectL').value);
-    const w = parseFloat(document.getElementById('rectW').value);
-    const out = document.getElementById('rectRes');
-    if (isNaN(l) || isNaN(w) || l <= 0 || w <= 0) {
-      out.textContent = 'يرجى إدخال طول وعرض موجبين.';
-      return;
-    }
-    const p = 2 * (l + w);
-    const area = l * w;
-    const diag = Math.sqrt(l * l + w * w);
-    out.innerHTML = `<div class="step-box">
-      • المحيط = 2 × (الطول + العرض) = <strong>${parseFloat(p.toFixed(4))}</strong><br>
-      • المساحة = الطول × العرض = <strong>${parseFloat(area.toFixed(4))}</strong><br>
-      • طول القطر (فيثاغورس) = <strong>${parseFloat(diag.toFixed(4))}</strong>
-    </div>`;
-  }
+وإذا لم تكتب حرفاً، ستظهر النتيجة بدون حرف. للتعويض ضع القيمة في خانة <strong>x =</strong>.
 
-  /* الإدراج والمسح في مكان المؤشر بالضبط (Cursor Position) */
-  function insert(val) {
-    const input = document.getElementById('exprInput');
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-    if (typeof start === 'number' && typeof end === 'number') {
-      input.value = input.value.substring(0, start) + val + input.value.substring(end);
-      const newPos = start + val.length;
-      input.setSelectionRange(newPos, newPos);
-    } else {
-      input.value += val;
-    }
-    input.focus();
-  }
 
-  function setExpr(val) {
-    const input = document.getElementById('exprInput');
-    input.value = val;
-    input.focus();
-  }
+• <strong>المعادلات:</strong> يجب أن تحتوي على إشارة <strong>=</strong>، مثل:
 
-  function backspace() {
-    const input = document.getElementById('exprInput');
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-    if (typeof start === 'number' && typeof end === 'number') {
-      if (start !== end) {
-        input.value = input.value.substring(0, start) + input.value.substring(end);
-        input.setSelectionRange(start, start);
-      } else if (start > 0) {
-        input.value = input.value.substring(0, start - 1) + input.value.substring(end);
-        input.setSelectionRange(start - 1, start - 1);
-      }
-    } else {
-      input.value = input.value.slice(0, -1);
-    }
-    input.focus();
-  }
+<span dir="ltr" style="color:#ffd97d;">6x^2+9x-6=0</span> أو <span dir="ltr" style="color:#ffd97d;">2x+6=14</span>.
 
-  function clearAll() {
-    document.getElementById('exprInput').value = '';
-    document.getElementById('algResult').textContent = 'أدخل المعادلة واضغط "👑 احسب / حل مع الشرح"';
-  }
 
-  function addToHistory(expr, res) {
-    historyData.unshift({ expr, res });
-    document.getElementById('histCount').textContent = historyData.length;
-    const list = document.getElementById('historyList');
-    list.innerHTML = historyData.map(item =>
-      `<div style="padding:8px; border-bottom:1px solid #2a324b;">
-        <div style="direction:ltr; text-align:left; color:#ffd97d;">${item.expr}</div>
-        <div>${item.res}</div>
-      </div>`
-    ).join('');
-  }
+• <strong>المتراجحات:</strong> استخدم أحد الرموز <code>> < ≥ ≤</code>، مثل:
 
-  function toggleHistory() {
-    document.getElementById('historyModal').classList.toggle('active');
-  }
+<span dir="ltr" style="color:#ffd97d;">-3x+6>0</span>.
+
+
+• <strong>العمليات الحسابية والجذور:</strong> مثل <span dir="ltr" style="color:#ffd97d;">√(49)+2^3</span> أو <span dir="ltr" style="color:#ffd97d;">sin(30)+cos(60)</span>.
+</div>
+</div>
+</div>
+<!-- نافذة السجل مع زر الحذف -->
+<div id="historyModal" class="modal" onclick="if(event.target===this) toggleHistory()">
+<div class="modal-content">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px;">
+<strong style="color:var(--gold-primary);">سجل العمليات</strong>
+<div style="display:flex; gap:6px;">
+<button class="danger-btn" onclick="clearHistory()">🗑️ حذف السجل</button>
+<button class="icon-btn" onclick="toggleHistory()">إغلاق</button>
+</div>
+</div>
+<div id="historyList" style="font-size:13px; color:#cbd5e1;">لا توجد عمليات بعد.</div>
+</div>
+</div>
+<script>
+// الحالة العامة للتطبيق والسجل
+let historyData = [];
+let currentMode = 'auto';
+// إخفاء شاشة الترحيب تلقائياً بعد فترة قصيرة
+window.addEventListener('DOMContentLoaded', () => {
+setTimeout(() => {
+const splash = document.getElementById('splashScreen');
+if (splash) splash.classList.add('hide');
+}, 2600);
+});
+// التبديل بين تبويبي الجبر والهندسة
+function switchTab(tab, btn) {
+document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.getElementById(tab + 'Panel').classList.add('active');
+btn.classList.add('active');
+}
+// تحديد نمط الحل يدوياً أو تلقائياً
+function setMode(mode, btn) {
+currentMode = mode;
+document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+if (btn) btn.classList.add('active');
+}
+// توحيد الصيغ الرياضية وتجهيزها للتقييم
+function normalizeMath(s) {
+let str = (s || '')
+.replace(/×/g, '')
+.replace(/÷/g, '/')
+.replace(/−/g, '-')
+.replace(/²/g, '^2')
+.replace(/³/g, '^3')
+.replace(/π/g, (${Math.PI}))
+.replace(/√\s(/g, 'Math.sqrt(')
+.replace(/√\s*(\d+(.\d+)?)/g, 'Math.sqrt($1)')
+.replace(/sin(/gi, 'sinDeg(')
+.replace(/cos(/gi, 'cosDeg(')
+.replace(/tan(/gi, 'tanDeg(')
+.replace(/^/g, '')
+.replace(/(\d)(x|Math.|sinDeg|cosDeg|tanDeg|()/gi, '$1*$2')
+.replace(/())(\d|x|Math.|sinDeg|cosDeg|tanDeg|()/gi, '$1*$2')
+.replace(/(x)(\d|(|Math.|sinDeg|cosDeg|tanDeg)/gi, '$1*$2');
+// إغلاق الأقواس المفتوحة تلقائياً لتجنب أخطاء الإدخال
+const openCount = (str.match(/(/g) || []).length;
+const closeCount = (str.match(/)/g) || []).length;
+if (openCount > closeCount) str += ')'.repeat(openCount - closeCount);
+return str;
+}
+// تقييم التعابير الرياضية بالدرجات للنسب المثلثية
+function evalMath(str) {
+const sinDeg = (d) => Math.sin(d * Math.PI / 180);
+const cosDeg = (d) => Math.cos(d * Math.PI / 180);
+const tanDeg = (d) => Math.tan(d * Math.PI / 180);
+return Function('sinDeg', 'cosDeg', 'tanDeg', "use strict"; return (${str});)(sinDeg, cosDeg, tanDeg);
+}
+// تنسيق الحدود الجبرية من الدرجة الثانية أو الأولى أو الثابت
+function formatPoly(a, b, c) {
+const eps = 1e-9;
+const parts = [];
+const r = (n) => parseFloat(n.toFixed(4));
+if (Math.abs(a) > eps) parts.push(${r(a) === 1 ? '' : r(a) === -1 ? '-' : r(a)}x²);
+if (Math.abs(b) > eps) {
+const sign = b > 0 ? (parts.length ? ' + ' : '') : (parts.length ? ' - ' : '-');
+const absB = Math.abs(r(b));
+parts.push(${sign}${absB === 1 ? '' : absB}x);
+}
+if (Math.abs(c) > eps || parts.length === 0) {
+const sign = c >= 0 ? (parts.length ? ' + ' : '') : (parts.length ? ' - ' : '-');
+parts.push(${sign}${Math.abs(r(c))});
+}
+return parts.join('');
+}
+// المحرك الرئيسي لحل المتراجحات والمعادلات والنشر والاختزال والحساب
+function solveExpression() {
+const raw = document.getElementById('exprInput').value.trim();
+const subXRaw = document.getElementById('subXInput').value.trim();
+const showSteps = document.getElementById('optSteps').checked;
+const out = document.getElementById('algResult');
+if (!raw) {
+out.innerHTML = <div class="err-box">يرجى كتابة معادلة أو عبارة جبرية أولاً.</div>;
+return;
+}
+const namedExprMatch = raw.match(/^\s*([A-Za-z])\s*=\s*(.+)$/);
+const isNamedNonX = namedExprMatch && namedExprMatch[1].toLowerCase() !== 'x';
+let mode = currentMode;
+if (mode === 'auto') {
+if (/(≥|≤|>|<)/.test(raw)) mode = 'ineq';
+else if (isNamedNonX) mode = 'expand';
+else if (raw.includes('=')) mode = 'eq';
+else if (/x/i.test(raw)) mode = 'expand';
+else mode = 'calc';
+}
+// 1. حل المتراجحات الخطية
+if (mode === 'ineq') {
+const ineqMatch = raw.match(/(≥|≤|>|<)/);
+if (!ineqMatch) {
+out.innerHTML = <div class="err-box">المتراجحة يجب أن تحتوي على أحد الرموز: &gt; أو &lt; أو ≥ أو ≤</div>;
+return;
+}
+const op = ineqMatch[0];
+const parts = raw.split(op);
+if (parts.length !== 2) { out.innerHTML = <div class="err-box">صيغة المتراجحة غير صحيحة.</div>; return; }
+const lhs = normalizeMath(parts[0]), rhs = normalizeMath(parts[1]);
+const evalDiff = (xVal) => {
+try { return evalMath(lhs.replace(/x/gi, (${xVal}))) - evalMath(rhs.replace(/x/gi, (${xVal}))); }
+catch { return NaN; }
+};
+const y0 = evalDiff(0), y1 = evalDiff(1);
+if (isNaN(y0) || isNaN(y1)) { out.innerHTML = <div class="err-box">تأكد من كتابة المتراجحة بشكل صحيح.</div>; return; }
+const b = y1 - y0, c = y0;
+if (Math.abs(b) < 1e-9) {
+const holds = (op === '>') ? c > 0 : (op === '<') ? c < 0 : (op === '≥') ? c >= 0 : c <= 0;
+out.innerHTML = <div class="step-box"><span class="detected-badge">النوع: متراجحة</span><br>${holds ? '✅ محققة لجميع القيم الحقيقية (x ∈ ℝ).' : '❌ مستحيلة الحل.'}</div>;
+return;
+}
+const cleanVal = parseFloat((-c / b).toFixed(6));
+let finalOp = op, flipNote = '';
+if (b < 0) {
+finalOp = { '>': '<', '<': '>', '≥': '≤', '≤': '≥' }[op];
+flipNote = '
+• لأننا قسمنا على عدد سالب، <strong>نعكس جهة المتراجحة</strong>.';
+}
+const interval = finalOp === '>' ? (${cleanVal} , +∞) : finalOp === '≥' ? [${cleanVal} , +∞) : finalOp === '<' ? (-∞ , ${cleanVal}) : (-∞ , ${cleanVal}];
+out.innerHTML = <div class="step-box"> <span class="detected-badge">النوع: متراجحة</span><br> ${showSteps ? • ننقل المجاهيل لطرف والمعاليم لطرف: <span dir="ltr">{parseFloat(b.toFixed(4))}x{op} {parseFloat((-c).toFixed(4))}</span>{flipNote}
+ : ''} • الحل: <strong dir="ltr">x ${finalOp} ${cleanVal}</strong><br> • المجال: <strong dir="ltr">${interval}</strong> </div>;
+addToHistory([متراجحة] ${raw}, x ${finalOp} ${cleanVal});
+return;
+}
+// 2. حل المعادلات الخطية والتربيعية
+if (mode === 'eq') {
+if (!raw.includes('=')) {
+out.innerHTML = <div class="err-box">المعادلة يجب أن تحتوي على إشارة <strong>=</strong> (مثال: 6x^2+9x-6=0).</div>;
+return;
+}
+const parts = raw.split('=');
+if (parts.length !== 2) { out.innerHTML = <div class="err-box">صيغة المعادلة غير صحيحة.</div>; return; }
+const lhs = normalizeMath(parts[0]), rhs = normalizeMath(parts[1]);
+const evalPoly = (xVal) => {
+try { return evalMath(lhs.replace(/x/gi, (${xVal}))) - evalMath(rhs.replace(/x/gi, (${xVal}))); }
+catch { return NaN; }
+};
+const y0 = evalPoly(0), y1 = evalPoly(1), yM1 = evalPoly(-1);
+if (isNaN(y0) || isNaN(y1) || isNaN(yM1)) { out.innerHTML = <div class="err-box">تأكد من كتابة المعادلة بشكل صحيح.</div>; return; }
+const c = y0, a = (y1 + yM1) / 2 - c, b = y1 - a - c;
+if (Math.abs(a) < 1e-9) {
+if (Math.abs(b) < 1e-9) {
+out.innerHTML = <div class="step-box"><span class="detected-badge">النوع: معادلة خطية</span><br>${Math.abs(c) < 1e-9 ? 'عدد لا نهائي من الحلول.' : 'مستحيلة الحل.'}</div>;
+return;
+}
+const cleanX = parseFloat((-c / b).toFixed(6));
+out.innerHTML = <div class="step-box"> <span class="detected-badge">النوع: معادلة خطية</span><br> ${showSteps ? • الشكل المبسط: {parseFloat(b.toFixed(4))}x ={parseFloat((-c).toFixed(4))}
+ : ''} • الحل: <strong>x = ${cleanX}</strong> </div>;
+addToHistory([معادلة] ${raw}, x = ${cleanX});
+return;
+}
+const delta = b * b - 4 * a * c;
+if (delta < -1e-9) {
+out.innerHTML = <div class="step-box"><span class="detected-badge">النوع: معادلة تربيعية</span><br>المميز Δ = ${parseFloat(delta.toFixed(4))} (سالب) ← لا يوجد حلول حقيقية في ℝ.</div>;
+} else if (Math.abs(delta) < 1e-9) {
+const x = parseFloat((-b / (2 * a)).toFixed(6));
+out.innerHTML = <div class="step-box"><span class="detected-badge">النوع: معادلة تربيعية</span><br>حل مضاعف (Δ = 0): <strong>x = ${x}</strong></div>;
+addToHistory([معادلة] ${raw}, x = ${x});
+} else {
+const x1 = parseFloat(((-b + Math.sqrt(delta)) / (2 * a)).toFixed(6));
+const x2 = parseFloat(((-b - Math.sqrt(delta)) / (2 * a)).toFixed(6));
+out.innerHTML = <div class="step-box"> <span class="detected-badge">النوع: معادلة تربيعية</span><br> ${showSteps ? • الشكل المختزل: <strong dir="ltr">{formatPoly(a, b, c)} = 0</strong><br>• المعاملات: a={parseFloat(a.toFixed(3))}, b={parseFloat(b.toFixed(3))}, c={parseFloat(c.toFixed(3))}
+• المميز: Δ = b² - 4ac = <strong>${parseFloat(delta.toFixed(4))}</strong>
+ : ''} • الحلول: <strong>x₁ = ${x1} &nbsp;|&nbsp; x₂ = ${x2}</strong> </div>;
+addToHistory([معادلة] ${raw}, x₁=${x1}, x₂=${x2});
+}
+return;
+}
+// 3. النشر والاختزال والتعويض
+if (mode === 'expand') {
+try {
+const label = isNamedNonX ? namedExprMatch[1] : '';
+const prefix = label ? ${label} =  : '';
+const cleanRaw = isNamedNonX ? namedExprMatch[2] : raw;
+const expr = normalizeMath(cleanRaw);
+const evalF = (xVal) => evalMath(expr.replace(/x/gi, (${xVal})));
+const y0 = evalF(0), y1 = evalF(1), yM1 = evalF(-1);
+if (isNaN(y0) || isNaN(y1) || isNaN(yM1)) throw new Error();
+const c = y0, a = (y1 + yM1) / 2 - c, b = y1 - a - c;
+const polyText = formatPoly(a, b, c);
+let html = <div class="step-box"> <span class="detected-badge">النوع: نشر واختزال</span><br> <strong>الناتج المختزل:</strong> <span dir="ltr" style="color:#ffd97d; font-size:15px;"><strong>${prefix}${polyText}</strong></span>;
+if (subXRaw) {
+const xVal = evalMath(normalizeMath(subXRaw));
+if (!isNaN(xVal)) {
+const t1 = a * xVal * xVal, t2 = b * xVal, t3 = c;
+const finalVal = parseFloat((t1 + t2 + t3).toFixed(6));
+const r = (n) => parseFloat(n.toFixed(4));
+html += <hr style="border-color:rgba(255,255,255,0.12); margin:8px 0;"> <strong>التعويض عند x = ${subXRaw}:</strong><br> <div dir="ltr" style="text-align:left; font-size:13px; margin-top:4px;"> ${showSteps ? • {prefix}{r(a)}({subXRaw})² + ({r(b)})({subXRaw}) + ({r(c)})
+• {prefix}{r(t1)} + ({r(t2)}) + ({r(t3)})
+ : ''} • <strong style="color:#10b981; font-size:15px;">${prefix}${finalVal}</strong> </div>;
+addToHistory([نشر وتعويض] ${raw} | x=${subXRaw}, ${prefix}${finalVal});
+}
+} else {
+addToHistory([نشر واختزال] ${raw}, ${prefix}${polyText});
+}
+html += </div>;
+out.innerHTML = html;
+} catch {
+out.innerHTML = <div class="err-box">تأكد من كتابة العبارة الجبرية بشكل صحيح.</div>;
+}
+return;
+}
+// 4. العمليات الحسابية المباشرة
+try {
+const val = evalMath(normalizeMath(raw));
+if (isNaN(val) || !isFinite(val)) throw new Error();
+const cleanVal = parseFloat(Number(val).toFixed(6));
+out.innerHTML = <div class="step-box"><span class="detected-badge">النوع: عملية حسابية</span><br>✅ الناتج الدقيق: <strong>${cleanVal}</strong></div>;
+addToHistory([حساب] ${raw}, cleanVal);
+} catch {
+out.innerHTML = <div class="err-box">تأكد من صحة العملية الحسابية أو إغلاق الأقواس.</div>;
+}
+}
+// مبرهنة فيثاغورس وعكسها
+function calcPyth() {
+const a = parseFloat(document.getElementById('pyA').value);
+const b = parseFloat(document.getElementById('pyB').value);
+const c = parseFloat(document.getElementById('pyC').value);
+const out = document.getElementById('pyRes');
+if (!isNaN(a) && !isNaN(b) && !isNaN(c) && a > 0 && b > 0 && c > 0) {
+const s = [a, b, c].sort((x, y) => x - y);
+const sumSq = parseFloat((s[0] * s[0] + s[1] * s[1]).toFixed(6));
+const hypSq = parseFloat((s[2] * s[2]).toFixed(6));
+const ok = Math.abs(sumSq - hypSq) < 1e-4;
+out.innerHTML = <div class="step-box"> • مربع أطول ضلع: <span dir="ltr">${s[2]}² = ${hypSq}</span><br> • مجموع مربعي الضلعين الآخرين: <span dir="ltr">${s[0]}² + ${s[1]}² = ${sumSq}</span><br> ${ok ? '✅ <strong>حسب عكس مبرهنة فيثاغورس: المثلث قائم الزاوية.</strong>' : '❌ <strong>حسب عكس فيثاغورس: المثلث ليس قائم الزاوية.</strong>'} </div>;
+addToHistory([فيثاغورس عكس] ${a}, ${b}, ${c}, ok ? 'قائم الزاوية' : 'غير قائم');
+return;
+}
+if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+out.innerHTML = <div class="err-box">أدخل طولي ضلعين موجبين على الأقل.</div>;
+return;
+}
+const sumSq = parseFloat((a * a + b * b).toFixed(6));
+const hyp = parseFloat(Math.sqrt(a * a + b * b).toFixed(6));
+out.innerHTML = <div class="step-box"> • <span dir="ltr">c² = ${a}² + ${b}² = ${sumSq}</span><br> • طول الوتر: <strong>c = ${hyp}</strong> </div>;
+addToHistory([فيثاغورس] a=${a}, b=${b}, c = ${hyp});
+}
+// مبرهنة تالس
+function calcThales() {
+const a = parseFloat(document.getElementById('thA').value);
+const b = parseFloat(document.getElementById('thB').value);
+const c = parseFloat(document.getElementById('thC').value);
+const out = document.getElementById('thRes');
+if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+out.innerHTML = <div class="err-box">أدخل قيماً صحيحة (a لا يساوي 0).</div>;
+return;
+}
+const d = parseFloat(((b * c) / a).toFixed(6));
+out.innerHTML = <div class="step-box"> • بالضرب التقاطعي: <span dir="ltr">a × d = b × c</span><br> • <span dir="ltr">d = (${b} × ${c}) ÷ ${a}</span> = <strong>${d}</strong> </div>;
+addToHistory([تالس] a=${a}, b=${b}, c=${c}, d = ${d});
+}
+// النسب المثلثية في المثلث القائم
+function calcTrigTriangle() {
+const opp = parseFloat(document.getElementById('triOpp').value);
+const adj = parseFloat(document.getElementById('triAdj').value);
+const hyp = parseFloat(document.getElementById('triHyp').value);
+const out = document.getElementById('triRes');
+if (isNaN(opp) || isNaN(adj) || isNaN(hyp) || hyp <= 0 || adj <= 0 || opp < 0) {
+out.innerHTML = <div class="err-box">أدخل قيماً موجبة صحيحة للمقابل والمجاور والوتر.</div>;
+return;
+}
+const sinV = (opp / hyp).toFixed(4);
+const cosV = (adj / hyp).toFixed(4);
+const tanV = (opp / adj).toFixed(4);
+const deg = (Math.atan2(opp, adj) * 180 / Math.PI).toFixed(2);
+out.innerHTML = <div class="step-box"> • <span dir="ltr">sin = ${sinV}</span> &nbsp;|&nbsp; <span dir="ltr">cos = ${cosV}</span> &nbsp;|&nbsp; <span dir="ltr">tan = ${tanV}</span><br> • قياس الزاوية تقريباً: <strong>${deg}°</strong> </div>;
+addToHistory([نسب مثلثية] م=${opp}, ج=${adj}, و=${hyp}, sin=${sinV}, cos=${cosV}, tan=${tanV});
+}
+// الزوايا المركزية والمحيطية في الدائرة
+function calcCircleAngles() {
+const arc = parseFloat(document.getElementById('arcDeg').value);
+const out = document.getElementById('circRes');
+if (isNaN(arc) || arc <= 0 || arc >= 360) {
+out.innerHTML = <div class="err-box">أدخل قياس قوس بين 0 و 360 درجة.</div>;
+return;
+}
+const inscribed = parseFloat((arc / 2).toFixed(4));
+out.innerHTML = <div class="step-box"> • الزاوية المركزية المقابلة للقوس: <strong>${arc}°</strong><br> • الزاوية المحيطية المشتركة معه: <strong>${inscribed}°</strong> </div>;
+addToHistory([زاوية دائرة] قوس=${arc}°, مركزية=${arc}°, محيطية=${inscribed}°);
+}
+// معاينة صورة التمرين المرفوعة
+function previewCardImage(event, imgId) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (e) => {
+const img = document.getElementById(imgId);
+img.src = e.target.result;
+img.style.display = 'block';
+};
+reader.readAsDataURL(file);
+}
+// إدراج ذكي للتربيع حسب السياق
+function insertSquare() {
+const input = document.getElementById('exprInput');
+const pos = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+const prev = pos > 0 ? input.value[pos - 1] : '';
+if (prev === ')' || prev === 'x' || prev === 'X' || /\d/.test(prev)) insert('^2');
+else insert('x^2');
+}
+// إدراج رمز في موضع المؤشر
+function insert(val) {
+const input = document.getElementById('exprInput');
+const s = input.selectionStart, e = input.selectionEnd;
+if (typeof s === 'number' && typeof e === 'number') {
+input.value = input.value.substring(0, s) + val + input.value.substring(e);
+input.setSelectionRange(s + val.length, s + val.length);
+} else input.value += val;
+formatSymbolsOnInput(input);
+input.focus();
+}
+// تحويل رموز الضرب والقسمة إلى × و ÷ تلقائياً
+function formatSymbolsOnInput(input) {
+if (!input) return;
+const oldVal = input.value;
+const newVal = oldVal.replace(/*/g, '×').replace(///g, '÷');
+if (newVal !== oldVal) {
+const pos = input.selectionStart;
+input.value = newVal;
+if (typeof pos === 'number') input.setSelectionRange(pos, pos);
+}
+}
+// تعبئة مثال سريع وحله مباشرة
+function setExpr(expr, subX, mode) {
+document.getElementById('exprInput').value = expr.replace(/*/g, '×').replace(///g, '÷');
+document.getElementById('subXInput').value = subX || '';
+if (mode) {
+currentMode = mode;
+document.querySelectorAll('.mode-btn').forEach(b => {
+b.classList.toggle('active', b.getAttribute('onclick').includes('${mode}'));
+});
+}
+solveExpression();
+}
+// حذف حرف واحد من موضع المؤشر
+function backspace() {
+const input = document.getElementById('exprInput');
+const s = input.selectionStart, e = input.selectionEnd;
+if (typeof s === 'number' && typeof e === 'number') {
+if (s !== e) {
+input.value = input.value.substring(0, s) + input.value.substring(e);
+input.setSelectionRange(s, s);
+} else if (s > 0) {
+input.value = input.value.substring(0, s - 1) + input.value.substring(e);
+input.setSelectionRange(s - 1, s - 1);
+}
+} else input.value = input.value.slice(0, -1);
+input.focus();
+}
+// مسح الحقول بالكامل
+function clearAll() {
+document.getElementById('exprInput').value = '';
+document.getElementById('subXInput').value = '';
+document.getElementById('algResult').textContent = 'اختر نوع المسألة أو اتركه «كشف تلقائي»، ثم اضغط «احسب / حل».';
+}
+// تحديث عرض السجل
+function renderHistory() {
+document.getElementById('histCount').textContent = historyData.length;
+if (!historyData.length) {
+document.getElementById('historyList').innerHTML = 'لا توجد عمليات بعد.';
+return;
+}
+document.getElementById('historyList').innerHTML = historyData.map(i =>
+<div style="padding:8px; border-bottom:1px solid #26304a;"> <div dir="ltr" style="color:#ffd97d; text-align:left;">${i.expr.replace(/\*/g, '×').replace(/\//g, '÷')}</div> <div>${i.res}</div> </div>
+).join('');
+}
+// إضافة عملية للسجل
+function addToHistory(expr, res) {
+historyData.unshift({ expr, res });
+renderHistory();
+}
+// حذف السجل بالكامل
+function clearHistory() {
+historyData = [];
+renderHistory();
+}
+// فتح وإغلاق نافذة السجل
+function toggleHistory() {
+document.getElementById('historyModal').classList.toggle('active');
+}
+// فتح وإغلاق نافذة الإعدادات والشرح
+function toggleSettings() {
+document.getElementById('settingsModal').classList.toggle('active');
+}
 </script>
-
 </body>
 </html>
