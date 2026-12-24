@@ -538,7 +538,8 @@
       </div>
 
       <div class="screen">
-        <input id="exprInput" class="expr-input" placeholder="مثال: A=(2x-1)^2+(2x-1)(x+7)" autocomplete="off" oninput="formatSymbolsOnInput(this)">
+        <input id="exprInput" class="expr-input" placeholder="مثال: A=(2x-1)^2+(2x-1)(x+7)" autocomplete="off" inputmode="none" oninput="formatSymbolsOnInput(this)">
+        
         <div class="sub-row">
           <span>تعويض اختياري عند <strong>x =</strong></span>
           <input id="subXInput" class="sub-input" placeholder="مثال: 1/2">
@@ -1321,6 +1322,22 @@
   function toggleSettings() {
     document.getElementById('settingsModal').classList.toggle('active');
   }
+    (function () {
+    const exprInput = document.getElementById('exprInput');
+    if (!exprInput) return;
+
+    exprInput.setAttribute('inputmode', 'none');
+    exprInput.addEventListener('touchstart', function () {
+      this.setAttribute('readonly', 'readonly');
+      setTimeout(() => {
+        try {
+          this.focus();
+        } catch (_) {}
+        this.removeAttribute('readonly');
+      }, 60);
+    }, { passive: true });
+  })();
+      
 </script>
 </body>
 </html>
