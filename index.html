@@ -1269,18 +1269,17 @@ function renderSupportReplies() {
     <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;margin-bottom:7px;">
       <div style="color:var(--gold);font-weight:700;">رقم البلاغ: ${escapeHtml(t.id)} — ${escapeHtml(t.nick)} (${escapeHtml(t.createdAt)})</div>
       <div style="color:#cfd6ec;margin:3px 0;">البلاغ: ${escapeHtml(t.msg)}</div>
-                <div style="color:#86efac;font-weight:700;">الرد الخاص بهذا البلاغ: ${escapeHtml(t.reply)}</div>
-        </div>
-      `).join("");
-    }
+      <div style="color:#86efac;font-weight:700;">الرد الخاص بهذا البلاغ: ${escapeHtml(t.reply)}</div>
+    </div>
+  `).join("");
+}
 
-    function escapeHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-  </script>
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+</script>
 </body>
-</html>
