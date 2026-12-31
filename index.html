@@ -1,1279 +1,2442 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>حاسبة الصف التاسع الملكية — المنهاج السوري</title>
-<style>
-:root{
-  --bg-top:#070811;
-  --bg-mid:#0d1022;
-  --bg-low:#080a16;
-  --card:#11152c;
-  --card-2:#171c3a;
-  --ink:#f5f6fb;
-  --muted:#a6aec9;
-  --gold:#e8bd57;
-  --gold-2:#c7932a;
-  --gold-soft:rgba(232,189,87,.16);
-  --violet:#6c5ce7;
-  --violet-2:#4c3fc4;
-  --line:rgba(255,255,255,.09);
-  --line-gold:rgba(232,189,87,.34);
-  --ok:#36d399;
-  --warn:#fbbf24;
-  --bad:#f87171;
-  --radius-xl:24px;
-  --radius-lg:18px;
-  --radius-md:14px;
-  --radius-sm:11px;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حاسبة الصف التاسع الملكية — المنهاج السوري</title>
+  <style>
+    :root {
+      --bg-main: #071124;
+      --bg-secondary: #0d1d3a;
+      --surface-card: rgba(16, 33, 66, 0.88);
+      --surface-elevated: rgba(24, 46, 88, 0.94);
+      --surface-soft: rgba(255, 255, 255, 0.05);
+      --border-gold: rgba(240, 194, 91, 0.34);
+      --border-subtle: rgba(186, 210, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #b8c7e0;
+      --accent-primary: #f0c25b;
+      --accent-secondary: #38bdf8;
+      --accent-success: #34d399;
+      --accent-danger: #f87171;
+      --key-digit-bg: #172d57;
+      --key-digit-text: #f8fafc;
+      --key-op-bg: #1e3a6e;
+      --key-op-text: #fde68a;
+      --key-ineq-bg: #1b3652;
+      --key-ineq-text: #7dd3fc;
+      --key-radical-bg: #262554;
+      --key-radical-text: #ddd6fe;
+      --key-var-bg: #143642;
+      --key-var-text: #6ee7b7;
+      --key-clear-bg: #3b1929;
+      --key-clear-text: #fda4af;
+      --key-action-bg: #d99b26;
+      --key-action-text: #071124;
+      --key-letter-bg: #13264a;
+      --key-letter-text: #e2e8f0;
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --radius-chip: 999px;
+      --shadow-main: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --font-ui: "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif;
+    }
 
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;min-height:100%;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 78% 8%,rgba(108,92,231,.24),transparent 42%),radial-gradient(circle at 18% 14%,rgba(232,189,87,.14),transparent 36%),linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 52%,var(--bg-low) 100%);}
+    body[data-theme="emerald"] {
+      --bg-main: #051c17;
+      --bg-secondary: #0a2e26;
+      --surface-card: rgba(11, 46, 38, 0.9);
+      --surface-elevated: rgba(16, 62, 51, 0.95);
+      --border-gold: rgba(234, 197, 106, 0.35);
+      --accent-primary: #eac56a;
+      --accent-secondary: #2dd4bf;
+      --key-digit-bg: #0f3b31;
+      --key-op-bg: #144d40;
+      --key-ineq-bg: #114247;
+      --key-radical-bg: #1b3847;
+      --key-var-bg: #0e4434;
+      --key-clear-bg: #3a1824;
+      --key-letter-bg: #0c3128;
+    }
 
-/* لقطة ترحيبية ممتلئة ومعتمة تختفي تدريجياً */
-#splashScreen{
-  position:fixed;inset:0;z-index:9999;
-  display:flex;align-items:center;justify-content:center;padding:24px;
-  background:
-    radial-gradient(circle at 50% 28%,rgba(232,189,87,.18),transparent 42%),
-    radial-gradient(circle at 80% 78%,rgba(108,92,231,.30),transparent 48%),
-    linear-gradient(165deg,#060710 0%,#0d1126 52%,#070914 100%);
-  opacity:1;visibility:visible;
-  transition:opacity 1.05s cubic-bezier(.22,1,.36,1),visibility 1.05s ease;
-}
-#splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none;}
-.splash-box{
-  width:100%;max-width:440px;text-align:center;
-  background:linear-gradient(180deg,rgba(23,28,58,.96),rgba(13,17,36,.98));
-  border:1px solid rgba(232,189,87,.36);
-  border-radius:26px;padding:34px 24px 26px;
-  box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.04) inset;
-  animation:splashPop .75s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes splashPop{
-  from{opacity:0;transform:translateY(16px) scale(.97);}
-  to{opacity:1;transform:translateY(0) scale(1);}
-}
-.splash-crown{font-size:44px;line-height:1.1;margin-bottom:10px;filter:drop-shadow(0 6px 16px rgba(232,189,87,.28));}
-.splash-title{margin:0;font-size:25px;font-weight:800;color:var(--gold);letter-spacing:.2px;}
-.splash-sub{margin:8px 0 18px;font-size:14px;color:var(--muted);line-height:1.6;}
-.splash-bar{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:16px;}
-.splash-bar-fill{width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-2),var(--gold),#f7d98b);transition:width 1.45s ease;}
-.splash-skip{
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-  color:#dce2f7;border-radius:12px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;
-}
-.splash-skip:hover{border-color:var(--gold);color:var(--gold);}
-  .app-shell{max-width:480px;margin:0 auto;padding:14px 12px 34px;}
-.shell-card{
-  background:linear-gradient(180deg,rgba(19,23,46,.95),rgba(12,15,31,.98));
-  border:1px solid var(--line-gold);border-radius:var(--radius-xl);
-  padding:16px 14px 18px;box-shadow:0 24px 60px rgba(0,0,0,.62);
-}
+    body[data-theme="burgundy"] {
+      --bg-main: #1d0812;
+      --bg-secondary: #310e1f;
+      --surface-card: rgba(54, 16, 35, 0.9);
+      --surface-elevated: rgba(74, 22, 48, 0.95);
+      --border-gold: rgba(244, 180, 140, 0.36);
+      --accent-primary: #f4b48c;
+      --accent-secondary: #fda4af;
+      --key-digit-bg: #45142c;
+      --key-op-bg: #5a1a39;
+      --key-ineq-bg: #4c1838;
+      --key-radical-bg: #3b1742;
+      --key-var-bg: #471c2b;
+      --key-clear-bg: #541122;
+      --key-letter-bg: #3a1025;
+    }
 
-.top-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;}
-.brand-wrap{display:flex;align-items:center;gap:10px;}
-.brand-crown{font-size:28px;line-height:1;}
-.brand-title{margin:0;font-size:19px;font-weight:800;color:var(--gold);}
-.brand-sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);}
+    body[data-theme="purple"] {
+      --bg-main: #110924;
+      --bg-secondary: #1e103d;
+      --surface-card: rgba(34, 19, 68, 0.9);
+      --surface-elevated: rgba(48, 27, 94, 0.95);
+      --border-gold: rgba(216, 180, 254, 0.35);
+      --accent-primary: #e9d5ff;
+      --accent-secondary: #c084fc;
+      --key-digit-bg: #2b1854;
+      --key-op-bg: #39206e;
+      --key-ineq-bg: #271e5e;
+      --key-radical-bg: #35185c;
+      --key-var-bg: #222559;
+      --key-clear-bg: #451636;
+      --key-letter-bg: #231347;
+    }
 
-.top-actions{display:flex;align-items:center;gap:7px;flex-shrink:0;}
-.history-btn,.icon-btn{
-  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);
-  border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;
-  transition:.18s ease;
-}
-.icon-btn{padding:8px 10px;font-size:15px;}
-.history-btn:hover,.icon-btn:hover{border-color:var(--gold);background:rgba(232,189,87,.1);}
+    body[data-theme="ocean"] {
+      --bg-main: #041624;
+      --bg-secondary: #08273d;
+      --surface-card: rgba(11, 41, 64, 0.9);
+      --surface-elevated: rgba(16, 56, 87, 0.95);
+      --border-gold: rgba(125, 211, 252, 0.35);
+      --accent-primary: #7dd3fc;
+      --accent-secondary: #38bdf8;
+      --key-digit-bg: #0e3654;
+      --key-op-bg: #13476e;
+      --key-ineq-bg: #0f3f5c;
+      --key-radical-bg: #16335e;
+      --key-var-bg: #0c4152;
+      --key-clear-bg: #3b1a2b;
+      --key-letter-bg: #0b2d47;
+    }
 
-.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-.mode-btn{
-  border:none;border-radius:14px;padding:12px 10px;font-size:14px;font-weight:800;
-  cursor:pointer;transition:.18s ease;display:flex;align-items:center;justify-content:center;gap:7px;
-}
-.mode-btn.active-gold{background:linear-gradient(135deg,#f0c665,#d49c32);color:#18140b;box-shadow:0 8px 22px rgba(232,189,87,.24);}
-.mode-btn.inactive-dark{background:rgba(255,255,255,.05);color:#cfd6ec;border:1px solid var(--line);}
-.mode-btn.inactive-dark:hover{border-color:var(--line-gold);}
+    body[data-theme="turquoise"] {
+      --bg-main: #041b20;
+      --bg-secondary: #083038;
+      --surface-card: rgba(10, 50, 58, 0.9);
+      --surface-elevated: rgba(15, 68, 78, 0.95);
+      --border-gold: rgba(94, 234, 212, 0.35);
+      --accent-primary: #5eead4;
+      --accent-secondary: #2dd4bf;
+      --key-digit-bg: #0d404a;
+      --key-op-bg: #115461;
+      --key-ineq-bg: #0e4657;
+      --key-radical-bg: #143c59;
+      --key-var-bg: #0c4a43;
+      --key-clear-bg: #3b1929;
+      --key-letter-bg: #09353e;
+    }
 
-.sub-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;}
-.sub-tab{
-  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#d7ddf0;
-  border-radius:12px;padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:5px;transition:.16s ease;
-}
-.sub-tab.active{background:rgba(232,189,87,.15);border-color:var(--gold);color:#ffe49e;}
+    body[data-theme="warm-gold"] {
+      --bg-main: #1f1406;
+      --bg-secondary: #33210a;
+      --surface-card: rgba(56, 37, 12, 0.9);
+      --surface-elevated: rgba(76, 50, 16, 0.95);
+      --border-gold: rgba(251, 191, 36, 0.42);
+      --accent-primary: #fbbf24;
+      --accent-secondary: #fcd34d;
+      --key-digit-bg: #472f10;
+      --key-op-bg: #5c3d14;
+      --key-ineq-bg: #4d3515;
+      --key-radical-bg: #422918;
+      --key-var-bg: #3b3312;
+      --key-clear-bg: #4d191e;
+      --key-letter-bg: #3b260c;
+    }
 
-.samples-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin;}
-.sample-chip{
-  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#e4e8f7;
-  border-radius:11px;padding:7px 11px;font-size:12px;white-space:nowrap;cursor:pointer;
-  direction:ltr;font-family:Consolas,monospace;
-}
-.sample-chip:hover{border-color:var(--gold);background:rgba(232,189,87,.1);}
+    body[data-theme="ruby"] {
+      --bg-main: #1c060c;
+      --bg-secondary: #300a15;
+      --surface-card: rgba(52, 12, 24, 0.9);
+      --surface-elevated: rgba(72, 17, 33, 0.95);
+      --border-gold: rgba(251, 113, 133, 0.36);
+      --accent-primary: #fda4af;
+      --accent-secondary: #fb7185;
+      --key-digit-bg: #421020;
+      --key-op-bg: #57152a;
+      --key-ineq-bg: #491329;
+      --key-radical-bg: #3b1336;
+      --key-var-bg: #421627;
+      --key-clear-bg: #520d1d;
+      --key-letter-bg: #360c19;
+    }
 
-.screen-box{
-  background:#0a0d1c;border:1px solid rgba(255,255,255,.08);border-radius:16px;
-  padding:12px 13px;margin-bottom:12px;
-}
-.expr-input{
-  width:100%;background:transparent;border:none;outline:none;
-  color:#f8f9ff;font-size:19px;font-weight:700;padding:4px 2px 8px;
-  direction:ltr;text-align:left;font-family:Consolas,"Courier New",monospace;
-}
-.screen-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border-top:1px solid rgba(255,255,255,.06);padding-top:9px;font-size:12px;color:var(--muted);
-}
-.eval-wrap{display:flex;align-items:center;gap:6px;direction:ltr;}
-.eval-input{
-  width:72px;background:#131830;border:1px solid rgba(255,255,255,.14);
-  border-radius:8px;color:#fff;padding:4px 7px;font-size:12.5px;text-align:center;outline:none;
-}
-.eval-input:focus{border-color:var(--gold);}
-.screen-hint{margin:8px 0 0;font-size:12px;color:#9ea7c4;line-height:1.5;}
+    body[data-shape="pill"] {
+      --radius-card: 26px;
+      --radius-btn: 999px;
+      --radius-chip: 999px;
+    }
 
-/* لوحة مفاتيح الآلة الحاسبة بألوان خفيفة ومريحة */
-.keypad-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
-.key-btn{
-  border:1px solid rgba(255,255,255,.08);border-radius:13px;
-  min-height:48px;font-size:15px;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:4px;
-  transition:transform .08s ease,border-color .16s ease,background .16s ease;
-  color:#eef1fb;
-}
-.key-btn:active{transform:scale(.96);}
+    body[data-shape="classic"] {
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-chip: 8px;
+    }
 
-/* أرقام وفاصلة */
-.key-num{background:rgba(130,156,214,.11);border-color:rgba(130,156,214,.20);color:#f3f6ff;font-size:16px;}
-.key-num:hover{background:rgba(130,156,214,.18);border-color:rgba(232,189,87,.45);}
+    body[data-shape="sharp"] {
+      --radius-card: 4px;
+      --radius-btn: 3px;
+      --radius-chip: 3px;
+    }
 
-/* متراجحات ومساواة */
-.key-cmp{background:rgba(167,139,250,.13);border-color:rgba(167,139,250,.24);color:#ebe3ff;}
-.key-cmp:hover{background:rgba(167,139,250,.21);border-color:rgba(216,180,254,.55);}
+    body[data-shape="slanted"] {
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --radius-chip: 12px;
+    }
+        * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* دوال وأقواس وجذور وأسس */
-.key-fn{background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.22);color:#dde2ff;font-size:13.5px;}
-.key-fn:hover{background:rgba(99,102,241,.20);border-color:rgba(165,180,252,.5);}
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-main) 72%);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      direction: rtl;
+      overflow-x: hidden;
+    }
 
-/* متغير x */
-.key-var{background:rgba(124,92,231,.28);border-color:rgba(167,139,250,.48);color:#ffffff;font-size:16px;}
-.key-var:hover{background:rgba(124,92,231,.38);}
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-main));
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
 
-/* عمليات حسابية أساسية */
-.key-op{background:rgba(226,184,115,.14);border-color:rgba(226,184,115,.28);color:#f8dfad;font-size:17px;}
-.key-op:hover{background:rgba(226,184,115,.23);border-color:rgba(232,189,87,.55);}
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-/* مسح وحذف */
-.key-clear{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.26);color:#fecaca;font-size:13px;}
-.key-clear:hover{background:rgba(248,113,113,.21);}
+    .splash-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--bg-main);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
 
-/* زر احسب / حل بمساحة زرين + زر الحروف بمساحة زر واحد */
-.key-solve{
-  grid-column:span 2;
-  background:linear-gradient(135deg,#eab952,#c99129);
-  border-color:rgba(255,232,163,.55);color:#191409;font-weight:800;font-size:14px;
-  box-shadow:0 8px 20px rgba(232,189,87,.22);
-}
-.key-solve:hover{filter:brightness(1.04);}
-.key-letters{
-  background:rgba(232,189,87,.16);border-color:rgba(232,189,87,.42);
-  color:#ffe59e;font-size:12.5px;font-weight:800;
-}
-.key-letters:hover{background:rgba(232,189,87,.25);}
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-/* لوحة الحروف A= إلى Z= */
-.letters-panel{
-  margin-top:10px;background:rgba(10,13,28,.95);border:1px solid var(--line-gold);
-  border-radius:15px;padding:11px;display:none;
-}
-.letters-panel.open{display:block;}
-.letters-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12.5px;color:var(--gold);font-weight:700;}
-.letters-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:ltr;}
-.letter-item{
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-  color:#f5f7ff;border-radius:9px;padding:7px 4px;font-size:12.5px;font-weight:700;
-  font-family:Consolas,monospace;cursor:pointer;
-}
-.letter-item:hover{border-color:var(--gold);background:rgba(232,189,87,.16);color:#ffe7a6;}
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-card);
+      background: var(--surface-card);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-main);
+    }
 
-/* صندوق النتيجة والشرح تحت المعادلة مباشرة */
-.result-box{
-  margin-top:12px;background:rgba(9,12,26,.95);border:1px solid rgba(232,189,87,.28);
-  border-radius:16px;padding:13px;display:none;
-}
-.result-box.show{display:block;}
-.result-badge{display:inline-block;background:rgba(232,189,87,.16);color:#ffd97d;border:1px solid rgba(232,189,87,.35);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-bottom:8px;}
-.result-main{font-size:16px;font-weight:800;color:#ffffff;margin-bottom:10px;direction:ltr;text-align:left;font-family:Consolas,monospace;word-break:break-word;}
-.explain-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:11px;margin-top:8px;}
-.explain-title{font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px;}
-.explain-body{font-size:13px;line-height:1.75;color:#e6eaf8;white-space:pre-line;}
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
 
-.unsure-btn{
-  margin-top:10px;width:100%;
-  background:rgba(108,92,231,.2);border:1px solid rgba(167,139,250,.45);
-  color:#efeaff;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer;
-}
-.unsure-btn:hover{background:rgba(108,92,231,.3);}
-.deep-explain-box{
-  margin-top:9px;display:none;
-  background:rgba(232,189,87,.08);border:1px solid rgba(232,189,87,.35);
-  border-radius:13px;padding:12px;font-size:13px;line-height:1.8;color:#fff7e0;white-space:pre-line;
-}
-.deep-explain-box.show{display:block;}
-  /* قسم الهندسة والمبرهنات */
-.geo-wrap{display:none;}
-.geo-wrap.show{display:block;}
-.geo-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
-.geo-nav-btn{
-  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#e4e8f7;
-  border-radius:12px;padding:10px 8px;font-size:12.5px;font-weight:700;cursor:pointer;
-}
-.geo-nav-btn.active{background:rgba(232,189,87,.16);border-color:var(--gold);color:#ffe49e;}
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
 
-.geo-card{
-  background:rgba(10,13,28,.95);border:1px solid var(--line);border-radius:16px;padding:13px;
-}
-.geo-top-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.geo-tool-btn{
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#f3f5fc;
-  border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;
-}
-.geo-tool-btn:hover{border-color:var(--gold);color:#ffe39a;}
-.geo-stage{
-  background:radial-gradient(circle at 50% 35%,rgba(108,92,231,.14),rgba(7,9,20,.96));
-  border:1px solid rgba(232,189,87,.24);border-radius:14px;padding:10px;margin-bottom:10px;
-  min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
-}
-.geo-stage svg{max-width:100%;height:auto;transition:transform .25s ease;}
-.ref-img-preview{max-width:100%;max-height:175px;border-radius:10px;border:1px solid rgba(232,189,87,.4);margin-top:8px;display:none;}
-.ref-img-preview.show{display:block;}
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
 
-.manual-box{
-  display:none;background:rgba(255,255,255,.03);border:1px solid rgba(232,189,87,.3);
-  border-radius:12px;padding:10px;margin-bottom:10px;font-size:12px;
-}
-.manual-box.open{display:block;}
-.manual-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
-.manual-row:last-child{margin-bottom:0;}
-.manual-row input[type="range"]{width:58%;accent-color:var(--gold);}
+    .icon-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border-radius: var(--radius-btn);
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
 
-.inputs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;}
-.input-field{display:flex;flex-direction:column;gap:4px;}
-.input-field label{font-size:11.5px;color:var(--muted);}
-.input-field input,.input-field select{
-  background:#12172e;border:1px solid rgba(255,255,255,.14);border-radius:10px;
-  color:#fff;padding:8px 9px;font-size:13px;outline:none;
-}
-.input-field input:focus,.input-field select:focus{border-color:var(--gold);}
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
 
-.geo-actions{display:flex;gap:8px;margin-bottom:10px;}
-.btn-gold-sm{
-  flex:1;background:linear-gradient(135deg,#eab952,#c99129);color:#181308;
-  border:none;border-radius:12px;padding:10px;font-size:13px;font-weight:800;cursor:pointer;
-}
-.btn-dark-sm{
-  background:rgba(255,255,255,.06);color:#e5e9f8;border:1px solid var(--line);
-  border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;cursor:pointer;
-}
+    .icon-btn:hover {
+      border-color: var(--accent-primary);
+    }
 
-/* النوافذ المنبثقة */
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(3,5,13,.78);z-index:500;
-  display:none;align-items:center;justify-content:center;padding:14px;
-}
-.modal-backdrop.open{display:flex;}
-.modal-card{
-  width:100%;max-width:450px;max-height:86vh;overflow-y:auto;
-  background:linear-gradient(180deg,#161b36,#0e1225);border:1px solid var(--line-gold);
-  border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.75);
-}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.modal-title{margin:0;font-size:16px;font-weight:800;color:var(--gold);}
-.close-modal{background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-weight:700;}
-.guide-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:12px;font-size:12.5px;line-height:1.75;color:#e3e8f8;margin-bottom:12px;white-space:pre-line;}
-.support-card{background:rgba(232,189,87,.08);border:1px solid rgba(232,189,87,.32);border-radius:14px;padding:12px;margin-bottom:12px;}
-.history-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px;font-size:12.5px;cursor:pointer;}
-.history-item:hover{border-color:var(--gold);}
-.mini-note{font-size:11.5px;color:var(--muted);line-height:1.6;}
-</style>
+    .panel-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow-main);
+    }
+
+    .single-row-scroll {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 4px;
+    }
+
+    .single-row-scroll > * {
+      flex-shrink: 0;
+    }
+
+    .mode-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: var(--radius-chip);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .mode-pill.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: var(--bg-main);
+      border-color: transparent;
+    }
+
+    .example-chip {
+      border: 1px dashed var(--border-gold);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--accent-primary);
+      border-radius: var(--radius-chip);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    .example-chip:hover {
+      background: rgba(240, 194, 91, 0.14);
+    }
+
+    .display-box {
+      background: rgba(3, 9, 20, 0.65);
+      border: 1px solid var(--border-gold);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expr-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-align: left;
+      direction: ltr;
+      font-family: "Consolas", "Courier New", var(--font-ui);
+    }
+
+    .display-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-input {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-btn);
+      color: var(--text-main);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      width: 140px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .key-btn {
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-btn);
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.09s ease, filter 0.15s ease;
+    }
+
+    body[data-shape="slanted"] .key-btn {
+      transform: skewX(-8deg);
+    }
+
+    body[data-shape="slanted"] .key-btn:active {
+      transform: skewX(-8deg) scale(0.95);
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+    }
+
+    .key-digit {
+      background: var(--key-digit-bg);
+      color: var(--key-digit-text);
+    }
+
+    .key-op {
+      background: var(--key-op-bg);
+      color: var(--key-op-text);
+    }
+
+    .key-ineq {
+      background: var(--key-ineq-bg);
+      color: var(--key-ineq-text);
+    }
+
+    .key-radical {
+      background: var(--key-radical-bg);
+      color: var(--key-radical-text);
+    }
+
+    .key-var {
+      background: var(--key-var-bg);
+      color: var(--key-var-text);
+    }
+
+    .key-clear {
+      background: var(--key-clear-bg);
+      color: var(--key-clear-text);
+    }
+
+    .key-action {
+      background: linear-gradient(135deg, var(--accent-primary), var(--key-action-bg));
+      color: var(--key-action-text);
+    }
+
+    .key-letter {
+      background: var(--key-letter-bg);
+      color: var(--key-letter-text);
+      font-size: 0.9rem;
+    }
+
+    .letters-drawer {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      display: none;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .letters-drawer.open {
+      display: grid;
+    }
+
+    .frac-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 3px;
+      font-size: 0.92em;
+    }
+
+    .frac-num {
+      padding: 0 4px 2px;
+      border-bottom: 1.5px solid currentColor;
+    }
+
+    .frac-den {
+      padding: 2px 4px 0;
+      }
+        .result-card {
+      margin-top: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-main);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-btn);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .result-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .result-main-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      direction: ltr;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .steps-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-btn);
+      background: rgba(255, 255, 255, 0.035);
+      border-right: 3px solid var(--accent-primary);
+      line-height: 1.65;
+      font-size: 0.92rem;
+    }
+
+    .explanation-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      background: rgba(240, 194, 91, 0.08);
+      border: 1px solid var(--border-gold);
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    .deep-explanation-box {
+      padding: 14px;
+      border-radius: var(--radius-btn);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      line-height: 1.8;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .number-line-box {
+      padding: 12px;
+      border-radius: var(--radius-btn);
+      background: rgba(3, 9, 20, 0.55);
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+
+    .geo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .geo-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .geo-field label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .geo-field input,
+    .geo-field select {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-btn);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-main);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .preview-card {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-soft);
+      border-radius: var(--radius-btn);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .preview-card.selected {
+      border-color: var(--accent-primary);
+      background: rgba(240, 194, 91, 0.14);
+    }
+
+    .history-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent-primary);
+    }
+  </style>
 </head>
-<body>
-
-<!-- اللقطة الترحيبية الملكية -->
-<div id="splashScreen" aria-label="ترحيب التطبيق">
-  <div class="splash-box">
-    <div class="splash-crown">👑</div>
-    <h1 class="splash-title">حاسبة الصف التاسع الملكية</h1>
-    <p class="splash-sub">المنهاج السوري الحديث — جبر ومعادلات وهندسة ومبرهنات مع شرح رياضي وعامي تفصيلي</p>
-    <div class="splash-bar"><div id="splashBarFill" class="splash-bar-fill"></div></div>
-    <button type="button" class="splash-skip" onclick="dismissSplash()">دخول مباشر إلى الحاسبة</button>
+<body data-theme="royal" data-shape="soft" data-pattern="asc-left">
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-badge">IX</div>
+    <div style="font-size:1.2rem;font-weight:800;color:var(--accent-primary);">حاسبة الصف التاسع الملكية</div>
+    <div style="font-size:0.88rem;color:var(--text-muted);">المنهاج السوري — الجبر والهندسة والتحليل</div>
   </div>
-</div>
 
-<div class="app-shell">
-  <div class="shell-card">
+  <div class="app-shell" id="mainAppShell">
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">حاسبة الصف التاسع الملكية — المنهاج السوري</h1>
+        <p class="brand-sub">حلول تفصيلية وشرح نظامي وأدوات الهندسة والتخصيص الكامل</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openHistoryBtn">السجل</button>
+        <button type="button" class="icon-btn" id="openGeometryBtn">الهندسة</button>
+        <button type="button" class="icon-btn" id="openSettingsBtn">الإعدادات</button>
+      </div>
+    </header>
 
-    <!-- الرأس العلوي -->
-    <div class="top-bar">
-      <div class="brand-wrap">
-        <div class="brand-crown">👑</div>
+    <section class="panel-card" id="solverSection">
+      <div class="single-row-scroll" id="modeBar" role="tablist" aria-label="أنماط الحل">
+        <button type="button" class="mode-pill active" data-mode="auto">كشف تلقائي</button>
+        <button type="button" class="mode-pill" data-mode="expand">نشر واختزال</button>
+        <button type="button" class="mode-pill" data-mode="factor">التحليل</button>
+        <button type="button" class="mode-pill" data-mode="equation">معادلة (=)</button>
+        <button type="button" class="mode-pill" data-mode="inequality">متراجحة</button>
+      </div>
+
+      <div class="single-row-scroll" id="examplesBar" style="margin-top:10px;" aria-label="أمثلة سريعة">
+        <button type="button" class="example-chip" data-expr="12+5×2">12+5×2</button>
+        <button type="button" class="example-chip" data-expr="√25 + √2 + 1/3">√25 + √2 + 1/3</button>
+        <button type="button" class="example-chip" data-expr="E=(3x+2)^2-(3x+2)(x+7)">E=(3x+2)^2-(3x+2)(x+7)</button>
+        <button type="button" class="example-chip" data-expr="x^2 - 9">x^2 - 9</button>
+        <button type="button" class="example-chip" data-expr="2x + 5 = 17">2x + 5 = 17</button>
+        <button type="button" class="example-chip" data-expr="3x - 4 <= 11">3x - 4 <= 11</button>
+      </div>
+
+      <div class="display-box" style="margin-top:10px;">
+        <input
+          type="text"
+          id="exprInput"
+          class="expr-input"
+          inputmode="none"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="اكتب العبارة أو المعادلة أو المتراجحة هنا..."
+        />
+        <div class="display-toolbar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:0.8rem;color:var(--text-muted);">تعويض اختياري عند x =</span>
+            <input type="text" id="evalAtXInput" class="sub-input" placeholder="مثال: 2" />
+            <button type="button" class="icon-btn" id="evalAtXBtn" style="padding:6px 10px;font-size:0.78rem;">احسب القيمة</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="icon-btn" id="toggleLettersBtn" style="padding:6px 10px;font-size:0.78rem;">الرموز والحروف</button>
+            <button type="button" class="icon-btn" id="solveMainBtn" style="padding:6px 14px;background:var(--accent-primary);color:var(--bg-main);border:none;">حل المسألة</button>
+          </div>
+        </div>
+        <div id="evalAtXOutput" style="font-size:0.84rem;color:var(--accent-secondary);direction:ltr;text-align:left;"></div>
+      </div>
+
+      <div class="letters-drawer" id="lettersDrawer"></div>
+      <div class="keypad-grid" id="keypadGrid"></div>
+    </section>
+
+    <section class="result-card" id="resultSection">
+      <div class="result-banner">
         <div>
-          <h1 class="brand-title">حاسبة الصف التاسع الملكية</h1>
-          <p class="brand-sub">المنهاج السوري • جبر وهندسة مشروحة</p>
+          <span class="result-badge" id="resultTypeBadge">جاهز للحل</span>
+          <span id="resultModeLabel" style="margin-right:8px;font-size:0.84rem;color:var(--text-muted);">الوضع: كشف تلقائي</span>
         </div>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="history-btn" onclick="openHistoryModal()">السجل ( <span id="historyCount">0</span> )</button>
-        <button type="button" class="icon-btn" title="الإعدادات والدليل والدعم" onclick="openSettingsModal()">⚙️</button>
-      </div>
-    </div>
-
-    <!-- التبديل الرئيسي بين الجبر والهندسة -->
-    <div class="mode-switch">
-      <button id="btnModeAlgebra" type="button" class="mode-btn active-gold" onclick="switchMainMode('algebra')">📐 الجبر والمعادلات</button>
-      <button id="btnModeGeo" type="button" class="mode-btn inactive-dark" onclick="switchMainMode('geo')">📏 الهندسة والمبرهنات</button>
-    </div>
-
-    <!-- قسم الجبر والمعادلات -->
-    <div id="algebraSection">
-      <div class="sub-tabs">
-        <button type="button" class="sub-tab active" data-alg="auto" onclick="setAlgMode('auto')">✨ كشف تلقائي</button>
-        <button type="button" class="sub-tab" data-alg="expand" onclick="setAlgMode('expand')">✳️ نشر واختزال</button>
-        <button type="button" class="sub-tab" data-alg="equation" onclick="setAlgMode('equation')">⚖️ معادلة (=)</button>
-        <button type="button" class="sub-tab" data-alg="inequality" onclick="setAlgMode('inequality')">📉 متراجحة</button>
+        <div class="result-main-value" id="resultMainValue">—</div>
       </div>
 
-      <div class="samples-row" id="samplesRow">
-        <button type="button" class="sample-chip" onclick="loadSample('A=(2x-1)^2+(2x-1)(x+7)')">A=(2x-1)^2+(2x-1)(x+7)</button>
-        <button type="button" class="sample-chip" onclick="loadSample('6x^2+9x-6=0')">6x^2+9x-6=0</button>
-        <button type="button" class="sample-chip" onclick="loadSample('-3x+6>0')">-3x+6&gt;0</button>
-        <button type="button" class="sample-chip" onclick="loadSample('(x+3)(x-5)')">(x+3)(x-5)</button>
-      </div>
+      <div id="numberLineContainer" class="number-line-box" style="display:none;"></div>
 
-      <!-- شاشة الإدخال -->
-      <div class="screen-box">
-        <input id="exprInput" type="text" class="expr-input" value="A=(2x-1)^2+(2x-1)(x+7)" placeholder="اكتب العبارة أو المعادلة هنا..." autocomplete="off" />
-        <div class="screen-meta">
-          <span id="sampleCounter">مثال: 1/4</span>
-          <div class="eval-wrap">
-            <span>تعويض اختياري عند x =</span>
-            <input id="evalXInput" type="text" class="eval-input" placeholder="مثلاً 2" />
-          </div>
-        </div>
-        <p class="screen-hint">اختر نوع المسألة أو اتركه «كشف تلقائي»، ثم اضغط «احسب / حل»، أو اختر حرفاً من «الحروف» لكتابة عبارة أو معادلة.</p>
-      </div>
-
-      <!-- لوحة المفاتيح -->
-      <div class="keypad-grid">
-        <button type="button" class="key-btn key-fn" onclick="insertToken('x^2')">x²</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken('sqrt(')">√</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken('tan(')">tan</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken('cos(')">cos</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken('sin(')">sin</button>
-
-        <button type="button" class="key-btn key-fn" onclick="insertToken('π')">π</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken(')')">)</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken('(')">(</button>
-        <button type="button" class="key-btn key-fn" onclick="insertToken('^')">xʸ</button>
-        <button type="button" class="key-btn key-var" onclick="insertToken('x')">x</button>
-
-        <button type="button" class="key-btn key-cmp" onclick="insertToken('≤')">≤</button>
-        <button type="button" class="key-btn key-cmp" onclick="insertToken('≥')">≥</button>
-        <button type="button" class="key-btn key-cmp" onclick="insertToken('<')">&lt;</button>
-        <button type="button" class="key-btn key-cmp" onclick="insertToken('>')">&gt;</button>
-        <button type="button" class="key-btn key-cmp" onclick="insertToken('=')">=</button>
-
-        <button type="button" class="key-btn key-clear" onclick="clearAllAlgebra()">الكل C</button>
-        <button type="button" class="key-btn key-clear" onclick="backspaceExpr()">مسح ⌫</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('9')">9</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('8')">8</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('7')">7</button>
-
-        <button type="button" class="key-btn key-op" onclick="insertToken('÷')">÷</button>
-        <button type="button" class="key-btn key-op" onclick="insertToken('×')">×</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('6')">6</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('5')">5</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('4')">4</button>
-
-        <button type="button" class="key-btn key-op" onclick="insertToken('-')">-</button>
-        <button type="button" class="key-btn key-op" onclick="insertToken('+')">+</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('3')">3</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('2')">2</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('1')">1</button>
-
-        <button type="button" class="key-btn key-solve" onclick="solveAlgebra()">👑 احسب / حل مع الشرح</button>
-        <button type="button" class="key-btn key-letters" onclick="toggleLettersPanel()">🔤 الحروف</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('.')">.</button>
-        <button type="button" class="key-btn key-num" onclick="insertToken('0')">0</button>
-      </div>
-            <!-- لوحة الحروف الأجنبية كاملة مع (=) -->
-      <div id="lettersPanel" class="letters-panel">
-        <div class="letters-head">
-          <span>اختر حرفاً لإدراجه متبوعاً بـ (=)</span>
-          <button type="button" class="close-modal" onclick="toggleLettersPanel()">إغلاق</button>
-        </div>
-        <div id="lettersGrid" class="letters-grid"></div>
-      </div>
-
-      <!-- النتيجة والشرح تحت المعادلة مباشرة -->
-      <div id="algebraResultBox" class="result-box">
-        <span id="algBadge" class="result-badge">النتيجة والشرح</span>
-        <div id="algMainOut" class="result-main"></div>
-
-        <div class="explain-card">
-          <div class="explain-title">📘 الشرح الرياضي المفصل</div>
-          <div id="algMathExplain" class="explain-body"></div>
-        </div>
-
-        <div class="explain-card">
-          <div class="explain-title">🗣️ الشرح المبسط بالعامية السورية</div>
-          <div id="algColloquialExplain" class="explain-body"></div>
-        </div>
-
-        <button type="button" class="unsure-btn" onclick="toggleDeepExplain()">🤔 ما فهمت؟ اضغط لشرح تفهيمي أوسع وأبسط</button>
-        <div id="algDeepExplain" class="deep-explain-box"></div>
-      </div>
-    </div>
-
-    <!-- قسم الهندسة والمبرهنات -->
-    <div id="geoSection" class="geo-wrap">
-      <div class="geo-nav">
-        <button type="button" class="geo-nav-btn active" data-geo="trig" onclick="switchGeoTab('trig')">📐 النسب المثلثية</button>
-        <button type="button" class="geo-nav-btn" data-geo="pythagoras" onclick="switchGeoTab('pythagoras')">📏 فيثاغورس وطالس</button>
-        <button type="button" class="geo-nav-btn" data-geo="circle" onclick="switchGeoTab('circle')">⭕ الدائرة والمضلعات</button>
-        <button type="button" class="geo-nav-btn" data-geo="solids" onclick="switchGeoTab('solids')">🧊 المجسمات والتكبير</button>
-      </div>
-
-      <div class="geo-card">
-        <div class="geo-top-tools">
-          <strong id="geoHeading" style="font-size:14px;color:var(--gold);">النسب المثلثية في المثلث القائم</strong>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="geo-tool-btn" onclick="cycleShapeVariant()">🔄 تغيير الشكل</button>
-            <button type="button" class="geo-tool-btn" onclick="toggleManualControl()">🎛️ تحكم يدوي</button>
-            <button type="button" class="geo-tool-btn" onclick="triggerGeoImageUpload()">📷 صورة/التقاط</button>
-            <input id="geoImageInput" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleGeoImage(event)" />
-          </div>
-        </div>
-
-        <!-- التحكم اليدوي بالشكل مع حفظ الرؤوس والحسابات -->
-        <div id="manualControlBox" class="manual-box">
-          <div class="manual-row">
-            <span>تدوير الشكل: <strong id="rotVal">0°</strong></span>
-            <input id="rotRange" type="range" min="-180" max="180" value="0" oninput="updateManualTransform()" />
-          </div>
-          <div class="manual-row">
-            <span>تكبير / تصغير: <strong id="scaleVal">100%</strong></span>
-            <input id="scaleRange" type="range" min="65" max="135" value="100" oninput="updateManualTransform()" />
-          </div>
-          <div class="manual-row">
-            <span>قلب أفقي (مرآة للرؤوس):</span>
-            <button type="button" class="geo-tool-btn" onclick="toggleFlipTransform()">↔️ قلب الشكل</button>
-          </div>
-        </div>
-
-        <!-- منطقة الشكل الهندسي والصورة المرفقة -->
-        <div id="geoStage" class="geo-stage">
-          <div id="geoSvgContainer"></div>
-          <img id="geoRefImage" class="ref-img-preview" alt="صورة الشكل الهندسي" />
-        </div>
-
-        <!-- الحقول الديناميكية لكل وحدة هندسية -->
-        <div id="geoInputs" class="inputs-grid"></div>
-
-        <div class="geo-actions">
-          <button type="button" class="btn-gold-sm" onclick="solveGeometry()">احسب وحل مع الشرح</button>
-          <button type="button" class="btn-dark-sm" onclick="clearGeometry()">مسح</button>
-        </div>
-
-        <div id="geoResultBox" class="result-box">
-          <div id="geoMainOut" class="result-main"></div>
-          <div class="explain-card">
-            <div class="explain-title">📘 الشرح الرياضي المفصل</div>
-            <div id="geoMathExplain" class="explain-body"></div>
-          </div>
-          <div class="explain-card">
-            <div class="explain-title">🗣️ الشرح المبسط بالعامية السورية</div>
-            <div id="geoColloquialExplain" class="explain-body"></div>
-          </div>
+      <div>
+        <div style="font-size:0.9rem;font-weight:800;color:var(--accent-primary);margin-bottom:6px;">خطوات الحل النظامية</div>
+        <div class="steps-box" id="stepsContainer">
+          <div class="step-item">أدخل عبارة أو معادلة أو متراجحة أو جذراً ثم اضغط «حل المسألة» لعرض الخطوات الكاملة.</div>
         </div>
       </div>
-    </div>
 
+      <div>
+        <div style="font-size:0.9rem;font-weight:800;color:var(--accent-primary);margin-bottom:6px;">الشرح المفصل</div>
+        <div class="explanation-box" id="explanationContainer">
+          يتم هنا عرض الشرح النظامي المرتبط بالمسألة المدخلة حصراً دون أي إضافات خارجية.
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="icon-btn" id="whyBtn">🤔 ما فهمت؟</button>
+        <button type="button" class="icon-btn" id="copySolutionBtn">نسخ الحل</button>
+      </div>
+
+      <div id="deepExplanationContainer" class="deep-explanation-box" style="display:none;"></div>
+    </section>
   </div>
-</div>
-
-<!-- نافذة الإعدادات والدليل والدعم -->
-<div id="settingsModal" class="modal-backdrop" onclick="backdropClose(event,'settingsModal')">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h2 class="modal-title">⚙️ الإعدادات ودليل الاستخدام والدعم</h2>
-      <button type="button" class="close-modal" onclick="closeModal('settingsModal')">✕</button>
-    </div>
-
-    <div class="guide-box"><strong>دليل استخدام حاسبة الصف التاسع الملكية:</strong>
-• <strong>قسم الجبر والمعادلات:</strong> اختر «كشف تلقائي» أو حدد «نشر واختزال»، «معادلة (=)»، أو «متراجحة». استخدم زر «الحروف» لإدراج أي حرف متبوعاً بـ (=)، وأدخل قيمة اختيارية لـ x إذا أردت التعويض. بعد الحساب يظهر الشرح الرياضي والشرح بالعامية السورية وزر «🤔 ما فهمت؟» للتوضيح الموسّع.
-• <strong>قسم الهندسة والمبرهنات:</strong> يتضمن النسب المثلثية، فيثاغورس وطالس، الدائرة والمضلعات، والمجسمات والتكبير. يمكنك تغيير شكل المثلث أو المبرهنة، فتح «🎛️ تحكم يدوي» لتدوير وتكبير وقلب الشكل مع الحفاظ على الرؤوس، أو إرفاق/التقاط صورة للمسألة.
-• <strong>السجل:</strong> يحفظ عملياتك الأخيرة للرجوع إليها بضغطة واحدة.</div>
-
-    <div class="support-card">
-      <div style="font-size:13.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">📩 تواصل الدعم الفني</div>
-      <p class="mini-note" style="margin:0 0 9px;">اكتب مشكلتك أو سؤالك ليتم تجهيز البلاغ وإرساله عبر رقم الدعم الداخلي دون كشف رقم مباشر للعرض، مع حفظ رقم البلاغ لمتابعة الرد الخاص بك على هذا الجهاز.</p>
-
-      <div class="input-field" style="margin-bottom:8px;">
-        <label>الاسم الرمزي أو المعرّف (اختياري)</label>
-        <input id="supportNick" type="text" placeholder="مثال: طالب تاسع - حلب" />
-      </div>
-      <div class="input-field" style="margin-bottom:8px;">
-        <label>وصف المشكلة أو الاستفسار</label>
-        <textarea id="supportMsg" rows="3" style="background:#12172e;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;padding:8px 9px;font-size:12.5px;width:100%;resize:vertical;" placeholder="اشرح المشكلة أو المسألة التي واجهتك..."></textarea>
-      </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;">
-        <button type="button" class="btn-gold-sm" onclick="sendSupportTicket()">إرسال بلاغ الدعم</button>
-        <button type="button" class="btn-dark-sm" onclick="copySupportTicket()">نسخ البلاغ</button>
-      </div>
-      <div id="supportStatus" class="mini-note" style="margin-top:7px;color:#ffe299;"></div>
-    </div>
-
-    <div class="explain-card" style="margin-top:0;">
-      <div class="explain-title">📬 صندوق ردود الدعم الخاص بهذا الجهاز</div>
-      <div id="supportRepliesBox" class="mini-note"></div>
-      <div style="margin-top:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px;">
-        <div style="font-size:11.5px;color:var(--muted);margin-bottom:5px;">إدخال رد/كود مخصص لرقم بلاغ على هذا الجهاز:</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <input id="replyTicketId" type="text" placeholder="رقم البلاغ (مثال: T-1024)" style="flex:1;min-width:110px;background:#12172e;border:1px solid rgba(255,255,255,.14);border-radius:9px;color:#fff;padding:6px 8px;font-size:12px;" />
-          <input id="replyTicketText" type="text" placeholder="نص الرد أو الكود..." style="flex:2;min-width:140px;background:#12172e;border:1px solid rgba(255,255,255,.14);border-radius:9px;color:#fff;padding:6px 8px;font-size:12px;" />
-          <button type="button" class="btn-dark-sm" style="padding:6px 10px;" onclick="attachLocalReply()">حفظ الرد</button>
+    <!-- نافذة السجل -->
+  <div class="modal-backdrop" id="historyModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 style="margin:0;font-size:1.05rem;color:var(--accent-primary);">سجل العمليات المحفوظة</h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="icon-btn" id="clearHistoryBtn">مسح السجل</button>
+          <button type="button" class="icon-btn" data-close-modal="historyModal">إغلاق</button>
         </div>
+      </div>
+      <div id="historyListContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الهندسة -->
+  <div class="modal-backdrop" id="geometryModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 style="margin:0;font-size:1.05rem;color:var(--accent-primary);">قسم الهندسة — منهاج الصف التاسع</h2>
+        <button type="button" class="icon-btn" data-close-modal="geometryModal">إغلاق</button>
+      </div>
+
+      <div class="geo-grid">
+        <div class="geo-field">
+          <label for="geoTopicSelect">اختر الموضوع الهندسي</label>
+          <select id="geoTopicSelect">
+            <option value="pythagoras">مبرهنة فيثاغورس (مثلث قائم)</option>
+            <option value="thales">مبرهنة طاليس</option>
+            <option value="trig">النسب المثلثية (جا، جتا، ظا)</option>
+            <option value="circle">الدائرة (محيط ومساحة وقياس زاوية)</option>
+          </select>
+        </div>
+        <div class="geo-field">
+          <label id="geoLabelA" for="geoInputA">الضلع القائم الأول (a)</label>
+          <input type="number" id="geoInputA" step="any" value="3" />
+        </div>
+        <div class="geo-field">
+          <label id="geoLabelB" for="geoInputB">الضلع القائم الثاني (b)</label>
+          <input type="number" id="geoInputB" step="any" value="4" />
+        </div>
+        <div class="geo-field" id="geoFieldC">
+          <label id="geoLabelC" for="geoInputC">قيمة إضافية (c)</label>
+          <input type="number" id="geoInputC" step="any" value="5" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="icon-btn" id="calcGeoBtn" style="background:var(--accent-primary);color:var(--bg-main);border:none;">حساب الهندسة</button>
+      </div>
+
+      <div id="geoResultBox" class="explanation-box"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 style="margin:0;font-size:1.05rem;color:var(--accent-primary);">الإعدادات والتخصيص</h2>
+        <button type="button" class="icon-btn" data-close-modal="settingsModal">إغلاق</button>
+      </div>
+
+      <div>
+        <div style="font-size:0.9rem;font-weight:800;color:var(--accent-primary);margin-bottom:8px;">ألوان الآلة الحاسبة</div>
+        <div class="preview-grid" id="themePreviewGrid"></div>
+      </div>
+
+      <div>
+        <div style="font-size:0.9rem;font-weight:800;color:var(--accent-primary);margin-bottom:8px;">أشكال الأزرار والواجهة</div>
+        <div class="preview-grid" id="shapePreviewGrid"></div>
+      </div>
+
+      <div>
+        <div style="font-size:0.9rem;font-weight:800;color:var(--accent-primary);margin-bottom:8px;">أنماط ترتيب لوحة المفاتيح</div>
+        <div class="preview-grid" id="patternPreviewGrid"></div>
+      </div>
+
+      <div class="geo-grid">
+        <div class="geo-field">
+          <label for="soundToneSelect">نغمة الصوت عند الضغط</label>
+          <select id="soundToneSelect">
+            <option value="royal-soft">ناعم ملكي</option>
+            <option value="water-drop">قطرة ماء</option>
+            <option value="crystal">بلوري</option>
+            <option value="mech-light">ميكانيكي خفيف</option>
+            <option value="silent">صامت</option>
+          </select>
+        </div>
+        <div class="geo-field" style="justify-content:flex-end;">
+          <button type="button" class="icon-btn" id="previewSoundBtn">تجربة النغمة</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border-subtle);">
+        <button type="button" class="icon-btn" id="whatsappSupportBtn" style="background:var(--accent-primary);color:var(--bg-main);border:none;">الدعم والتواصل</button>
+        <button type="button" class="icon-btn" id="resetDefaultsBtn">استعادة الافتراضي</button>
+      </div>
+
+      <div class="explanation-box" id="aboutAppBox">
+        <strong>عن التطبيق:</strong>
+        حاسبة الصف التاسع الملكية مصممة وفق المنهاج السوري لدعم حل العبارات الجبرية، النشر والاختزال، التحليل، المعادلات، المتراجحات مع خط الأعداد، تصنيف الجذور والكسور (منتهٍ نسبي، غير منتهٍ مكرر دوري، غير منتهٍ وغير مكرر أصم)، ومبرهنات الهندسة، مع حفظ التفضيلات والسجل محلياً في المتصفح.
       </div>
     </div>
   </div>
-</div>
+  <script>
+(function () {
+  "use strict";
 
-<!-- نافذة السجل -->
-<div id="historyModal" class="modal-backdrop" onclick="backdropClose(event,'historyModal')">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h2 class="modal-title">🕘 سجل العمليات</h2>
-      <button type="button" class="close-modal" onclick="closeModal('historyModal')">✕</button>
-    </div>
-    <div id="historyList"></div>
-    <button type="button" class="btn-dark-sm" style="width:100%;margin-top:8px;" onclick="clearHistory()">مسح السجل</button>
-  </div>
-</div>
-<script>
-const SUPPORT_INTERNAL_PHONE = "963945198801";
-const SAMPLES = [
-  "A=(2x-1)^2+(2x-1)(x+7)",
-  "6x^2+9x-6=0",
-  "-3x+6>0",
-  "(x+3)(x-5)"
-];
+  const STORAGE_KEYS = {
+    theme: "royal_g9_theme_v1",
+    shape: "royal_g9_shape_v1",
+    pattern: "royal_g9_pattern_v1",
+    tone: "royal_g9_tone_v1",
+    history: "royal_g9_history_v1"
+  };
 
-let currentAlgMode = "auto";
-let historyItems = JSON.parse(localStorage.getItem("royal9_history_v1") || "[]");
-let supportTickets = JSON.parse(localStorage.getItem("royal9_tickets_v1") || "[]");
+  const THEMES = [
+    { id: "royal", name: "الملكي الكحلي والذهبي", c1: "#0d1d3a", c2: "#f0c25b" },
+    { id: "emerald", name: "الزمردي الملكي", c1: "#0a2e26", c2: "#eac56a" },
+    { id: "burgundy", name: "العنابي الفاخر", c1: "#310e1f", c2: "#f4b48c" },
+    { id: "purple", name: "الأرجواني الليلي", c1: "#1e103d", c2: "#c084fc" },
+    { id: "ocean", name: "السماوي العصري", c1: "#08273d", c2: "#38bdf8" },
+    { id: "turquoise", name: "الفيروزي الملكي", c1: "#083038", c2: "#5eead4" },
+    { id: "warm-gold", name: "الذهبي الدافئ", c1: "#33210a", c2: "#fbbf24" },
+    { id: "ruby", name: "الياقوتي الداكن", c1: "#300a15", c2: "#fb7185" }
+  ];
 
-window.addEventListener("DOMContentLoaded", () => {
-  buildLettersGrid();
-  updateHistoryCount();
-  renderSupportReplies();
-  switchGeoTab("trig");
+  const SHAPES = [
+    { id: "soft", name: "ناعم", rx: 8, skew: 0 },
+    { id: "pill", name: "دائري كبسولة", rx: 14, skew: 0 },
+    { id: "classic", name: "كلاسيكي مربع", rx: 4, skew: 0 },
+    { id: "sharp", name: "عصري حاد", rx: 1, skew: 0 },
+    { id: "slanted", name: "مائل عصري", rx: 6, skew: -6 }
+  ];
 
-  const bar = document.getElementById("splashBarFill");
-  requestAnimationFrame(() => { if (bar) bar.style.width = "100%"; });
-  setTimeout(() => { dismissSplash(); }, 1650);
-});
+  const PATTERNS = [
+    { id: "asc-left", name: "تصاعدي (1 يبدأ يساراً فوق)" },
+    { id: "classic-789", name: "كلاسيكي (7 8 9 في الأعلى)" },
+    { id: "num-left-top", name: "الأرقام يساراً أعلى" },
+    { id: "num-right-top", name: "الأرقام يميناً أعلى" },
+    { id: "eq-first", name: "المعادلات والرموز أولاً" },
+    { id: "rad-first", name: "الجذور والأسس أولاً" }
+  ];
 
-function dismissSplash() {
-  const el = document.getElementById("splashScreen");
-  if (el) el.classList.add("hide");
-}
+  const LETTERS = ["a", "b", "c", "d", "E", "A", "F", "m", "n", "k", "t", "y", "z", "x"];
 
-function openModal(id) { document.getElementById(id)?.classList.add("open"); }
-function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
-function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+  const appState = {
+    theme: localStorage.getItem(STORAGE_KEYS.theme) || "royal",
+    shape: localStorage.getItem(STORAGE_KEYS.shape) || "soft",
+    pattern: localStorage.getItem(STORAGE_KEYS.pattern) || "asc-left",
+    tone: localStorage.getItem(STORAGE_KEYS.tone) || "royal-soft",
+    mode: "auto",
+    lastSolution: null,
+    deepShown: false,
+    history: loadHistory()
+  };
 
-function switchMainMode(mode) {
-  const isAlg = mode === "algebra";
-  document.getElementById("algebraSection").style.display = isAlg ? "block" : "none";
-  document.getElementById("geoSection").classList.toggle("show", !isAlg);
-  document.getElementById("btnModeAlgebra").className = isAlg ? "mode-btn active-gold" : "mode-btn inactive-dark";
-  document.getElementById("btnModeGeo").className = !isAlg ? "mode-btn active-gold" : "mode-btn inactive-dark";
-}
-
-function setAlgMode(mode) {
-  currentAlgMode = mode;
-  document.querySelectorAll(".sub-tab").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.alg === mode);
-  });
-}
-
-function loadSample(expr) {
-  document.getElementById("exprInput").value = expr;
-  const idx = SAMPLES.indexOf(expr);
-  if (idx >= 0) {
-    document.getElementById("sampleCounter").textContent = `مثال: ${idx + 1}/${SAMPLES.length}`;
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.history);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
   }
-}
 
-function insertToken(tok) {
-  const inp = document.getElementById("exprInput");
-  const start = inp.selectionStart ?? inp.value.length;
-  const end = inp.selectionEnd ?? inp.value.length;
-  inp.value = inp.value.slice(0, start) + tok + inp.value.slice(end);
-  inp.focus();
-  const pos = start + tok.length;
-  inp.setSelectionRange(pos, pos);
-}
-
-function backspaceExpr() {
-  const inp = document.getElementById("exprInput");
-  const start = inp.selectionStart ?? inp.value.length;
-  const end = inp.selectionEnd ?? inp.value.length;
-  if (start !== end) {
-    inp.value = inp.value.slice(0, start) + inp.value.slice(end);
-    inp.setSelectionRange(start, start);
-  } else if (start > 0) {
-    inp.value = inp.value.slice(0, start - 1) + inp.value.slice(end);
-    inp.setSelectionRange(start - 1, start - 1);
+  function saveHistory() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(appState.history.slice(0, 40)));
+    } catch (_) {}
   }
-  inp.focus();
-}
 
-function clearAllAlgebra() {
-  document.getElementById("exprInput").value = "";
-  document.getElementById("evalXInput").value = "";
-  document.getElementById("algebraResultBox").classList.remove("show");
-  document.getElementById("algDeepExplain").classList.remove("show");
-}
-
-function buildLettersGrid() {
-  const grid = document.getElementById("lettersGrid");
-  if (!grid) return;
-  grid.innerHTML = "";
-  const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  for (const ch of alpha) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "letter-item";
-    b.textContent = `${ch}=`;
-    b.onclick = () => insertToken(`${ch}=`);
-    grid.appendChild(b);
+  function addToHistory(expr, mode, summary) {
+    const cleanExpr = String(expr || "").trim();
+    if (!cleanExpr) return;
+    const entry = {
+      id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+      expr: cleanExpr,
+      mode: mode || "auto",
+      summary: summary || "",
+      time: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" })
+    };
+    appState.history = [entry, ...appState.history.filter(item => !(item.expr === entry.expr && item.mode === entry.mode))].slice(0, 40);
+    saveHistory();
   }
-}
 
-function toggleLettersPanel() {
-  document.getElementById("lettersPanel")?.classList.toggle("open");
-}
+  let audioCtx = null;
+  function playClickSound(forcedTone) {
+    const tone = forcedTone || appState.tone;
+    if (!tone || tone === "silent") return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
 
-function normalizeMath(raw) {
-  return String(raw || "")
-    .replace(/×/g, "*")
-    .replace(/÷/g, "/")
-    .replace(/π/g, "Math.PI")
-    .replace(/\^/g, "**")
-    .replace(/sqrt\(/g, "Math.sqrt(")
-    .replace(/sin\(/g, "Math.sin(")
-    .replace(/cos\(/g, "Math.cos(")
-    .replace(/tan\(/g, "Math.tan(")
-    .replace(/(\d)\s*(x|\()/gi, "$1*$2")
-    .replace(/\)\s*\(/g, ")*(");
-}
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
 
-function evalPolyAt(exprStr, xVal) {
-  const clean = exprStr.includes("=") ? exprStr.split("=").slice(1).join("=") : exprStr;
-  const jsExpr = normalizeMath(clean).replace(/\bx\b/gi, `(${xVal})`);
-  return Function(`"use strict"; return (${jsExpr});`)();
-}
+      if (tone === "royal-soft") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.085);
+      } else if (tone === "water-drop") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.11);
+      } else if (tone === "crystal") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.05);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.075);
+      } else {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.035);
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.05);
+      }
+    } catch (_) {}
+  }
 
-function extractQuadraticCoeffs(sideExpr) {
-  const f0 = evalPolyAt(sideExpr, 0);
-  const f1 = evalPolyAt(sideExpr, 1);
-  const fm1 = evalPolyAt(sideExpr, -1);
-  const f2 = evalPolyAt(sideExpr, 2);
-  const c = f0;
-  const a = 0.5 * (f1 + fm1 - 2 * c);
-  const b = f1 - a - c;
-  const check2 = a * 4 + b * 2 + c;
-  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c) || Math.abs(check2 - f2) > 1e-5) {
+  function applyTheme(themeId) {
+    appState.theme = THEMES.some(t => t.id === themeId) ? themeId : "royal";
+    document.body.setAttribute("data-theme", appState.theme);
+    try { localStorage.setItem(STORAGE_KEYS.theme, appState.theme); } catch (_) {}
+    renderCustomizationPreviews();
+  }
+
+  function applyShape(shapeId) {
+    appState.shape = SHAPES.some(s => s.id === shapeId) ? shapeId : "soft";
+    document.body.setAttribute("data-shape", appState.shape);
+    try { localStorage.setItem(STORAGE_KEYS.shape, appState.shape); } catch (_) {}
+    renderCustomizationPreviews();
+  }
+
+  function applyPattern(patternId) {
+    appState.pattern = PATTERNS.some(p => p.id === patternId) ? patternId : "asc-left";
+    document.body.setAttribute("data-pattern", appState.pattern);
+    try { localStorage.setItem(STORAGE_KEYS.pattern, appState.pattern); } catch (_) {}
+    renderKeypad();
+    renderCustomizationPreviews();
+  }
+
+  function renderCustomizationPreviews() {
+    const themeGrid = document.getElementById("themePreviewGrid");
+    const shapeGrid = document.getElementById("shapePreviewGrid");
+    const patternGrid = document.getElementById("patternPreviewGrid");
+
+    if (themeGrid) {
+      themeGrid.innerHTML = THEMES.map(t => `
+        <button type="button" class="preview-card ${appState.theme === t.id ? "selected" : ""}" data-select-theme="${t.id}">
+          <svg width="68" height="28" viewBox="0 0 68 28" aria-hidden="true">
+            <rect x="1" y="1" width="66" height="26" rx="7" fill="${t.c1}" stroke="${t.c2}" stroke-width="1.5"/>
+            <rect x="8" y="8" width="22" height="12" rx="4" fill="${t.c2}"/>
+            <rect x="36" y="8" width="24" height="12" rx="4" fill="#ffffff" fill-opacity="0.18"/>
+          </svg>
+          <span style="font-size:0.78rem;font-weight:700;">${t.name}</span>
+        </button>
+      `).join("");
+    }
+
+    if (shapeGrid) {
+      shapeGrid.innerHTML = SHAPES.map(s => `
+        <button type="button" class="preview-card ${appState.shape === s.id ? "selected" : ""}" data-select-shape="${s.id}">
+          <svg width="68" height="28" viewBox="0 0 68 28" aria-hidden="true">
+            <g transform="${s.skew ? `translate(34,14) skewX(${s.skew}) translate(-34,-14)` : ""}">
+              <rect x="10" y="5" width="48" height="18" rx="${s.rx}" fill="rgba(240,194,91,0.22)" stroke="var(--accent-primary)" stroke-width="1.6"/>
+              <line x1="22" y1="14" x2="46" y2="14" stroke="var(--text-main)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span style="font-size:0.78rem;font-weight:700;">${s.name}</span>
+        </button>
+      `).join("");
+    }
+
+    if (patternGrid) {
+      patternGrid.innerHTML = PATTERNS.map(p => `
+        <button type="button" class="preview-card ${appState.pattern === p.id ? "selected" : ""}" data-select-pattern="${p.id}">
+          <svg width="68" height="32" viewBox="0 0 68 32" aria-hidden="true">
+            <rect x="2" y="2" width="64" height="28" rx="5" fill="rgba(255,255,255,0.05)" stroke="var(--border-subtle)"/>
+            <rect x="6" y="6" width="16" height="8" rx="2" fill="var(--accent-primary)"/>
+            <rect x="26" y="6" width="16" height="8" rx="2" fill="var(--accent-primary)"/>
+            <rect x="46" y="6" width="16" height="8" rx="2" fill="var(--accent-secondary)"/>
+            <rect x="6" y="18" width="16" height="8" rx="2" fill="rgba(255,255,255,0.25)"/>
+            <rect x="26" y="18" width="16" height="8" rx="2" fill="rgba(255,255,255,0.25)"/>
+            <rect x="46" y="18" width="16" height="8" rx="2" fill="rgba(255,255,255,0.25)"/>
+          </svg>
+          <span style="font-size:0.76rem;font-weight:700;">${p.name}</span>
+        </button>
+      `).join("");
+    }
+  }
+      const KEY_DEFS = {
+    d1: { label: "1", insert: "1", cls: "key-digit" },
+    d2: { label: "2", insert: "2", cls: "key-digit" },
+    d3: { label: "3", insert: "3", cls: "key-digit" },
+    d4: { label: "4", insert: "4", cls: "key-digit" },
+    d5: { label: "5", insert: "5", cls: "key-digit" },
+    d6: { label: "6", insert: "6", cls: "key-digit" },
+    d7: { label: "7", insert: "7", cls: "key-digit" },
+    d8: { label: "8", insert: "8", cls: "key-digit" },
+    d9: { label: "9", insert: "9", cls: "key-digit" },
+    d0: { label: "0", insert: "0", cls: "key-digit" },
+    dot: { label: ".", insert: ".", cls: "key-digit" },
+
+    add: { label: "+", insert: " + ", cls: "key-op" },
+    sub: { label: "−", insert: " - ", cls: "key-op" },
+    mul: { label: "×", insert: " × ", cls: "key-op" },
+    div: { label: "÷", insert: " ÷ ", cls: "key-op" },
+    frac: { label: "a/b", insert: "/", cls: "key-op" },
+    pct: { label: "%", insert: "%", cls: "key-op" },
+
+    lpar: { label: "(", insert: "(", cls: "key-op" },
+    rpar: { label: ")", insert: ")", cls: "key-op" },
+    eq: { label: "=", insert: " = ", cls: "key-op" },
+
+    le: { label: "≤", insert: " <= ", cls: "key-ineq" },
+    ge: { label: "≥", insert: " >= ", cls: "key-ineq" },
+    lt: { label: "<", insert: " < ", cls: "key-ineq" },
+    gt: { label: ">", insert: " > ", cls: "key-ineq" },
+
+    sqrt: { label: "√", insert: "√(", cls: "key-radical" },
+    sq: { label: "x²", insert: "^2", cls: "key-radical" },
+    cube: { label: "x³", insert: "^3", cls: "key-radical" },
+    pow: { label: "xʸ", insert: "^", cls: "key-radical" },
+    pi: { label: "π", insert: "π", cls: "key-radical" },
+
+    xvar: { label: "x", insert: "x", cls: "key-var" },
+
+    back: { label: "⌫", action: "back", cls: "key-clear" },
+    clear: { label: "AC", action: "clear", cls: "key-clear" },
+    solve: { label: "=", action: "solve", cls: "key-action" }
+  };
+
+  function getPatternKeyOrder(patternId) {
+    switch (patternId) {
+      case "classic-789":
+        return [
+          "d7", "d8", "d9", "div", "back",
+          "d4", "d5", "d6", "mul", "clear",
+          "d1", "d2", "d3", "sub", "lpar",
+          "d0", "dot", "frac", "add", "rpar",
+          "xvar", "sqrt", "sq", "eq", "solve"
+        ];
+      case "num-left-top":
+        return [
+          "d1", "d2", "d3", "sqrt", "sq",
+          "d4", "d5", "d6", "pow", "frac",
+          "d7", "d8", "d9", "le", "ge",
+          "d0", "dot", "xvar", "eq", "back",
+          "add", "sub", "mul", "clear", "solve"
+        ];
+      case "num-right-top":
+        return [
+          "sqrt", "sq", "pow", "d1", "d2",
+          "frac", "xvar", "eq", "d3", "d4",
+          "le", "ge", "lt", "d5", "d6",
+          "gt", "lpar", "rpar", "d7", "d8",
+          "add", "sub", "d9", "d0", "solve"
+        ];
+      case "eq-first":
+        return [
+          "xvar", "eq", "le", "ge", "back",
+          "lt", "gt", "lpar", "rpar", "clear",
+          "d1", "d2", "d3", "add", "sub",
+          "d4", "d5", "d6", "mul", "div",
+          "d7", "d8", "d9", "d0", "solve"
+        ];
+      case "rad-first":
+        return [
+          "sqrt", "sq", "cube", "pow", "pi",
+          "frac", "xvar", "lpar", "rpar", "back",
+          "d1", "d2", "d3", "add", "sub",
+          "d4", "d5", "d6", "mul", "div",
+          "d7", "d8", "d9", "d0", "solve"
+        ];
+      case "asc-left":
+      default:
+        return [
+          "d1", "d2", "d3", "add", "back",
+          "d4", "d5", "d6", "sub", "clear",
+          "d7", "d8", "d9", "mul", "div",
+          "d0", "dot", "frac", "lpar", "rpar",
+          "xvar", "sqrt", "sq", "eq", "solve"
+        ];
+    }
+  }
+
+  function cleanupUnwantedArrowsAndChevrons() {
+    const keypad = document.getElementById("keypadGrid");
+    if (!keypad) return;
+    keypad.querySelectorAll("svg, .chevron, .collapse-arrow, .down-arrow").forEach(el => {
+      if (!el.closest(".key-btn")) el.remove();
+    });
+  }
+
+  function renderKeypad() {
+    const grid = document.getElementById("keypadGrid");
+    if (!grid) return;
+    const order = getPatternKeyOrder(appState.pattern);
+    grid.innerHTML = order.map(code => {
+      const def = KEY_DEFS[code];
+      if (!def) return "";
+      const dataAttr = def.action ? `data-action="${def.action}"` : `data-insert="${escapeHtml(def.insert)}"`;
+      return `<button type="button" class="key-btn ${def.cls}" ${dataAttr}>${def.label}</button>`;
+    }).join("");
+    cleanupUnwantedArrowsAndChevrons();
+  }
+
+  function renderLettersDrawer() {
+    const drawer = document.getElementById("lettersDrawer");
+    if (!drawer) return;
+    drawer.innerHTML = LETTERS.map(ch =>
+      `<button type="button" class="key-btn key-letter" data-insert="${escapeHtml(ch)}">${ch}</button>`
+    ).join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatFracHtml(num, den) {
+    return `<span class="frac-stack"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+  }
+
+  function gcd(a, b) {
+    let x = Math.abs(Math.round(a));
+    let y = Math.abs(Math.round(b));
+    while (y !== 0) {
+      const t = y;
+      y = x % y;
+      x = t;
+    }
+    return x || 1;
+  }
+
+  function classifyDecimalNumber(val, exactFrac) {
+    if (!Number.isFinite(val)) {
+      return {
+        label: "غير معرف",
+        shortLabel: "غير معرف",
+        reason: "القيمة غير معرفة رياضياً (مثل القسمة على صفر)."
+      };
+    }
+    if (exactFrac && exactFrac.den !== 0) {
+      const g = gcd(exactFrac.num, exactFrac.den);
+      const n = exactFrac.num / g;
+      const d = Math.abs(exactFrac.den / g);
+      let tempD = d;
+      while (tempD % 2 === 0) tempD /= 2;
+      while (tempD % 5 === 0) tempD /= 5;
+      if (tempD === 1) {
+        return {
+          label: "منتهٍ (نسبي)",
+          shortLabel: "منتهٍ نسبي",
+          reason: `لأن الكسر المختزل (${n}/${d}) مقامه بعد الاختزال يقتصر على عاملي 2 أو 5 فقط، فتمثيله العشري ينتهي بعدد محدود من المنازل.`
+        };
+      }
+      return {
+        label: "غير منتهٍ مكرر (دوري)",
+          shortLabel: "غير منتهٍ مكرر دوري",
+        reason: `لأن الكسر المختزل (${n}/${d}) يحوي في مقامه عوامل أولية غير 2 و5، فتتكرر أرقامه العشرية دورياً دون انتهاء.`
+      };
+    }
+    const rounded = Number(val.toFixed(10));
+    const str = String(rounded);
+    if (!str.includes(".")) {
+      return {
+        label: "منتهٍ (نسبي)",
+        shortLabel: "منتهٍ نسبي",
+        reason: `لأن الناتج عدد صحيح (${rounded}) ينتمي إلى الأعداد النسبية ℚ.`
+      };
+    }
+    const decPart = str.split(".")[1] || "";
+    if (decPart.length <= 6 && !/(\d{2,})\1{2,}/.test(decPart)) {
+      return {
+        label: "منتهٍ (نسبي)",
+        shortLabel: "منتهٍ نسبي",
+        reason: `لأن المنازل العشرية منتهية وواضحة (${rounded}).`
+      };
+    }
+    return {
+      label: "غير منتهٍ وغير مكرر (غير نسبي / أصم)",
+      shortLabel: "غير منتهٍ وغير مكرر أصم",
+      reason: `لأن القيمة العشرية لا تنتهي ولا تتكرر بشكل دوري منتظم (مثل الجذور الصماء أو π).`
+    };
+  }
+    function tokenizeMath(expr) {
+    const normalized = String(expr || "")
+      .replace(/[×*·]/g, "*")
+      .replace(/[÷]/g, "/")
+      .replace(/[−–—]/g, "-")
+      .replace(/≤/g, "<=")
+      .replace(/≥/g, ">=")
+      .replace(/π/g, "pi")
+      .replace(/√\s*\(/g, "sqrt(")
+      .replace(/√\s*([a-zA-Z0-9.]+)/g, "sqrt($1)")
+      .trim();
+
+    const tokens = [];
+    let i = 0;
+    while (i < normalized.length) {
+      const ch = normalized[i];
+      if (/\s/.test(ch)) {
+        i++;
+        continue;
+      }
+      if (/[0-9.]/.test(ch)) {
+        let numStr = "";
+        while (i < normalized.length && /[0-9.]/.test(normalized[i])) {
+          numStr += normalized[i++];
+        }
+        tokens.push({ type: "num", value: Number(numStr), raw: numStr });
+        continue;
+      }
+      if (/[a-zA-Z_]/.test(ch)) {
+        let idStr = "";
+        while (i < normalized.length && /[a-zA-Z0-9_]/.test(normalized[i])) {
+          idStr += normalized[i++];
+        }
+        const lower = idStr.toLowerCase();
+        if (lower === "sqrt") {
+          tokens.push({ type: "func", name: "sqrt" });
+        } else if (lower === "pi") {
+          tokens.push({ type: "num", value: Math.PI, raw: "π", isPi: true });
+        } else {
+          tokens.push({ type: "var", name: idStr });
+        }
+        continue;
+      }
+      if (normalized.slice(i, i + 2) === "<=" || normalized.slice(i, i + 2) === ">=") {
+        tokens.push({ type: "cmp", op: normalized.slice(i, i + 2) });
+        i += 2;
+        continue;
+      }
+      if ("+-/^()=<>%".includes(ch)) {
+        tokens.push({ type: "sym", value: ch });
+        i++;
+        continue;
+      }
+      i++;
+    }
+
+    // إدراج الضرب الضمني مثل 2x أو 3(x+1) أو (x+1)(x-2) أو 2√5
+    const expanded = [];
+    for (let k = 0; k < tokens.length; k++) {
+      const cur = tokens[k];
+      expanded.push(cur);
+      const next = tokens[k + 1];
+      if (!next) continue;
+
+      const curEndsVal =
+        cur.type === "num" ||
+        cur.type === "var" ||
+        (cur.type === "sym" && cur.value === ")");
+      const nextStartsVal =
+        next.type === "num" ||
+        next.type === "var" ||
+        next.type === "func" ||
+        (next.type === "sym" && next.value === "(");
+
+      if (curEndsVal && nextStartsVal) {
+        expanded.push({ type: "sym", value: "*" });
+      }
+    }
+    return expanded;
+  }
+
+  function evalNumericTokens(tokens, varMap = {}) {
+    let pos = 0;
+
+    function peek() {
+      return tokens[pos];
+    }
+    function consume() {
+      return tokens[pos++];
+    }
+
+    function parseExpr() {
+      let val = parseTerm();
+      while (peek() && peek().type === "sym" && (peek().value === "+" || peek().value === "-")) {
+        const op = consume().value;
+        const rhs = parseTerm();
+        val = op === "+" ? val + rhs : val - rhs;
+      }
+      return val;
+    }
+
+    function parseTerm() {
+      let val = parsePower();
+      while (peek() && peek().type === "sym" && (peek().value === "*" || peek().value === "/" || peek().value === "%")) {
+        const op = consume().value;
+        const rhs = parsePower();
+        if (op === "*") val = val * rhs;
+        else if (op === "/") val = rhs === 0 ? NaN : val / rhs;
+        else val = rhs === 0 ? NaN : val % rhs;
+      }
+      return val;
+    }
+
+    function parsePower() {
+      let base = parseUnary();
+      if (peek() && peek().type === "sym" && peek().value === "^") {
+        consume();
+        const exp = parsePower();
+        base = Math.pow(base, exp);
+      }
+      return base;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === "sym" && peek().value === "+") {
+        consume();
+        return parseUnary();
+      }
+      if (peek() && peek().type === "sym" && peek().value === "-") {
+        consume();
+        return -parseUnary();
+      }
+      return parsePrimary();
+    }
+
+    function parsePrimary() {
+      const t = peek();
+      if (!t) return NaN;
+      if (t.type === "num") {
+        consume();
+        return t.value;
+      }
+      if (t.type === "var") {
+        consume();
+        if (Object.prototype.hasOwnProperty.call(varMap, t.name)) {
+          return Number(varMap[t.name]);
+        }
+        return NaN;
+      }
+      if (t.type === "func" && t.name === "sqrt") {
+        consume();
+        if (peek() && peek().type === "sym" && peek().value === "(") {
+          consume();
+          const inside = parseExpr();
+          if (peek() && peek().type === "sym" && peek().value === ")") consume();
+          return inside < 0 ? NaN : Math.sqrt(inside);
+        }
+        const inside = parseUnary();
+        return inside < 0 ? NaN : Math.sqrt(inside);
+      }
+      if (t.type === "sym" && t.value === "(") {
+        consume();
+        const inside = parseExpr();
+        if (peek() && peek().type === "sym" && peek().value === ")") consume();
+        return inside;
+      }
+      consume();
+      return NaN;
+    }
+
+    const result = parseExpr();
+    return result;
+  }
+
+  // تحليل كثيرات الحدود من الدرجة 0 أو 1 أو 2 بدلالة متغير واحد (غالباً x)
+  function polyAdd(p, q) {
+    return [
+      (p[0] || 0) + (q[0] || 0),
+      (p[1] || 0) + (q[1] || 0),
+      (p[2] || 0) + (q[2] || 0)
+    ];
+  }
+
+  function polySub(p, q) {
+    return [
+      (p[0] || 0) - (q[0] || 0),
+      (p[1] || 0) - (q[1] || 0),
+      (p[2] || 0) - (q[2] || 0)
+    ];
+  }
+
+  function polyScale(p, k) {
+    return [p[0] * k, p[1] * k, p[2] * k];
+  }
+
+  function polyMul(p, q) {
+    const out = [0, 0, 0];
+    for (let i = 0; i <= 2; i++) {
+      for (let j = 0; j <= 2; j++) {
+        if (i + j <= 2) {
+          out[i + j] += (p[i] || 0) * (q[j] || 0);
+        } else if ((p[i] || 0) !== 0 && (q[j] || 0) !== 0) {
+          return null;
+        }
+      }
+    }
+    return out;
+  }
+
+  function polyPow(p, n) {
+    const exp = Math.round(n);
+    if (exp === 0) return [1, 0, 0];
+    if (exp === 1) return [p[0], p[1], p[2]];
+    if (exp === 2) return polyMul(p, p);
     return null;
   }
-  return {
-    a: Math.abs(a) < 1e-9 ? 0 : Number(a.toFixed(6)),
-    b: Math.abs(b) < 1e-9 ? 0 : Number(b.toFixed(6)),
-    c: Math.abs(c) < 1e-9 ? 0 : Number(c.toFixed(6))
-  };
-}
 
-function fmtPoly(a, b, c) {
-  const parts = [];
-  if (a !== 0) parts.push(`${a === 1 ? "" : a === -1 ? "-" : a}x²`);
-  if (b !== 0) {
-    const sign = b > 0 && parts.length ? "+" : "";
-    parts.push(`${sign}${b === 1 ? "" : b === -1 ? "-" : b}x`);
-  }
-  if (c !== 0 || parts.length === 0) {
-    const sign = c > 0 && parts.length ? "+" : "";
-    parts.push(`${sign}${c}`);
-  }
-  return parts.join(" ");
-}
+  function parsePolyFromTokens(tokens, varName = "x") {
+    let pos = 0;
+    function peek() { return tokens[pos]; }
+    function consume() { return tokens[pos++]; }
 
-function fmtNum(n) {
-  if (!Number.isFinite(n)) return "غير معرّف";
-  return Math.abs(n - Math.round(n)) < 1e-7 ? String(Math.round(n)) : Number(n.toFixed(4)).toString();
-}
-  function solveAlgebra() {
-  const raw = document.getElementById("exprInput").value.trim();
-  if (!raw) return;
-
-  let mode = currentAlgMode;
-  if (mode === "auto") {
-    if (raw.includes(">") || raw.includes("<") || raw.includes("≥") || raw.includes("≤")) mode = "inequality";
-    else if (raw.includes("=")) mode = "equation";
-    else mode = "expand";
-  }
-
-  let mainOut = "";
-  let mathExp = "";
-  let colExp = "";
-  let deepExp = "";
-  let badge = "النتيجة والشرح";
-
-  try {
-    if (mode === "inequality") {
-      badge = "حل متراجحة من الدرجة الأولى";
-      const opMatch = raw.match(/(≥|≤|>|<)/);
-      const op = opMatch ? opMatch[1] : ">";
-      const [lhs, rhs] = raw.split(op);
-      const cL = extractQuadraticCoeffs(lhs);
-      const cR = extractQuadraticCoeffs(rhs);
-      if (!cL || !cR || Math.abs(cL.a) > 1e-6 || Math.abs(cR.a) > 1e-6) {
-        throw new Error("غير خطية");
+    function parseExpr() {
+      let acc = parseTerm();
+      if (!acc) return null;
+      while (peek() && peek().type === "sym" && (peek().value === "+" || peek().value === "-")) {
+        const op = consume().value;
+        const rhs = parseTerm();
+        if (!rhs) return null;
+        acc = op === "+" ? polyAdd(acc, rhs) : polySub(acc, rhs);
       }
-      const m = cL.b - cR.b;
-      const k = cR.c - cL.c;
-      if (Math.abs(m) < 1e-9) {
-        const okAlways = op === ">" ? k > 0 : op === "<" ? k < 0 : op === "≥" ? k >= 0 : k <= 0;
-        mainOut = okAlways ? "محققة دائماً لجميع قيم x ∈ ℝ" : "مستحيلة الحل في ℝ";
-        mathExp = `بعد تجميع حدود x في الطرف الأيسر والأعداد في الطرف الأيمن يصبح معامل x مساوياً للصفر، فتكون المتراجحة ${mainOut}.`;
-        colExp = okAlways ? "حد الـ x راح مع بعضو وبقيت المقارنة صحيحة دائماً، فأي رقم تحطو بدل x بيضبط." : "حد الـ x راح وبقيت المقارنة غلط، يعني ما في ولا رقم بيحققها.";
-      } else {
-        let finalOp = op;
-        if (m < 0) {
-          const flip = { ">": "<", "<": ">", "≥": "≤", "≤": "≥" };
-          finalOp = flip[op];
-        }
-        const sol = k / m;
-        mainOut = `x ${finalOp} ${fmtNum(sol)}`;
-        mathExp = `1) نجمع الحدود التي تحوي x في طرف والأعداد الثابتة في الطرف الآخر فنحصل على: ${fmtNum(m)}x ${op} ${fmtNum(k)}.\n2) نقسم الطرفين على معامل x وهو (${fmtNum(m)})${m < 0 ? "، وبما أنه سالب نعكس جهة المتراجحة" : ""}.\n3) الحل النهائي: x ${finalOp} ${fmtNum(sol)}.`;
-        colExp = `أول شي منرتب المسألة: الـ x بجهة والأرقام بجهة تانية، بيطلع معنا ${fmtNum(m)}x ${op} ${fmtNum(k)}.\nبعدين منقسم عالرقم اللي لازق بالـ x${m < 0 ? "، وانتبه هون الرقم سالب فبنقلب إشارة المتراجحة فوراً" : ""}.\nالجواب النهائي هو: x ${finalOp} ${fmtNum(sol)}.`;
-      }
-      deepExp = `تذكّر دائماً في المتراجحات:\n• الجمع والطرح لا يغيّران اتجاه الإشارة أبداً.\n• الضرب أو القسمة على عدد موجب يبقي الإشارة كما هي.\n• الضرب أو القسمة على عدد سالب يقلب الإشارة (< تصبح > والعكس).`;
+      return acc;
+    }
 
-    } else if (mode === "equation") {
-      badge = "حل معادلة جبرية";
-      const parts = raw.split("=");
-      const prefix = parts.length > 2 && /^[A-Za-z]+$/.test(parts[0].trim()) ? parts[0].trim() + " : " : "";
-      const lhs = parts.length > 2 && /^[A-Za-z]+$/.test(parts[0].trim()) ? parts[1] : parts[0];
-      const rhs = parts.length > 2 && /^[A-Za-z]+$/.test(parts[0].trim()) ? parts[2] : parts[1];
-      const cL = extractQuadraticCoeffs(lhs);
-      const cR = extractQuadraticCoeffs(rhs);
-      if (!cL || !cR) throw new Error("معادلة غير مدعومة");
-
-      const a = cL.a - cR.a;
-      const b = cL.b - cR.b;
-      const c = cL.c - cR.c;
-
-      if (Math.abs(a) < 1e-8) {
-        if (Math.abs(b) < 1e-8) {
-          mainOut = Math.abs(c) < 1e-8 ? "كل عدد حقيقي حل للمعادلة" : "لا يوجد حل في ℝ";
-          mathExp = `بعد نقل جميع الحدود إلى طرف واحد وجعل الطرف الآخر صفراً، اختفت الحدود المتغيرة وبقي الحد الثابت ${fmtNum(c)}.`;
-          colExp = `لما نقلنا كل شي لجهة وحدة، راح المجهول وبقي ${fmtNum(c)} = 0، لهيك النتيجة واضحة مباشرة.`;
+    function parseTerm() {
+      let acc = parsePower();
+      if (!acc) return null;
+      while (peek() && peek().type === "sym" && (peek().value === "*" || peek().value === "/")) {
+        const op = consume().value;
+        const rhs = parsePower();
+        if (!rhs) return null;
+        if (op === "*") {
+          acc = polyMul(acc, rhs);
+          if (!acc) return null;
         } else {
-          const xSol = -c / b;
-          mainOut = `${prefix}x = ${fmtNum(xSol)}`;
-          mathExp = `1) ننقل جميع الحدود إلى طرف واحد فتصبح المعادلة: ${fmtNum(b)}x + (${fmtNum(c)}) = 0.\n2) ننقل الحد الثابت إلى الطرف الآخر: ${fmtNum(b)}x = ${fmtNum(-c)}.\n3) نقسم على معامل x: x = ${fmtNum(-c)} / ${fmtNum(b)} = ${fmtNum(xSol)}.`;
-          colExp = `أول خطوة منجمع كل الحدود بجهة وحدة ومنخليها تساوي الصفر، فبتصير: ${fmtNum(b)}x + (${fmtNum(c)}) = 0.\nبعدين مننقل الرقم العادي عالطرف التاني ومنعكس إشارتو، ومنقسم على أمثال x فبيطلع معنا x = ${fmtNum(xSol)}.`;
+          if (Math.abs(rhs[1]) > 1e-9 || Math.abs(rhs[2]) > 1e-9 || Math.abs(rhs[0]) < 1e-12) {
+            return null;
+          }
+          acc = polyScale(acc, 1 / rhs[0]);
         }
+      }
+      return acc;
+    }
+
+    function parsePower() {
+      let base = parseUnary();
+      if (!base) return null;
+      if (peek() && peek().type === "sym" && peek().value === "^") {
+        consume();
+        const expToken = peek();
+        if (!expToken || expToken.type !== "num" || !Number.isInteger(expToken.value) || expToken.value < 0 || expToken.value > 2) {
+          return null;
+        }
+        const expVal = consume().value;
+        base = polyPow(base, expVal);
+      }
+      return base;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === "sym" && peek().value === "+") {
+        consume();
+        return parseUnary();
+      }
+      if (peek() && peek().type === "sym" && peek().value === "-") {
+        consume();
+        const inner = parseUnary();
+        return inner ? polyScale(inner, -1) : null;
+      }
+      return parsePrimary();
+    }
+
+    function parsePrimary() {
+      const t = peek();
+      if (!t) return null;
+      if (t.type === "num") {
+        consume();
+        return [t.value, 0, 0];
+      }
+      if (t.type === "var") {
+        consume();
+        if (t.name === varName) return [0, 1, 0];
+        return null;
+      }
+      if (t.type === "sym" && t.value === "(") {
+        consume();
+        const inside = parseExpr();
+        if (!inside) return null;
+        if (peek() && peek().type === "sym" && peek().value === ")") consume();
+        return inside;
+      }
+      return null;
+    }
+
+    const res = parseExpr();
+    if (pos < tokens.length) return null;
+    return res;
+  }
+
+  function formatNumberClean(n) {
+    if (typeof n !== "number" || !Number.isFinite(n)) return "غير معرف";
+    const fixed = Number(n.toFixed(8));
+    return String(fixed);
+  }
+
+  function formatPoly(poly, vName = "x") {
+    const c0 = Number((poly[0] || 0).toFixed(6));
+    const c1 = Number((poly[1] || 0).toFixed(6));
+    const c2 = Number((poly[2] || 0).toFixed(6));
+    const parts = [];
+
+    const termSpecs = [
+      { coeff: c2, suffix: `${vName}²` },
+      { coeff: c1, suffix: vName },
+      { coeff: c0, suffix: "" }
+    ];
+
+    termSpecs.forEach(spec => {
+      if (Math.abs(spec.coeff) < 1e-9) return;
+      const absC = Math.abs(spec.coeff);
+      const sign = spec.coeff < 0 ? " - " : " + ";
+      let body = "";
+      if (!spec.suffix) {
+        body = formatNumberClean(absC);
+      } else if (Math.abs(absC - 1) < 1e-9) {
+        body = spec.suffix;
       } else {
-        const delta = b * b - 4 * a * c;
-        const polyStr = fmtPoly(a, b, c) + " = 0";
-        if (delta < -1e-9) {
-          mainOut = `${prefix}${polyStr}  |  Δ = ${fmtNum(delta)} < 0 (لا حلول حقيقية)`;
-          mathExp = `1) نكتب المعادلة بالصورة القياسية: ${polyStr}.\n2) نحسب المميز: Δ = b² - 4ac = (${fmtNum(b)})² - 4(${fmtNum(a)})(${fmtNum(c)}) = ${fmtNum(delta)}.\n3) بما أن Δ < 0 فلا توجد جذور حقيقية.`;
-          colExp = `رتبنا المعادلة وصارت ${polyStr}. حسبنا المميز Δ وطلع أصغر من الصفر (${fmtNum(delta)})، يعني بهالمرحلة ما في أرقام حقيقية بتحققها.`;
-        } else if (Math.abs(delta) <= 1e-9) {
-          const x0 = -b / (2 * a);
-          mainOut = `${prefix}x = ${fmtNum(x0)}  (جذر مضاعف، Δ = 0)`;
-          mathExp = `1) نكتب المعادلة بالصورة القياسية: ${polyStr}.\n2) نحسب المميز: Δ = b² - 4ac = 0.\n3) يوجد حل وحيد مضاعف: x = -b / (2a) = ${fmtNum(x0)}.`;
-          colExp = `رتبنا المعادلة فصارت ${polyStr}. المميز طلع صفر، يعني في حل واحد فقط ومضاعف وهو x = ${fmtNum(x0)}.`;
+        body = `${formatNumberClean(absC)}${spec.suffix}`;
+      }
+      if (parts.length === 0) {
+        parts.push(spec.coeff < 0 ? `-${body}` : body);
+      } else {
+        parts.push(`${sign}${body}`);
+      }
+    });
+
+    return parts.length ? parts.join("") : "0";
+  }
+
+  function factorQuadraticPoly(poly, vName = "x") {
+    const c = Number((poly[0] || 0).toFixed(6));
+    const b = Number((poly[1] || 0).toFixed(6));
+    const a = Number((poly[2] || 0).toFixed(6));
+
+    // مقدار ثابت فقط
+    if (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9) {
+      return { factored: formatNumberClean(c), rule: "مقدار عددي ثابت لا يقبل تحليلاً جبرياً." };
+    }
+
+    // حد خطي فقط
+    if (Math.abs(a) < 1e-9) {
+      const g = gcd(Math.abs(b), Math.abs(c));
+      if (g > 1 && Math.abs(Math.round(b) - b) < 1e-6 && Math.abs(Math.round(c) - c) < 1e-6) {
+        const b1 = b / g;
+        const c1 = c / g;
+        const inside = formatPoly([c1, b1, 0], vName);
+        return {
+          factored: `${formatNumberClean(g)}(${inside})`,
+          rule: `إخراج العامل المشترك الأكبر (${formatNumberClean(g)}) بين حدي المقدار.`
+        };
+      }
+      return { factored: formatPoly(poly, vName), rule: "مقدار خطي بأبسط صورة." };
+    }
+
+    // إخراج عامل مشترك إذا كان c = 0
+    if (Math.abs(c) < 1e-9) {
+      return {
+        factored: `${vName}(${formatPoly([0, a, 0], vName) + (b >= 0 ? " + " + formatNumberClean(b) : " - " + formatNumberClean(Math.abs(b)))})`.replace(/\(\s*\+/g, "("),
+        rule: `إخراج المتغير ${vName} عاملاً مشتركاً.`
+      };
+    }
+
+    // فرق مربعين: a*x^2 - k^2 حيث a مربع كامل و b ≈ 0
+    const rootA = Math.sqrt(Math.abs(a));
+    const rootNegC = Math.sqrt(Math.abs(c));
+    if (Math.abs(b) < 1e-9 && a > 0 && c < 0 && Number.isInteger(Number(rootA.toFixed(6))) && Number.isInteger(Number(rootNegC.toFixed(6)))) {
+      const u = `${Math.round(rootA) === 1 ? "" : Math.round(rootA)}${vName}`;
+      const v = Math.round(rootNegC);
+      return {
+        factored: `(${u} - ${v})(${u} + ${v})`,
+        rule: "فرق مربعين: A² - B² = (A - B)(A + B)."
+      };
+    }
+
+    // مطابقة تربيعية شهيرة عندما a = 1
+    if (Math.abs(a - 1) < 1e-9 && Number.isInteger(b) && Number.isInteger(c)) {
+      if (b % 2 === 0 && Math.abs((b / 2) * (b / 2) - c) < 1e-9) {
+        const h = b / 2;
+        const signStr = h >= 0 ? `+ ${h}` : `- ${Math.abs(h)}`;
+        return {
+          factored: `(${vName} ${signStr})²`,
+          rule: "مربع كامل: (x ± h)² = x² ± 2hx + h²."
+        };
+      }
+      for (let r1 = -50; r1 <= 50; r1++) {
+        for (let r2 = r1; r2 <= 50; r2++) {
+          if (r1 + r2 === b && r1 * r2 === c) {
+            const f1 = r1 >= 0 ? `(${vName} + ${r1})` : `(${vName} - ${Math.abs(r1)})`;
+            const f2 = r2 >= 0 ? `(${vName} + ${r2})` : `(${vName} - ${Math.abs(r2)})`;
+            return {
+              factored: f1 === f2 ? `${f1}²` : `${f1}${f2}`,
+              rule: `تحليل ثلاثي الحدود بالبحث عن عددين مجموعهما (${b}) وحاصل ضربهما (${c}).`
+            };
+          }
+        }
+      }
+    }
+
+    return {
+      factored: formatPoly(poly, vName),
+      rule: "العبارة منشورة ومختزلة بأبسط صورة ضمن الأعداد الصحيحة البسيطة."
+    };
+            }
+      function buildTailoredDeepExplanation(sol) {
+    const raw = sol.rawExpr;
+    const lines = [];
+
+    lines.push(`تفصيل مخصص للمسألة المدخلة (${raw}):`);
+
+    if (sol.kind === "number") {
+      lines.push(`1) كيف وصلنا إلى الناتج (${sol.mainDisplay}) في المسألة «${raw}»؟`);
+      lines.push(`• تم تحليل العبارة «${raw}» مباشرة حسب أولويات العمليات الحسابية: الأقواس أولاً، ثم الأسس والجذور، ثم الضرب والقسمة من اليسار إلى اليمين، ثم الجمع والطرح من اليسار إلى اليمين.`);
+      (sol.steps || []).forEach(st => lines.push(`• ${st}`));
+      lines.push(`2) تصنيف القيمة الناتجة (${sol.mainDisplay}):`);
+      lines.push(`• النوع: ${sol.classification.label}.`);
+      lines.push(`• السبب: ${sol.classification.reason}`);
+      lines.push(`3) تنبيه خاص بهذه المسألة:`);
+      lines.push(`• انتبه عند إدخال «${raw}» إلى ترتيب العمليات وإشارات الحدود وعدم خلط حدود هذه المسألة بأي أمثلة أو جذور أخرى.`);
+    } else if (sol.kind === "poly") {
+      lines.push(`1) كيف تم التعامل مع المقدار الجبري «${raw}»؟`);
+      lines.push(`• فككنا الأقواس والأسس المسموحة وجمعنا الحدود المتشابهة ذات الدرجة نفسها للوصول إلى: ${sol.expandedDisplay}.`);
+      if (sol.factoredDisplay && sol.factoredDisplay !== sol.expandedDisplay) {
+        lines.push(`• وفي التحليل الجبري أعدنا كتابته بصورة جداء عوامل: ${sol.factoredDisplay} (${sol.factorRule}).`);
+      }
+      lines.push(`2) ماذا يعني ذلك في المنهاج؟`);
+      lines.push(`• العبارتان متكافئتان جبرياً، أي تعطيان القيمة العددية نفسها عند التعويض بأي قيمة لـ x.`);
+    } else if (sol.kind === "equation") {
+      lines.push(`1) كيف حللنا المعادلة «${raw}»؟`);
+      lines.push(`• نقلنا الحدود المحتوية على x إلى طرف والثوابت إلى الطرف الآخر مع عكس إشارة كل حد منقول، ثم قسمنا على معامل x النهائي.`);
+      lines.push(`2) التحقق من الحل:`);
+      lines.push(`• تعويض قيمة x الناتجة في طرفي المعادلة «${raw}» يجعل الطرفين متساويين.`);
+    } else if (sol.kind === "inequality") {
+      lines.push(`1) كيف حللنا المتراجحة «${raw}»؟`);
+      lines.push(`• عزلنا الحد الحاوي على x خطوة بخطوة، وإذا قسمنا أو ضربنا طرفي المتراجحة بعدد سالب نعكس جهة المتراجحة فوراً.`);
+      lines.push(`2) قراءة الحل وخط الأعداد:`);
+      lines.push(`• الحل يمثل مجموعة القيم الحقيقية التي تحقق المتراجحة «${raw}»، ويظهر تمثيلها على خط الأعداد أعلاه.`);
+    } else {
+      lines.push(`• راجع الخطوات المعروضة للمسألة «${raw}» خطوة بسطر للتأكد من تبسيط كل حد بدقة.`);
+    }
+
+    return lines.join("\n");
+  }
+
+  function solveExpression(rawExpr, forcedMode) {
+    const expr = String(rawExpr || "").trim();
+    if (!expr) {
+      return {
+        rawExpr: "",
+        kind: "empty",
+        badge: "تنبيه",
+        mainDisplay: "—",
+        steps: ["يرجى كتابة عبارة أو معادلة أو متراجحة أو جذر أولاً."],
+        explanation: "لم يتم إدخال أي صيغة رياضية بعد.",
+        classification: null,
+        numberLine: null
+      };
+    }
+
+    // دعم الصيغ التي تبدأ بـ E= أو A= للمقادير الجبرية
+    const assignMatch = expr.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([^=<>!]+)$/);
+    const cleanTarget = assignMatch ? assignMatch[2].trim() : expr;
+    const labelPrefix = assignMatch ? `${assignMatch[1]} = ` : "";
+
+    // التحقق من المتراجحات
+    const ineqMatch = expr.match(/^(.+?)\s*(<=|>=|≤|≥|<|>)\s*(.+)$/);
+    if (ineqMatch && (forcedMode === "auto" || forcedMode === "inequality")) {
+      const lhsStr = ineqMatch[1].trim();
+      const rawOp = ineqMatch[2].replace("≤", "<=").replace("≥", ">=");
+      const rhsStr = ineqMatch[3].trim();
+      const lhsPoly = parsePolyFromTokens(tokenizeMath(lhsStr), "x");
+      const rhsPoly = parsePolyFromTokens(tokenizeMath(rhsStr), "x");
+
+      if (lhsPoly && rhsPoly) {
+        const diff = polySub(lhsPoly, rhsPoly); // diff (<=/>/</>=) 0
+        const a = diff[1];
+        const b = diff[0];
+        const steps = [
+          `المتراجحة الأصلية: ${lhsStr} ${rawOp} ${rhsStr}`,
+          `نقل جميع الحدود إلى الطرف الأيسر: ${formatPoly([b, a, 0], "x")} ${rawOp} 0`
+        ];
+
+        let mainDisplay = "";
+        let nlInfo = null;
+        if (Math.abs(a) < 1e-9) {
+          const cond =
+            rawOp === "<=" ? b <= 0 :
+            rawOp === ">=" ? b >= 0 :
+            rawOp === "<" ? b < 0 : b > 0;
+          mainDisplay = cond ? "محققة دوماً في ℝ" : "مستحيلة الحل في ℝ";
+          steps.push(`معامل x يساوي 0، وتبقى المتراجحة العددية: ${formatNumberClean(b)} ${rawOp} 0`);
         } else {
-          const sDelta = Math.sqrt(delta);
-          const x1 = (-b - sDelta) / (2 * a);
-          const x2 = (-b + sDelta) / (2 * a);
-          mainOut = `${prefix}x₁ = ${fmtNum(x1)}   ,   x₂ = ${fmtNum(x2)}`;
-          mathExp = `1) نكتب المعادلة بالصورة القياسية: ${polyStr} حيث a=${fmtNum(a)}، b=${fmtNum(b)}، c=${fmtNum(c)}.\n2) نحسب المميز: Δ = b² - 4ac = ${fmtNum(delta)} > 0.\n3) نحسب الجذرين: x₁ = (-b - √Δ)/(2a) = ${fmtNum(x1)} و x₂ = (-b + √Δ)/(2a) = ${fmtNum(x2)}.`;
-          colExp = `أول شي رتبنا المعادلة وصارت ${polyStr}. بعدين طلعنا المميز Δ ولقيناه موجب (${fmtNum(delta)})، يعني في حلين مختلفين لـ x: الأول ${fmtNum(x1)} والتاني ${fmtNum(x2)}.`;
+          // a*x + b op 0  =>  a*x op -b
+          let opFinal = rawOp;
+          if (a < 0) {
+            opFinal = rawOp === "<=" ? ">=" : rawOp === ">=" ? "<=" : rawOp === "<" ? ">" : "<";
+            steps.push(`بما أن معامل x سالب (${formatNumberClean(a)})، نعكس جهة المتراجحة عند القسمة عليه.`);
+          }
+          const boundary = -b / a;
+          const bClean = formatNumberClean(boundary);
+          const symbolDisplay = opFinal === "<=" ? "≤" : opFinal === ">=" ? "≥" : opFinal;
+          mainDisplay = `x ${symbolDisplay} ${bClean}`;
+          steps.push(`عزل الحد الجبري: ${formatNumberClean(a)}x ${symbolDisplay} ${formatNumberClean(-b)}`);
+          steps.push(`القسمة على ${formatNumberClean(a)} ينتج: ${mainDisplay}`);
+          nlInfo = {
+            value: boundary,
+            op: opFinal,
+            closed: opFinal === "<=" || opFinal === ">="
+          };
+        }
+
+        return {
+          rawExpr: expr,
+          kind: "inequality",
+          badge: "متراجحة خطية",
+          mainDisplay,
+          steps,
+          explanation: `تم حل المتراجحة «${expr}» بعزل المتغير x ومراعاة قاعدة عكس جهة المتراجحة عند القسمة أو الضرب بعدد سالب.`,
+          classification: null,
+          numberLine: nlInfo
+        };
+      }
+    }
+
+    // التحقق من المعادلات (تحتوي على = وليس تعيين مقدار فقط)
+    const eqParts = expr.split("=");
+    if (eqParts.length === 2 && !assignMatch && (forcedMode === "auto" || forcedMode === "equation")) {
+      const lhsStr = eqParts[0].trim();
+      const rhsStr = eqParts[1].trim();
+      const lhsPoly = parsePolyFromTokens(tokenizeMath(lhsStr), "x");
+      const rhsPoly = parsePolyFromTokens(tokenizeMath(rhsStr), "x");
+
+      if (lhsPoly && rhsPoly) {
+        const diff = polySub(lhsPoly, rhsPoly); // c2*x^2 + c1*x + c0 = 0
+        const c2 = diff[2];
+        const c1 = diff[1];
+        const c0 = diff[0];
+
+        const steps = [
+          `المعادلة الأصلية: ${lhsStr} = ${rhsStr}`,
+          `تجميع الحدود المتشابهة في طرف واحد: ${formatPoly([c0, c1, c2], "x")} = 0`
+        ];
+
+        if (Math.abs(c2) < 1e-9) {
+          if (Math.abs(c1) < 1e-9) {
+            const isId = Math.abs(c0) < 1e-9;
+            return {
+              rawExpr: expr,
+              kind: "equation",
+              badge: "معادلة",
+              mainDisplay: isId ? "عدد غير منتهٍ من الحلول (ℝ)" : "لا يوجد حل في ℝ",
+              steps: [...steps, isId ? "الطرفان متطابقان لكل قيمة لـ x." : "نتيجة غير محققة لأي قيمة لـ x."],
+              explanation: `تم تبسيط المعادلة «${expr}» إلى صورة ثابتة.`,
+              classification: null,
+              numberLine: null
+            };
+          }
+          const xVal = -c0 / c1;
+          steps.push(`نقل الثابت إلى الطرف الآخر: ${formatNumberClean(c1)}x = ${formatNumberClean(-c0)}`);
+          steps.push(`القسمة على ${formatNumberClean(c1)}: x = ${formatNumberClean(xVal)}`);
+          return {
+            rawExpr: expr,
+            kind: "equation",
+            badge: "معادلة من الدرجة الأولى",
+            mainDisplay: `x = ${formatNumberClean(xVal)}`,
+            steps,
+            explanation: `حل المعادلة الخطية «${expr}» هو x = ${formatNumberClean(xVal)} بعد عزل المجهول وتبسيط الكسر.`,
+            classification: null,
+            numberLine: null
+          };
+        } else {
+          const delta = c1 * c1 - 4 * c2 * c0;
+          steps.push(`حساب المميز Δ = b² - 4ac حيث a=${formatNumberClean(c2)}, b=${formatNumberClean(c1)}, c=${formatNumberClean(c0)} ← Δ = ${formatNumberClean(delta)}`);
+          if (delta < -1e-9) {
+            return {
+              rawExpr: expr,
+              kind: "equation",
+              badge: "معادلة من الدرجة الثانية",
+              mainDisplay: "لا يوجد حل حقيقي (Δ < 0)",
+              steps: [...steps, "بما أن المميز سالب فليس للمعادلة جذور حقيقية في ℝ."],
+              explanation: `المميز Δ = ${formatNumberClean(delta)} أصغر من الصفر في مجموعة الأعداد الحقيقية ℝ.`,
+              classification: null,
+              numberLine: null
+            };
+          }
+          if (Math.abs(delta) <= 1e-9) {
+            const x0 = -c1 / (2 * c2);
+            steps.push(`بما أن Δ = 0 فهناك حل مضاعف واحد: x = -b / (2a) = ${formatNumberClean(x0)}`);
+            return {
+              rawExpr: expr,
+              kind: "equation",
+              badge: "معادلة من الدرجة الثانية",
+              mainDisplay: `x = ${formatNumberClean(x0)}`,
+              steps,
+              explanation: `للمعادلة «${expr}» حل حقيقي مضاعف واحد لأن المميز يساوي الصفر.`,
+              classification: null,
+              numberLine: null
+            };
+          }
+          const sqrtD = Math.sqrt(delta);
+          const x1 = (-c1 - sqrtD) / (2 * c2);
+          const x2 = (-c1 + sqrtD) / (2 * c2);
+          steps.push(`الجذران الحقيقيان: x₁ = ${formatNumberClean(x1)} و x₂ = ${formatNumberClean(x2)}`);
+          return {
+            rawExpr: expr,
+            kind: "equation",
+            badge: "معادلة من الدرجة الثانية",
+            mainDisplay: `x₁ = ${formatNumberClean(x1)} ، x₂ = ${formatNumberClean(x2)}`,
+            steps,
+            explanation: `للمعادلة التربيعية «${expr}» جذران حقيقيان مختلفان لأن المميز Δ = ${formatNumberClean(delta)} موجب.`,
+            classification: null,
+            numberLine: null
+          };
         }
       }
-      deepExp = `كيف تفهم حل المعادلات بخطوات ثابتة؟\n• المعادلة مثل كفة الميزان: أي عملية (جمع، طرح، ضرب، قسمة) تعملها على طرف لازم تعملها على الطرف الثاني حتى يبقى التوازن.\n• في معادلة الدرجة الثانية، المميز (Δ) هو اللي بيخبرك فوراً: هل يوجد حلان أم حل واحد أم لا يوجد حل حقيقي.`;
+    }
 
-    } else {
-      badge = "نشر واختزال عبارة جبرية";
-      const hasAssign = raw.includes("=") && /^[A-Za-z]+\s*=/.test(raw);
-      const label = hasAssign ? raw.split("=")[0].trim() + " = " : "";
-      const targetExpr = hasAssign ? raw.split("=").slice(1).join("=") : raw;
-      const coeffs = extractQuadraticCoeffs(targetExpr);
-      if (!coeffs) throw new Error("عبارة غير مدعومة");
+    // التحقق من العبارات الجبرية الحاوية على x
+    const tokens = tokenizeMath(cleanTarget);
+    const hasVarX = tokens.some(t => t.type === "var" && t.name === "x");
+    const poly = hasVarX ? parsePolyFromTokens(tokens, "x") : null;
 
-      const expanded = fmtPoly(coeffs.a, coeffs.b, coeffs.c);
-      let extraSub = "";
-      const xEvalRaw = document.getElementById("evalXInput").value.trim();
-      if (xEvalRaw !== "") {
-        const xv = Number(xEvalRaw);
-        if (Number.isFinite(xv)) {
-          const val = coeffs.a * xv * xv + coeffs.b * xv + coeffs.c;
-          extraSub = `\n• عند التعويض بـ x = ${xv}: القيمة العددية تساوي ${fmtNum(val)}.`;
-        }
+    if (hasVarX && poly && (forcedMode === "auto" || forcedMode === "expand" || forcedMode === "factor")) {
+      const expandedStr = formatPoly(poly, "x");
+      const factorInfo = factorQuadraticPoly(poly, "x");
+
+      if (forcedMode === "factor") {
+        return {
+          rawExpr: expr,
+          kind: "poly",
+          badge: "تحليل جبري",
+          mainDisplay: `${labelPrefix}${factorInfo.factored}`,
+          expandedDisplay: expandedStr,
+          factoredDisplay: factorInfo.factored,
+          factorRule: factorInfo.rule,
+          steps: [
+            `العبارة المدخلة: ${expr}`,
+            `نشر واختزال الحدود المتشابهة: ${expandedStr}`,
+            `التحليل النهائي: ${factorInfo.factored}`
+          ],
+          explanation: `تم تحليل العبارة «${expr}» وفق القاعدة الجبرية: ${factorInfo.rule}`,
+          classification: null,
+          numberLine: null
+        };
       }
 
-      mainOut = `${label}${expanded}${extraSub ? "  |  " + extraSub.trim() : ""}`;
-      mathExp = `1) ننشر الأقواس ونفك المتطابقات أو الجداءات إن وجدت.\n2) نجمع الحدود المتشابهة (حدود x² معاً، حدود x معاً، والأعداد الثابتة معاً).\n3) نرتب العبارة النهائية نزولاً بحسب قوى x: ${label}${expanded}.${extraSub}`;
-      colExp = `السر هون هو «فك الأقواس وتجميع المتشابهات»:\n• كل شي فيه x² منجمعو مع بعضو.\n• كل شي فيه x لحالو منجمعو لحالو.\n• والأرقام العادية منجمعها سوا.\nفبتطلع العبارة المرتبة والمختزلة: ${label}${expanded}${extraSub ? "، وعند التعويض بقيمة x بيطلع معنا الناتج الواضح بالأعلى." : "."}`;
-      deepExp = `ليش منعمل نشر واختزال؟\nلأن العبارة بالبداية ممكن تكون معقدة وفيها أقواس وضرب، فلما نفكها ونجمع المتشابهات بتصير أبسط وأسهل للتعويض أو المقارنة أو الحل.\nانتبه دايماً للإشارة السالبة (-) قبل القوس لأنها بتغير إشارة كل حد جوا القوس.`;
+      return {
+        rawExpr: expr,
+        kind: "poly",
+        badge: "نشر واختزال",
+        mainDisplay: `${labelPrefix}${expandedStr}`,
+        expandedDisplay: expandedStr,
+        factoredDisplay: factorInfo.factored,
+        factorRule: factorInfo.rule,
+        steps: [
+          `العبارة الأصلية: ${expr}`,
+          `فك الأقواس والتربيعات وجمع الحدود المتشابهة: ${expandedStr}`,
+          `صورة التحليل الممكنة: ${factorInfo.factored}`
+        ],
+        explanation: `تم نشر واختزال العبارة «${expr}» إلى أبسط صورة جبرية: ${expandedStr}.`,
+        classification: null,
+        numberLine: null
+      };
     }
-  } catch (err) {
-    mainOut = "يرجى التأكد من صياغة العبارة أو المعادلة (مثال: (x+3)(x-5) أو 6x^2+9x-6=0).";
-    mathExp = "تأكد من إغلاق الأقواس واستخدام الرموز الرياضية الصحيحة مثل + و - و * أو × و ^ و =.";
-    colExp = "تأكد إنو العبارة أو المعادلة مكتوبة صح وما في قوس ناقص أو إشارة زايدة، وجرب أحد الأمثلة بالأعلى.";
-    deepExp = "إذا كانت مسألة فيها رموز متعددة أو كسور معقدة، جرّب تبسيط شكلها أو أرسلها إلى قسم الدعم الفني في الإعدادات.";
+
+    // الحساب العددي المباشر والجذور والكسور
+    const numVal = evalNumericTokens(tokens, {});
+    let exactFrac = null;
+    const simpleFracMatch = cleanTarget.match(/^\s*([+-]?\d+)\s*\/\s*([+-]?\d+)\s*$/);
+    if (simpleFracMatch) {
+      exactFrac = { num: Number(simpleFracMatch[1]), den: Number(simpleFracMatch[2]) };
+    }
+    const cls = classifyDecimalNumber(numVal, exactFrac);
+    const cleanNumStr = formatNumberClean(numVal);
+
+    const steps = [
+      `العبارة العددية المدخلة: ${expr}`,
+      `تطبيق ترتيب العمليات الحسابية (الأقواس، الأسس والجذور، الضرب والقسمة، ثم الجمع والطرح).`,
+      `القيمة الناتجة: ${cleanNumStr} (${cls.label})`
+    ];
+
+    return {
+      rawExpr: expr,
+      kind: "number",
+      badge: cls.shortLabel,
+      mainDisplay: `${labelPrefix}${cleanNumStr}`,
+      steps,
+      explanation: `قيمة العبارة «${expr}» هي ${cleanNumStr}، وتُصنف ضمن: ${cls.label}. ${cls.reason}`,
+      classification: cls,
+      numberLine: null
+    };
   }
 
-  document.getElementById("algBadge").textContent = badge;
-  document.getElementById("algMainOut").textContent = mainOut;
-  document.getElementById("algMathExplain").textContent = mathExp;
-  document.getElementById("algColloquialExplain").textContent = colExp;
-  document.getElementById("algDeepExplain").textContent = deepExp;
-  document.getElementById("algDeepExplain").classList.remove("show");
-  document.getElementById("algebraResultBox").classList.add("show");
-
-  addHistory({
-    title: raw,
-    summary: mainOut,
-    type: "جبر"
-  });
-}
-
-function toggleDeepExplain() {
-  document.getElementById("algDeepExplain")?.classList.toggle("show");
-}
-
-let currentGeoTab = "trig";
-let shapeVariant = 0;
-let manualRot = 0;
-let manualScale = 100;
-let manualFlip = false;
-
-function switchGeoTab(tab) {
-  currentGeoTab = tab;
-  shapeVariant = 0;
-  manualRot = 0;
-  manualScale = 100;
-  manualFlip = false;
-  document.getElementById("rotRange").value = 0;
-  document.getElementById("scaleRange").value = 100;
-  document.getElementById("rotVal").textContent = "0°";
-  document.getElementById("scaleVal").textContent = "100%";
-
-  document.querySelectorAll(".geo-nav-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.geo === tab);
-  });
-
-  const titles = {
-    trig: "النسب المثلثية في المثلث القائم",
-    pythagoras: "مبرهنة فيثاغورس ومبرهنة طالس",
-    circle: "الدائرة والمضلعات المنتظمة",
-    solids: "المجسمات والتكبير والتصغير"
-  };
-  document.getElementById("geoHeading").textContent = titles[tab] || "الهندسة";
-
-  const inputsBox = document.getElementById("geoInputs");
-  if (tab === "trig") {
-    inputsBox.innerHTML = `
-      <div class="input-field"><label>المقابل (مقابل الزاوية)</label><input id="gOpp" type="number" step="any" placeholder="مثلاً 3" /></div>
-      <div class="input-field"><label>المجاور (مجاور الزاوية)</label><input id="gAdj" type="number" step="any" placeholder="مثلاً 4" /></div>
-      <div class="input-field"><label>الوتر (الضلع الأطول)</label><input id="gHyp" type="number" step="any" placeholder="مثلاً 5" /></div>
-      <div class="input-field"><label>الزاوية الحادة (درجة)</label><input id="gAng" type="number" step="any" placeholder="اختياري" /></div>
-    `;
-  } else if (tab === "pythagoras") {
-    inputsBox.innerHTML = `
-      <div class="input-field"><label>الضلع القائم الأول (a)</label><input id="gA" type="number" step="any" placeholder="مثلاً 6" /></div>
-      <div class="input-field"><label>الضلع القائم الثاني (b)</label><input id="gB" type="number" step="any" placeholder="مثلاً 8" /></div>
-      <div class="input-field"><label>الوتر (c) — لفيثاغورس</label><input id="gC" type="number" step="any" placeholder="اختياري" /></div>
-      <div class="input-field"><label>نسبة طالس (k = AM/AB)</label><input id="gThalesK" type="number" step="any" placeholder="اختياري (مثال 0.5)" /></div>
-    `;
-  } else if (tab === "circle") {
-    inputsBox.innerHTML = `
-      <div class="input-field"><label>نصف القطر (r)</label><input id="gR" type="number" step="any" placeholder="مثلاً 7" /></div>
-      <div class="input-field"><label>الزاوية المركزية (درجة)</label><input id="gCenAng" type="number" step="any" placeholder="مثلاً 90" /></div>
-      <div class="input-field"><label>عدد أضلاع المضلع المنتظم (n)</label><input id="gPolyN" type="number" step="any" placeholder="مثلاً 6" /></div>
-      <div class="input-field"><label>طول ضلع المضلع (s)</label><input id="gPolyS" type="number" step="any" placeholder="اختياري (مثال 4)" /></div>
-    `;
-  } else {
-    inputsBox.innerHTML = `
-      <div class="input-field"><label>طول الحرف / الضلع (a)</label><input id="gSolA" type="number" step="any" placeholder="مثلاً 5" /></div>
-      <div class="input-field"><label>الارتفاع (h) — للأسطوانة/الهرم</label><input id="gSolH" type="number" step="any" placeholder="مثلاً 10" /></div>
-      <div class="input-field"><label>معامل التكبير / التصغير (k)</label><input id="gScaleK" type="number" step="any" placeholder="مثلاً 2" /></div>
-      <div class="input-field"><label>المساحة أو الحجم الأصلي</label><input id="gBaseVal" type="number" step="any" placeholder="اختياري" /></div>
-    `;
-  }
-
-  document.getElementById("geoResultBox").classList.remove("show");
-  renderGeoSvg();
-}
-
-function cycleShapeVariant() {
-  shapeVariant = (shapeVariant + 1) % 3;
-  renderGeoSvg();
-}
-
-function toggleManualControl() {
-  document.getElementById("manualControlBox")?.classList.toggle("open");
-}
-
-function updateManualTransform() {
-  manualRot = Number(document.getElementById("rotRange").value || 0);
-  manualScale = Number(document.getElementById("scaleRange").value || 100);
-  document.getElementById("rotVal").textContent = `${manualRot}°`;
-  document.getElementById("scaleVal").textContent = `${manualScale}%`;
-  applyGeoTransform();
-}
-
-function toggleFlipTransform() {
-  manualFlip = !manualFlip;
-  applyGeoTransform();
-}
-
-function applyGeoTransform() {
-  const svg = document.querySelector("#geoSvgContainer svg");
-  if (!svg) return;
-  const fx = manualFlip ? -1 : 1;
-  const sc = manualScale / 100;
-  svg.style.transform = `rotate(${manualRot}deg) scale(${sc * fx}, ${sc})`;
-}
-
-function renderGeoSvg() {
-  const box = document.getElementById("geoSvgContainer");
-  if (!box) return;
-  let svg = "";
-  if (currentGeoTab === "trig") {
-    const rightAtRight = shapeVariant % 2 === 1;
-    svg = rightAtRight
-      ? `<svg width="240" height="150" viewBox="0 0 240 150">
-          <polygon points="40,125 195,125 195,30" fill="rgba(232,189,87,.14)" stroke="#e8bd57" stroke-width="2.4"/>
-          <rect x="181" y="111" width="14" height="14" fill="none" stroke="#9ea7c4" stroke-width="1.6"/>
-          <text x="115" y="142" fill="#f5f6fb" font-size="12">المجاور</text>
-          <text x="201" y="82" fill="#36d399" font-size="12">المقابل</text>
-          <text x="86" y="72" fill="#ffd97d" font-size="12">الوتر</text>
-        </svg>`
-      : `<svg width="240" height="150" viewBox="0 0 240 150">
-          <polygon points="45,30 45,125 200,125" fill="rgba(108,92,231,.18)" stroke="#e8bd57" stroke-width="2.4"/>
-          <rect x="45" y="111" width="14" height="14" fill="none" stroke="#9ea7c4" stroke-width="1.6"/>
-          <text x="112" y="142" fill="#f5f6fb" font-size="12">المجاور</text>
-          <text x="10" y="82" fill="#36d399" font-size="12">المقابل</text>
-          <text x="132" y="72" fill="#ffd97d" font-size="12">الوتر</text>
-        </svg>`;
-  } else if (currentGeoTab === "pythagoras") {
-    svg = `<svg width="240" height="150" viewBox="0 0 240 150">
-      <polygon points="40,122 195,122 40,28" fill="rgba(232,189,87,.14)" stroke="#e8bd57" stroke-width="2.4"/>
-      <line x1="40" y1="75" x2="117" y2="75" stroke="#36d399" stroke-width="2" stroke-dasharray="4 3"/>
-      <text x="18" y="80" fill="#f5f6fb" font-size="12">a</text>
-      <text x="110" y="138" fill="#f5f6fb" font-size="12">b</text>
-      <text x="126" y="70" fill="#ffd97d" font-size="12">الوتر c</text>
-    </svg>`;
-  } else if (currentGeoTab === "circle") {
-    svg = `<svg width="240" height="150" viewBox="0 0 240 150">
-      <circle cx="120" cy="75" r="54" fill="rgba(108,92,231,.14)" stroke="#e8bd57" stroke-width="2.4"/>
-      <line x1="120" y1="75" x2="174" y2="75" stroke="#36d399" stroke-width="2"/>
-      <line x1="120" y1="75" x2="120" y2="21" stroke="#ffd97d" stroke-width="2"/>
-      <circle cx="120" cy="75" r="3" fill="#fff"/>
-      <text x="134" y="90" fill="#36d399" font-size="11">r</text>
-      <text x="125" y="54" fill="#ffd97d" font-size="11">θ</text>
-    </svg>`;
-  } else {
-    svg = `<svg width="240" height="150" viewBox="0 0 240 150">
-      <rect x="65" y="42" width="76" height="76" fill="rgba(232,189,87,.14)" stroke="#e8bd57" stroke-width="2"/>
-      <polygon points="65,42 92,20 168,20 141,42" fill="rgba(108,92,231,.18)" stroke="#e8bd57" stroke-width="2"/>
-      <polygon points="141,42 168,20 168,96 141,118" fill="rgba(232,189,87,.09)" stroke="#e8bd57" stroke-width="2"/>
-      <text x="95" y="134" fill="#f5f6fb" font-size="11">تكبير ×k</text>
-    </svg>`;
-  }
-  box.innerHTML = svg;
-  applyGeoTransform();
-}
-
-function triggerGeoImageUpload() {
-  document.getElementById("geoImageInput")?.click();
-}
-
-function handleGeoImage(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const img = document.getElementById("geoRefImage");
-  img.src = URL.createObjectURL(file);
-  img.classList.add("show");
-}
-
-function clearGeometry() {
-  document.querySelectorAll("#geoInputs input").forEach(i => i.value = "");
-  const img = document.getElementById("geoRefImage");
-  img.src = "";
-  img.classList.remove("show");
-  document.getElementById("geoResultBox").classList.remove("show");
+  function renderNumberLine(nlInfo) {
+    const box = document.getElementById("numberLineContainer");
+    if (!box) return;
+    if (!nlInfo) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
     }
-  function solveGeometry() {
-  let mainOut = "";
-  let mathExp = "";
-  let colExp = "";
+    box.style.display = "block";
+    const valStr = formatNumberClean(nlInfo.value);
+    const dirText = (nlInfo.op === "<" || nlInfo.op === "<=")
+      ? `القيم الواقعة إلى يسار ${valStr}`
+      : `القيم الواقعة إلى يمين ${valStr}`;
+    const circleStyle = nlInfo.closed
+      ? "background:var(--accent-primary);border:2px solid var(--accent-primary);"
+      : "background:var(--bg-main);border:2.5px solid var(--accent-primary);";
 
-  if (currentGeoTab === "trig") {
-    let opp = parseFloat(document.getElementById("gOpp")?.value);
-    let adj = parseFloat(document.getElementById("gAdj")?.value);
-    let hyp = parseFloat(document.getElementById("gHyp")?.value);
-    if (!Number.isFinite(hyp) && Number.isFinite(opp) && Number.isFinite(adj)) hyp = Math.hypot(opp, adj);
-    if (!Number.isFinite(opp) && Number.isFinite(hyp) && Number.isFinite(adj) && hyp > adj) opp = Math.sqrt(hyp * hyp - adj * adj);
-    if (!Number.isFinite(adj) && Number.isFinite(hyp) && Number.isFinite(opp) && hyp > opp) adj = Math.sqrt(hyp * hyp - opp * opp);
-
-    if (!Number.isFinite(opp) || !Number.isFinite(adj) || !Number.isFinite(hyp) || hyp <= 0) {
-      mainOut = "أدخل ضلعين على الأقل (مثلاً المقابل 3 والمجاور 4) لحساب النسب المثلثية.";
-      mathExp = "sin(α) = المقابل / الوتر ، cos(α) = المجاور / الوتر ، tan(α) = المقابل / المجاور.";
-      colExp = "حط رقمين من الأضلاع (مثل المقابل والمجاور) ورح أحسبلك الوتر والساين والكوساين والتانجن فوراً.";
-    } else {
-      const sinV = opp / hyp;
-      const cosV = adj / hyp;
-      const tanV = adj !== 0 ? opp / adj : NaN;
-      const deg = (Math.asin(Math.min(1, Math.max(-1, sinV))) * 180) / Math.PI;
-      mainOut = `الوتر = ${fmtNum(hyp)} | sin = ${fmtNum(sinV)} | cos = ${fmtNum(cosV)} | tan = ${Number.isFinite(tanV) ? fmtNum(tanV) : "غير معرّف"} | الزاوية ≈ ${fmtNum(deg)}°`;
-      mathExp = `1) أضلاع المثلث القائم: المقابل = ${fmtNum(opp)}، المجاور = ${fmtNum(adj)}، الوتر = ${fmtNum(hyp)}.\n2) sin = المقابل / الوتر = ${fmtNum(opp)} / ${fmtNum(hyp)} = ${fmtNum(sinV)}.\n3) cos = المجاور / الوتر = ${fmtNum(adj)} / ${fmtNum(hyp)} = ${fmtNum(cosV)}.\n4) tan = المقابل / المجاور = ${fmtNum(tanV)}.`;
-      colExp = `بالمثلث القائم طلعنا الوتر ${fmtNum(hyp)}، وبعدين قسمنا:\n• الساين (sin): المقابل عالوتر = ${fmtNum(sinV)}.\n• الكوساين (cos): المجاور عالوتر = ${fmtNum(cosV)}.\n• التانجن (tan): المقابل عالمجاور = ${fmtNum(tanV)}.`;
-    }
-  } else if (currentGeoTab === "pythagoras") {
-    let a = parseFloat(document.getElementById("gA")?.value);
-    let b = parseFloat(document.getElementById("gB")?.value);
-    let c = parseFloat(document.getElementById("gC")?.value);
-    const k = parseFloat(document.getElementById("gThalesK")?.value);
-
-    if (!Number.isFinite(c) && Number.isFinite(a) && Number.isFinite(b)) c = Math.hypot(a, b);
-    else if (!Number.isFinite(b) && Number.isFinite(a) && Number.isFinite(c) && c > a) b = Math.sqrt(c * c - a * a);
-    else if (!Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(c) && c > b) a = Math.sqrt(c * c - b * b);
-
-    const thalesNote = Number.isFinite(k) && Number.isFinite(c) ? ` | طول القطعة الموازية بطالس = ${fmtNum(c * k)}` : "";
-    if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) {
-      mainOut = "أدخل أي ضلعين في المثلث القائم (a و b أو الوتر c) لتطبيق مبرهنة فيثاغورس.";
-      mathExp = "في المثلث القائم: الوتر² = الضلع الأول² + الضلع الثاني² (c² = a² + b²).";
-      colExp = "اكتب ضلعين من المثلث القائم لحتى نطلع الضلع التالت حسب فيثاغورس.";
-    } else {
-      mainOut = `a = ${fmtNum(a)} ، b = ${fmtNum(b)} ، الوتر c = ${fmtNum(c)}${thalesNote}`;
-      mathExp = `1) وفق مبرهنة فيثاغورس: c² = a² + b².\n2) بالتعويض نجد أن الضلع الناقص يساوي ${fmtNum(c)} (حيث ${fmtNum(a)}² + ${fmtNum(b)}² = ${fmtNum(a * a + b * b)}).${Number.isFinite(k) ? `\n3) بحسب مبرهنة طالس بنسبة k = ${fmtNum(k)} تتناسب الأطوال المتناظرة.` : ""}`;
-      colExp = `مربع الضلع الأول زائد مربع الضلع التاني بيساوي مربع الوتر تماماً. هيك طلع معنا الطول ${fmtNum(c)}${thalesNote ? "، وطبقنا نسبة طالس كمان." : "."}`;
-    }
-  } else if (currentGeoTab === "circle") {
-    const r = parseFloat(document.getElementById("gR")?.value) || 0;
-    const ang = parseFloat(document.getElementById("gCenAng")?.value) || 0;
-    const n = parseFloat(document.getElementById("gPolyN")?.value) || 0;
-    const s = parseFloat(document.getElementById("gPolyS")?.value) || 0;
-
-    const circ = 2 * Math.PI * r;
-    const area = Math.PI * r * r;
-    const arc = (ang / 360) * circ;
-    const intAng = n >= 3 ? ((n - 2) * 180) / n : 0;
-    const perim = n >= 3 && s > 0 ? n * s : 0;
-
-    mainOut = `المحيط = ${fmtNum(circ)} | المساحة = ${fmtNum(area)}${ang > 0 ? ` | طول القوس = ${fmtNum(arc)}` : ""}${n >= 3 ? ` | زاوية المضلع الداخلية = ${fmtNum(intAng)}°` : ""}${perim > 0 ? ` | محيط المضلع = ${fmtNum(perim)}` : ""}`;
-    mathExp = `1) محيط الدائرة = 2πr = ${fmtNum(circ)}، ومساحة القرص = πr² = ${fmtNum(area)}.\n2) طول القوس المقابل لزاوية ${fmtNum(ang)}° هو (θ/360) × 2πr = ${fmtNum(arc)}.\n3) في المضلع المنتظم ذي ${fmtNum(n)} أضلاع: كل زاوية داخلية = (n-2)×180°/n = ${fmtNum(intAng)}°.`;
-    colExp = `للدائرة: المحيط 2πr والمساحة πr²، وإذا في زاوية مركزية منحسب طول القوس منها.\nوللمضلع المنتظم: منطلع قياس الزاوية الداخلية من القانون (n-2)×180 عـ n، وإذا حطيت طول الضلع منحسب المحيط فوراً.`;
-  } else {
-    const a = parseFloat(document.getElementById("gSolA")?.value) || 0;
-    const h = parseFloat(document.getElementById("gSolH")?.value) || a;
-    const k = parseFloat(document.getElementById("gScaleK")?.value) || 1;
-    const baseVal = parseFloat(document.getElementById("gBaseVal")?.value);
-
-    const cubeVol = Math.pow(a, 3);
-    const cubeSurf = 6 * a * a;
-    const cylVol = Math.PI * a * a * h;
-    const scaledNote = Number.isFinite(baseVal) ? ` | القيمة بعد التكبير/التصغير (×k² للمساحة أو ×k³ للحجم): للمساحة ${fmtNum(baseVal * k * k)} وللحجم ${fmtNum(baseVal * Math.pow(k, 3))}` : "";
-
-    mainOut = `مكعب (حرف ${fmtNum(a)}): الحجم = ${fmtNum(cubeVol)}، المساحة الكلية = ${fmtNum(cubeSurf)} | أسطوانة (r=${fmtNum(a)}, h=${fmtNum(h)}): الحجم ≈ ${fmtNum(cylVol)}${scaledNote}`;
-    mathExp = `1) حجم المكعب = a³ = ${fmtNum(cubeVol)}، ومساحته الكلية = 6a² = ${fmtNum(cubeSurf)}.\n2) حجم الأسطوانة = πr²h ≈ ${fmtNum(cylVol)}.\n3) عند التكبير أو التصغير بمعامل k = ${fmtNum(k)}: الأطوال تضرب بـ k، المساحات تضرب بـ k²، والأحجام تضرب بـ k³.`;
-    colExp = `حجم المكعب هو طول الحرف تكعيب، ومساحتو الكلية ست أوجه مربعة (6a²).\nوبالتكبير أو التصغير بمعامل k: الأطوال بتنضرب بـ k، المساحات بـ k²، والحجوم بـ k³.`;
-  }
-
-  document.getElementById("geoMainOut").textContent = mainOut;
-  document.getElementById("geoMathExplain").textContent = mathExp;
-  document.getElementById("geoColloquialExplain").textContent = colExp;
-  document.getElementById("geoResultBox").classList.add("show");
-
-  addHistory({
-    title: `${document.getElementById("geoHeading").textContent}`,
-    summary: mainOut,
-    type: "هندسة"
-  });
-}
-
-function addHistory(item) {
-  historyItems.unshift({ ...item, time: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" }) });
-  if (historyItems.length > 35) historyItems.pop();
-  localStorage.setItem("royal9_history_v1", JSON.stringify(historyItems));
-  updateHistoryCount();
-}
-
-function updateHistoryCount() {
-  const el = document.getElementById("historyCount");
-  if (el) el.textContent = String(historyItems.length);
-}
-
-function openHistoryModal() {
-  const list = document.getElementById("historyList");
-  if (!historyItems.length) {
-    list.innerHTML = `<p class="mini-note">لا توجد عمليات محفوظة بعد.</p>`;
-  } else {
-    list.innerHTML = historyItems.map((it, idx) => `
-      <div class="history-item" onclick="restoreHistory(${idx})">
-        <div style="display:flex;justify-content:space-between;color:var(--gold);font-weight:700;margin-bottom:4px;">
-          <span>[${it.type}] ${escapeHtml(it.title)}</span>
-          <span>${it.time}</span>
+    box.innerHTML = `
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">تمثيل الحل على خط الأعداد (${dirText} — نقطة ${nlInfo.closed ? "مغلقة" : "مفتوحة"} عند ${valStr}):</div>
+      <div style="position:relative;height:44px;min-width:280px;display:flex;align-items:center;">
+        <div style="width:100%;height:3px;background:var(--border-gold);position:relative;"></div>
+        <div style="position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;">
+          <div style="width:14px;height:14px;border-radius:999px;${circleStyle}"></div>
+          <span style="font-size:0.78rem;font-weight:700;color:var(--accent-primary);margin-top:4px;direction:ltr;">${valStr}</span>
         </div>
-        <div style="color:#e5e9f8;direction:ltr;text-align:left;font-family:Consolas,monospace;">${escapeHtml(it.summary)}</div>
+      </div>
+    `;
+  }
+
+  function renderSolution(sol, recordHistory = true) {
+    appState.lastSolution = sol;
+    appState.deepShown = false;
+
+    const badge = document.getElementById("resultTypeBadge");
+    const modeLbl = document.getElementById("resultModeLabel");
+    const mainVal = document.getElementById("resultMainValue");
+    const stepsCont = document.getElementById("stepsContainer");
+    const expCont = document.getElementById("explanationContainer");
+    const deepCont = document.getElementById("deepExplanationContainer");
+
+    if (badge) badge.textContent = sol.badge || "النتيجة";
+    if (modeLbl) {
+      const activePill = document.querySelector(`.mode-pill[data-mode="${appState.mode}"]`);
+      modeLbl.textContent = `الوضع: ${activePill ? activePill.textContent : appState.mode}`;
+    }
+    if (mainVal) mainVal.textContent = sol.mainDisplay || "—";
+
+    if (stepsCont) {
+      stepsCont.innerHTML = (sol.steps || []).map((st, idx) =>
+        `<div class="step-item"><strong>${idx + 1}.</strong> ${escapeHtml(st)}</div>`
+      ).join("");
+    }
+
+    if (expCont) {
+      expCont.textContent = sol.explanation || "";
+    }
+
+    if (deepCont) {
+      deepCont.style.display = "none";
+      deepCont.textContent = "";
+    }
+
+    renderNumberLine(sol.numberLine);
+
+    if (recordHistory && sol.kind !== "empty" && sol.rawExpr) {
+      addToHistory(sol.rawExpr, appState.mode, sol.mainDisplay);
+    }
+  }
+
+  function handleSolve(recordHistory = true) {
+    const inputEl = document.getElementById("exprInput");
+    const expr = inputEl ? inputEl.value : "";
+    const sol = solveExpression(expr, appState.mode);
+    renderSolution(sol, recordHistory);
+  }
+
+  function handleEvalAtX() {
+    const exprEl = document.getElementById("exprInput");
+    const xEl = document.getElementById("evalAtXInput");
+    const outEl = document.getElementById("evalAtXOutput");
+    if (!exprEl || !xEl || !outEl) return;
+
+    const raw = exprEl.value.trim();
+    const cleanExpr = raw.includes("=") ? raw.split("=").pop().trim() : raw;
+    const xNum = Number(xEl.value.trim());
+
+    if (!cleanExpr || !Number.isFinite(xNum)) {
+      outEl.textContent = "أدخل مقداراً يحوي x وقيمة عددية صحيحة للتعويض.";
+      return;
+    }
+    const val = evalNumericTokens(tokenizeMath(cleanExpr), { x: xNum });
+    outEl.textContent = `عند x = ${xNum} ← قيمة المقدار = ${formatNumberClean(val)}`;
+  }
+
+  function calculateGeometry() {
+    const topic = document.getElementById("geoTopicSelect")?.value || "pythagoras";
+    const a = Number(document.getElementById("geoInputA")?.value);
+    const b = Number(document.getElementById("geoInputB")?.value);
+    const c = Number(document.getElementById("geoInputC")?.value);
+    const box = document.getElementById("geoResultBox");
+    if (!box) return;
+
+    if (topic === "pythagoras") {
+      if (!(a > 0 && b > 0)) {
+        box.textContent = "أدخل طولي ضلعين قائمين موجبين.";
+        return;
+      }
+      const hyp = Math.sqrt(a * a + b * b);
+      box.innerHTML = `<strong>مبرهنة فيثاغورس:</strong><br>الوتر² = ${a}² + ${b}² = ${a * a + b * b}<br>طول الوتر = √${a * a + b * b} ≈ <strong>${formatNumberClean(hyp)}</strong>`;
+    } else if (topic === "thales") {
+      if (!(a > 0 && b > 0 && c > 0)) {
+        box.textContent = "أدخل قياسات موجبة للأطوال.";
+        return;
+      }
+      const fourth = (b * c) / a;
+      box.innerHTML = `<strong>مبرهنة طاليس:</strong><br>حسب تناسب الأطوال المتقابلة: نسبة التناسب = ${formatNumberClean(b / a)}، والقيمة المقابلة = <strong>${formatNumberClean(fourth)}</strong>`;
+    } else if (topic === "trig") {
+      if (!(a > 0 && c > 0 && c >= a)) {
+        box.textContent = "أدخل مقابل (a) ووتراً (c) بحيث يكون الوتر أكبر من أو يساوي المقابل.";
+        return;
+      }
+      const sinVal = a / c;
+      const adj = Math.sqrt(Math.max(0, c * c - a * a));
+      const cosVal = adj / c;
+      const tanVal = adj > 0 ? a / adj : NaN;
+      box.innerHTML = `<strong>النسب المثلثية لزاوية حادة:</strong><br>جا = ${formatNumberClean(sinVal)} | جتا = ${formatNumberClean(cosVal)} | ظا = ${Number.isFinite(tanVal) ? formatNumberClean(tanVal) : "غير معرف"}`;
+    } else {
+      if (!(a > 0)) {
+        box.textContent = "أدخل نصف قطر (r) موجباً.";
+        return;
+      }
+      const circ = 2 * Math.PI * a;
+      const area = Math.PI * a * a;
+      box.innerHTML = `<strong>الدائرة (r = ${a}):</strong><br>المحيط = 2πr ≈ <strong>${formatNumberClean(circ)}</strong><br>المساحة = πr² ≈ <strong>${formatNumberClean(area)}</strong>`;
+    }
+  }
+
+  function renderHistoryModal() {
+    const container = document.getElementById("historyListContainer");
+    if (!container) return;
+    if (!appState.history.length) {
+      container.innerHTML = `<div class="step-item">لا توجد عمليات محفوظة في السجل حالياً.</div>`;
+      return;
+    }
+    container.innerHTML = appState.history.map(item => `
+      <div class="history-item" data-history-expr="${escapeHtml(item.expr)}" data-history-mode="${escapeHtml(item.mode)}">
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <strong style="direction:ltr;text-align:left;">${escapeHtml(item.expr)}</strong>
+          <span style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(item.time || "")}</span>
+        </div>
+        <div style="font-size:0.84rem;color:var(--accent-primary);direction:ltr;text-align:left;">${escapeHtml(item.summary || "")}</div>
       </div>
     `).join("");
   }
-  openModal("historyModal");
-}
 
-function restoreHistory(idx) {
-  const item = historyItems[idx];
-  if (!item) return;
-  if (item.type === "جبر") {
-    switchMainMode("algebra");
-    document.getElementById("exprInput").value = item.title;
-    solveAlgebra();
+  function openWhatsAppSupport() {
+    const cc = "963";
+    const sub = "945198801";
+    const phone = cc + sub;
+    const text = encodeURIComponent("مرحباً، أحتاج دعماً بخصوص حاسبة الصف التاسع الملكية.");
+    const url = `https://wa.me/${phone}?text=${text}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
-  closeModal("historyModal");
-}
 
-function clearHistory() {
-  historyItems = [];
-  localStorage.removeItem("royal9_history_v1");
-  updateHistoryCount();
-  openHistoryModal();
-}
-
-function openSettingsModal() {
-  renderSupportReplies();
-  openModal("settingsModal");
-}
-
-function buildSupportPayload() {
-  const nick = (document.getElementById("supportNick")?.value || "").trim() || "مستخدم التطبيق";
-  const msg = (document.getElementById("supportMsg")?.value || "").trim();
-  const ticketId = "T-" + Math.floor(1000 + Math.random() * 9000);
-  const activeSection = document.getElementById("geoSection").classList.contains("show")
-    ? `هندسة (${currentGeoTab})`
-    : `جبر (${currentAlgMode})`;
-  return { ticketId, nick, msg, activeSection };
-}
-
-function sendSupportTicket() {
-  const msgEl = document.getElementById("supportMsg");
-  const msg = (msgEl?.value || "").trim();
-  if (!msg) {
-    document.getElementById("supportStatus").textContent = "يرجى كتابة وصف المشكلة أولاً قبل الإرسال.";
-    return;
+  function insertAtCursor(text) {
+    const input = document.getElementById("exprInput");
+    if (!input) return;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    const val = input.value;
+    input.value = val.slice(0, start) + text + val.slice(end);
+    const nextPos = start + text.length;
+    input.focus();
+        try { input.setSelectionRange(nextPos, nextPos); } catch (_) {}
   }
-  const data = buildSupportPayload();
-  supportTickets.unshift({
-    id: data.ticketId,
-    nick: data.nick,
-    section: data.activeSection,
-    msg: data.msg,
-    reply: "قيد المتابعة — سيتم إرفاق الرد المخصص لهذا البلاغ.",
-    createdAt: new Date().toLocaleDateString("ar-SY")
-  });
-  localStorage.setItem("royal9_tickets_v1", JSON.stringify(supportTickets));
 
-  const text = `بلاغ دعم — حاسبة الصف التاسع الملكية\nرقم البلاغ: ${data.ticketId}\nالاسم/المعرّف: ${data.nick}\nالقسم: ${data.activeSection}\nالمشكلة: ${data.msg}`;
-  const waUrl = `https://wa.me/${SUPPORT_INTERNAL_PHONE}?text=${encodeURIComponent(text)}`;
-  window.open(waUrl, "_blank", "noopener,noreferrer");
-
-  document.getElementById("supportStatus").textContent = `تم تجهيز البلاغ برقم (${data.ticketId}) وإرساله عبر قناة الدعم. احتفظ برقم البلاغ لمتابعة الرد في الصندوق أدناه.`;
-  if (document.getElementById("replyTicketId")) {
-    document.getElementById("replyTicketId").value = data.ticketId;
+  function backspaceAtCursor() {
+    const input = document.getElementById("exprInput");
+    if (!input) return;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    const val = input.value;
+    if (start !== end) {
+      input.value = val.slice(0, start) + val.slice(end);
+      input.focus();
+      try { input.setSelectionRange(start, start); } catch (_) {}
+      return;
+    }
+    if (start > 0) {
+      input.value = val.slice(0, start - 1) + val.slice(start);
+      input.focus();
+      try { input.setSelectionRange(start - 1, start - 1); } catch (_) {}
+    }
   }
-  msgEl.value = "";
-  renderSupportReplies();
-}
 
-function copySupportTicket() {
-  const msg = (document.getElementById("supportMsg")?.value || "").trim();
-  if (!msg) {
-    document.getElementById("supportStatus").textContent = "اكتب نص المشكلة أولاً لنسخ البلاغ.";
-    return;
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
   }
-  const data = buildSupportPayload();
-  const text = `بلاغ دعم (${data.ticketId}) | ${data.nick} | ${data.activeSection}: ${data.msg}`;
-  navigator.clipboard?.writeText(text);
-  document.getElementById("supportStatus").textContent = `تم نسخ البلاغ (${data.ticketId}) إلى الحافظة.`;
-}
 
-function attachLocalReply() {
-  const tid = (document.getElementById("replyTicketId")?.value || "").trim();
-  const rtxt = (document.getElementById("replyTicketText")?.value || "").trim();
-  if (!tid || !rtxt) return;
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
 
-  const existing = supportTickets.find(t => t.id.toLowerCase() === tid.toLowerCase());
-  if (existing) {
-    existing.reply = rtxt;
-  } else {
-    supportTickets.unshift({
-      id: tid,
-      nick: "بلاغ مسجل",
-      section: "الدعم",
-      msg: "متابعة بلاغ سابق",
-      reply: rtxt,
-      createdAt: new Date().toLocaleDateString("ar-SY")
+  function bindEvents() {
+    document.getElementById("modeBar")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-pill");
+      if (!btn) return;
+      playClickSound();
+      appState.mode = btn.getAttribute("data-mode") || "auto";
+      document.querySelectorAll(".mode-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      if (document.getElementById("exprInput")?.value.trim()) {
+        handleSolve(false);
+      }
+    });
+
+    document.getElementById("examplesBar")?.addEventListener("click", (e) => {
+      const chip = e.target.closest(".example-chip");
+      if (!chip) return;
+      playClickSound();
+      const expr = chip.getAttribute("data-expr") || "";
+      const input = document.getElementById("exprInput");
+      if (input) input.value = expr;
+      handleSolve(true);
+    });
+
+    const onKeyContainerClick = (e) => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn) return;
+      playClickSound();
+      const action = btn.getAttribute("data-action");
+      const ins = btn.getAttribute("data-insert");
+      if (action === "back") {
+        backspaceAtCursor();
+      } else if (action === "clear") {
+        const input = document.getElementById("exprInput");
+        if (input) input.value = "";
+        const out = document.getElementById("evalAtXOutput");
+        if (out) out.textContent = "";
+        renderSolution(solveExpression("", appState.mode), false);
+      } else if (action === "solve") {
+        handleSolve(true);
+      } else if (ins !== null) {
+        insertAtCursor(ins);
+      }
+    };
+
+    document.getElementById("keypadGrid")?.addEventListener("click", onKeyContainerClick);
+    document.getElementById("lettersDrawer")?.addEventListener("click", onKeyContainerClick);
+
+    document.getElementById("toggleLettersBtn")?.addEventListener("click", () => {
+      playClickSound();
+      document.getElementById("lettersDrawer")?.classList.toggle("open");
+    });
+
+    document.getElementById("solveMainBtn")?.addEventListener("click", () => {
+      playClickSound();
+      handleSolve(true);
+    });
+
+    document.getElementById("evalAtXBtn")?.addEventListener("click", () => {
+      playClickSound();
+      handleEvalAtX();
+    });
+
+    document.getElementById("exprInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleSolve(true);
+      }
+    });
+
+    document.getElementById("whyBtn")?.addEventListener("click", () => {
+      playClickSound();
+      const box = document.getElementById("deepExplanationContainer");
+      if (!box) return;
+      const baseSol = appState.lastSolution || solveExpression(document.getElementById("exprInput")?.value || "", appState.mode);
+      if (box.style.display === "block") {
+        box.style.display = "none";
+      } else {
+        box.textContent = buildTailoredDeepExplanation(baseSol);
+        box.style.display = "block";
+      }
+    });
+
+    document.getElementById("copySolutionBtn")?.addEventListener("click", () => {
+      playClickSound();
+      const sol = appState.lastSolution;
+      if (!sol) return;
+      const text = `${sol.rawExpr}\nالنتيجة: ${sol.mainDisplay}\n${(sol.steps || []).join("\n")}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    });
+
+    document.getElementById("openHistoryBtn")?.addEventListener("click", () => {
+      playClickSound();
+      renderHistoryModal();
+      openModal("historyModal");
+    });
+
+    document.getElementById("clearHistoryBtn")?.addEventListener("click", () => {
+      playClickSound();
+      appState.history = [];
+      saveHistory();
+      renderHistoryModal();
+    });
+
+    document.getElementById("historyListContainer")?.addEventListener("click", (e) => {
+      const card = e.target.closest(".history-item");
+      if (!card) return;
+      playClickSound();
+      const expr = card.getAttribute("data-history-expr") || "";
+      const mode = card.getAttribute("data-history-mode") || "auto";
+      appState.mode = mode;
+      document.querySelectorAll(".mode-pill").forEach(p => {
+        p.classList.toggle("active", p.getAttribute("data-mode") === mode);
+      });
+      const input = document.getElementById("exprInput");
+      if (input) input.value = expr;
+      closeModal("historyModal");
+      handleSolve(false);
+    });
+
+    document.getElementById("openGeometryBtn")?.addEventListener("click", () => {
+      playClickSound();
+      calculateGeometry();
+      openModal("geometryModal");
+    });
+
+    document.getElementById("calcGeoBtn")?.addEventListener("click", () => {
+      playClickSound();
+      calculateGeometry();
+    });
+
+    document.getElementById("openSettingsBtn")?.addEventListener("click", () => {
+      playClickSound();
+      renderCustomizationPreviews();
+      const toneSel = document.getElementById("soundToneSelect");
+      if (toneSel) toneSel.value = appState.tone;
+      openModal("settingsModal");
+    });
+
+    document.getElementById("themePreviewGrid")?.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-select-theme]");
+      if (!card) return;
+      applyTheme(card.getAttribute("data-select-theme"));
+      playClickSound();
+    });
+
+    document.getElementById("shapePreviewGrid")?.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-select-shape]");
+      if (!card) return;
+      applyShape(card.getAttribute("data-select-shape"));
+      playClickSound();
+    });
+
+    document.getElementById("patternPreviewGrid")?.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-select-pattern]");
+      if (!card) return;
+      applyPattern(card.getAttribute("data-select-pattern"));
+      playClickSound();
+    });
+
+    document.getElementById("soundToneSelect")?.addEventListener("change", (e) => {
+      appState.tone = e.target.value || "royal-soft";
+      try { localStorage.setItem(STORAGE_KEYS.tone, appState.tone); } catch (_) {}
+      playClickSound();
+    });
+
+    document.getElementById("previewSoundBtn")?.addEventListener("click", () => {
+      playClickSound();
+    });
+
+    document.getElementById("whatsappSupportBtn")?.addEventListener("click", () => {
+      playClickSound();
+      openWhatsAppSupport();
+    });
+
+    document.getElementById("resetDefaultsBtn")?.addEventListener("click", () => {
+      applyTheme("royal");
+      applyShape("soft");
+      applyPattern("asc-left");
+      appState.tone = "royal-soft";
+      try { localStorage.setItem(STORAGE_KEYS.tone, appState.tone); } catch (_) {}
+      const toneSel = document.getElementById("soundToneSelect");
+      if (toneSel) toneSel.value = appState.tone;
+      playClickSound();
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playClickSound();
+        closeModal(btn.getAttribute("data-close-modal"));
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
     });
   }
-  localStorage.setItem("royal9_tickets_v1", JSON.stringify(supportTickets));
-  document.getElementById("replyTicketText").value = "";
-  renderSupportReplies();
-}
 
-function renderSupportReplies() {
-  const box = document.getElementById("supportRepliesBox");
-  if (!box) return;
-  if (!supportTickets.length) {
-    box.textContent = "لا توجد بلاغات أو ردود محفوظة على هذا الجهاز حالياً.";
-    return;
+  function initApp() {
+    applyTheme(appState.theme);
+    applyShape(appState.shape);
+    renderLettersDrawer();
+    renderKeypad();
+    renderCustomizationPreviews();
+    bindEvents();
+    cleanupUnwantedArrowsAndChevrons();
+
+    const splash = document.getElementById("splashScreen");
+    setTimeout(() => {
+      splash?.classList.add("hidden");
+    }, 550);
   }
-  box.innerHTML = supportTickets.map(t => `
-    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;margin-bottom:7px;">
-      <div style="color:var(--gold);font-weight:700;">رقم البلاغ: ${escapeHtml(t.id)} — ${escapeHtml(t.nick)} (${escapeHtml(t.createdAt)})</div>
-      <div style="color:#cfd6ec;margin:3px 0;">البلاغ: ${escapeHtml(t.msg)}</div>
-      <div style="color:#86efac;font-weight:700;">الرد الخاص بهذا البلاغ: ${escapeHtml(t.reply)}</div>
-    </div>
-  `).join("");
-}
 
-function escapeHtml(s) {
-  return String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
 </script>
 </body>
 </html>
